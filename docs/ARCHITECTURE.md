@@ -1,0 +1,45 @@
+# Architektur
+
+## Zielbild
+Ein Web-Kern, drei Auslieferungswege. Keine unabhängigen Implementierungen pro Plattform.
+
+```text
+JSON-Prozesskatalog
+    -> Validierung / Repository
+    -> Workflow-Engine (Zustand, Entscheidungen, Navigation)
+    -> Darstellung / Animation / Detailansicht
+    -> gemeinsame Web-App
+           |--> GitHub Pages (statischer Build)
+           |--> Lokaler Offline-Build
+           |--> BC Control Add-in (Host-Adapter)
+```
+
+## Verantwortlichkeiten
+| Pfad | Zweck |
+| --- | --- |
+| src/app | Bootstrap, Navigation, Host-Auswahl |
+| src/core | Typen, Validierung, Prozess-Repository, Workflow-Zustand |
+| src/workflows | Laufzeitlogik für Pfade, Entscheidungen, Schrittwechsel |
+| src/ui | Komponenten, Layout, Prozessauswahl, Detailansicht |
+| src/visualization | Diagramm-Rendering, Knoten und Verbindungen, Layout |
+| src/animation | Animationssteuerung, Übergänge, reduzierte Bewegung |
+| src/styles | Tokens, Themes, globale Styles |
+| src/hosts | Standalone- und BC-Adapter; gleiche öffentliche App-Schnittstelle |
+| data | Prozesskatalog, JSON-Definitionen, Schema |
+| assets | Eigene Icons und statische Ressourcen |
+| platform/business-central | Eigenständige AL-Extension mit Page und Control Add-in |
+| platform/github-pages | GitHub-Pages-Auslieferungshinweise |
+| platform/local | Offline-Auslieferungshinweise |
+| scripts | Build, Packaging, Validierung |
+| tests | Unit-, Integrations-, Browser- und Host-Tests |
+
+## Plattformen
+- **GitHub Pages:** Statische Assets, relative Pfade, keine serverseitigen Routen. Direkte Links via Hash-Routing oder alternative statisch kompatible Navigation. CI baut und prüft das Artefakt.
+- **Lokal:** Vollständiger Offline-Betrieb. Bevorzugt selbstständiges HTML mit eingebetteten Daten und Assets; falls technische Gründe dagegen sprechen, dokumentierter lokaler statischer Server als Fallback.
+- **BC:** Weiterverwendung der gleichen Web-Runtime innerhalb eines JS Control Add-ins. Host-Adapter abstrahiert Initialisierung, Größe, Theme und optionaler Vorauswahl. AL-Seite dient als Container, nicht als zweiter Workflow-Renderer. Zielversion, Publisher und ID-Bereich nicht erfinden; vor echter BC-Abnahme festlegen. Build-Ressourcen bei der Paketierung lokal bündeln.
+
+## Bibliotheken
+Claude richtet TypeScript-Toolchain und Test-Harness ein. GPT wählt nach Prototyping die einfachste geeignete Visualisierungs- und Animationsmethode. Keine Verpflichtung für eine bestimmte UI- oder Diagrammbibliothek. Externe Bibliotheken müssen lokal gebündelt sein und ihre Lizenzen dokumentiert werden.
+
+## Daten
+Statische, synthetische Lerninhalte, keine Kundendaten. Kein ERP-Backend. Erweiterbarkeit über JSON ohne Änderung der UI-Logik.

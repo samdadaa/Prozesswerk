@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.app
+.alpackages/
+.vscode/launch.json
+.env
+.env.*
+!.env.example
+.DS_Store

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "service-contract",
+  "version": "1.0.0",
+  "title": "Servicevertrag",
+  "summary": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+  "module": "service",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+      "actor": "Servicemanager",
+      "prerequisites": [
+        "Premium; Servicevertrags- und Buchungseinrichtung."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Vertrag erfassen",
+      "description": "Kunde, Serviceartikel, Vertragszeilen, Start und Konditionen anlegen.",
+      "actor": "Servicemanager",
+      "bcPage": "Serviceverträge",
+      "document": "Servicevertrag",
+      "effects": [
+        {
+          "text": "Vertragsgrundlage"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Deckung prüfen",
+      "description": "Vertragsleistungen, Rechnungsperiode und Beträge festlegen.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertrag",
+      "document": "Vertragszeilen",
+      "effects": [
+        {
+          "text": "Serviceumfang definiert"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vertrag aktivieren",
+      "description": "Vertrag gemäß Einrichtung unterschreiben bzw. aktivieren.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertrag",
+      "document": "Aktiver Servicevertrag",
+      "effects": [
+        {
+          "text": "Vertragsbezug verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Vertragsrechnung erzeugen",
+      "description": "Fällige Servicevertragsrechnungen entsprechend dem Vertrag erstellen.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertragsrechnungen erstellen",
+      "document": "Servicerechnung",
+      "effects": [
+        {
+          "text": "Fällige Rechnung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Vertragsrechnung kontrollieren und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Servicerechnung",
+      "document": "Gebuchte Servicerechnung",
+      "effects": [
+        {
+          "text": "Forderung entsprechend Vertragsabrechnung"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Servicemanager"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

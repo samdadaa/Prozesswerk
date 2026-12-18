@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "warehouse-outbound",
+  "version": "1.0.0",
+  "title": "Kommissionierung und Warenausgang",
+  "summary": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+  "module": "warehouse",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+      "actor": "Lager",
+      "prerequisites": [
+        "Lagerort verlangt Warenausgang und Kommissionierung."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Auftrag freigeben",
+      "description": "Verkaufsauftrag zur Auslieferung bereitstellen.",
+      "actor": "Lager",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Ausgangsbedarf verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Warenausgang anlegen",
+      "description": "Freigegebene Aufträge in Warenausgang übernehmen.",
+      "actor": "Lager",
+      "bcPage": "Warenausgänge",
+      "document": "Warenausgang",
+      "effects": [
+        {
+          "text": "Versandbeleg erstellt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Kommissionierung erstellen",
+      "description": "Ausgangsmengen und Entnahmeplätze ermitteln.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierungen",
+      "document": "Lagerkommissionierung",
+      "effects": [
+        {
+          "text": "Entnahme vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Kommissionierung registrieren",
+      "description": "Ware entnehmen, ggf. Verfolgung prüfen und auf Versandplatz bringen.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierung",
+      "document": "Registrierte Kommissionierung",
+      "effects": [
+        {
+          "text": "Lagerplatzbestand verschoben"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Warenausgang buchen",
+      "description": "Tatsächlich versandte Mengen buchen.",
+      "actor": "Business Central",
+      "bcPage": "Warenausgang",
+      "document": "Gebuchte Verkaufslieferung / Warenausgang",
+      "effects": [
+        {
+          "text": "Artikelbestand sinkt; Rechnung separat"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lager"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

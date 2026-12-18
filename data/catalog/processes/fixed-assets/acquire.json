@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-acquire",
+  "version": "1.0.0",
+  "title": "Anlagenanschaffung",
+  "summary": "Anlage erfassen und Anschaffungskosten aktivieren.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Anlage erfassen und Anschaffungskosten aktivieren.",
+      "actor": "Anlagenbuchhalter"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anlagenkarte anlegen",
+      "description": "Anlagenklasse, Beschreibung, Buchungsgruppe und Nutzungsdaten erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagen",
+      "document": "Anlagenkarte",
+      "effects": [
+        {
+          "text": "Anlagenstammsatz erstellt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "AfA-Buch zuordnen",
+      "description": "Abschreibungsmethode, Beginn, Dauer und Integration prüfen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagen-AfA-Bücher",
+      "document": "AfA-Buch",
+      "effects": [
+        {
+          "text": "Bewertungsregeln zugeordnet"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Anschaffungsbeleg erfassen",
+      "description": "Einkaufsrechnung mit Anlage als Zeilentyp oder geeignetes Anlagenbuchblatt erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Einkaufsrechnung / Anlagenbuchblatt",
+      "document": "Anschaffung",
+      "effects": [
+        {
+          "text": "Ungebuchte Anschaffung"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Anschaffung buchen",
+      "description": "Erfasste Anschaffungskosten buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsrechnung / Anlagen-Fibu Buch.-Blatt",
+      "document": "Anlagenposten und ggf. Sachposten",
+      "effects": [
+        {
+          "text": "Anschaffungswert aktiviert"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Anlagenbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-company",
+  "version": "1.0.0",
+  "title": "Mandant einrichten",
+  "summary": "Eine neue Gesellschaft für operative Prozesse vorbereiten.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eine neue Gesellschaft für operative Prozesse vorbereiten.",
+      "actor": "Administrator",
+      "prerequisites": [
+        "Administrativer Zugriff; Entscheidung über Land, Währung und Einrichtungsvorlagen."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Mandant anlegen",
+      "description": "Neuen Mandanten erstellen und geeignete Vorlagen auswählen.",
+      "actor": "Administrator",
+      "bcPage": "Mandanten",
+      "document": "Mandant",
+      "effects": [
+        {
+          "text": "Eigener mandantenspezifischer Datenbestand"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Unternehmensdaten pflegen",
+      "description": "Adresse, Kontaktdaten und relevante Stamminformationen hinterlegen.",
+      "actor": "Administrator",
+      "bcPage": "Unternehmensdaten",
+      "document": "Unternehmensdaten",
+      "effects": [
+        {
+          "text": "Belege erhalten Unternehmensinformationen"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Finanzgrundlagen konfigurieren",
+      "description": "Kontenplan, Perioden, Buchungseinrichtungen, Währung und zulässige Buchungsdaten prüfen.",
+      "actor": "Administrator",
+      "bcPage": "Finanzbuchhaltung Einrichtung",
+      "document": "Kontenplan und Einrichtung",
+      "effects": [
+        {
+          "text": "Grundlage für Buchungen"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Module und Berechtigungen prüfen",
+      "description": "Erforderliche Module, Rollen und Berechtigungssätze einrichten; mit Testbelegen prüfen.",
+      "actor": "Administrator",
+      "bcPage": "Benutzer / Einrichtung",
+      "document": "Berechtigungen und Einrichtung",
+      "effects": [
+        {
+          "text": "Mandant für kontrollierte Nutzung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Administrator"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

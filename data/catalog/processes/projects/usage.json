@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-usage",
+  "version": "1.0.0",
+  "title": "Projektverbrauch und Zeit",
+  "summary": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+      "actor": "Projektmitarbeiter"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Leistung erfassen",
+      "description": "Projekt, Aufgabe, Ressource bzw. Artikel und Istmenge erfassen.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projekt Buch.-Blatt / Arbeitszeittabellen",
+      "document": "Verbrauchs- oder Zeitzeile",
+      "effects": [
+        {
+          "text": "Istleistung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zeit und Verbrauch prüfen",
+      "description": "Zeiten bestätigen und Buchblattzeilen ggf. aus genehmigten Zeitdaten übernehmen.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projekt Buch.-Blatt",
+      "document": "Buchblattzeilen",
+      "effects": [
+        {
+          "text": "Buchungsreife Leistungen"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Projektverbrauch buchen",
+      "description": "Geprüfte Leistungen und Artikelverbrauch buchen.",
+      "actor": "Business Central",
+      "bcPage": "Projekt Buch.-Blatt",
+      "document": "Projektposten / ggf. Artikelposten",
+      "effects": [
+        {
+          "text": "Istkosten und Projektverbrauch aktualisiert"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Budget vergleichen",
+      "description": "Gebuchte Projektposten gegen Planungszeilen auswerten.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projektstatistik",
+      "document": "Soll-Ist-Vergleich",
+      "effects": [
+        {
+          "text": "Budgetabweichungen sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektmitarbeiter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-disposal",
+  "version": "1.0.0",
+  "title": "Anlagenabgang",
+  "summary": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+      "actor": "Anlagenbuchhalter"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anlage und Restbuchwert prüfen",
+      "description": "Abgangsdatum, Restbuchwert und bis dahin erforderliche Abschreibung ermitteln.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagenkarte",
+      "document": "Anlagenwerte",
+      "effects": [
+        {
+          "text": "Abgang vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Abgang erfassen",
+      "description": "Verkaufsrechnung mit Anlage oder geeignete Anlagenbuchblattzeile für Abgang erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Verkaufsrechnung / Anlagen-Fibu Buch.-Blatt",
+      "document": "Abgangsbeleg",
+      "effects": [
+        {
+          "text": "Erlös und Abgangsdaten vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Abgang buchen",
+      "description": "Abgang mit passender Anlagenbuchungsart buchen.",
+      "actor": "Business Central",
+      "bcPage": "Anlagen-Fibu Buch.-Blatt / Verkaufsrechnung",
+      "document": "Anlagenposten und ggf. Sachposten",
+      "effects": [
+        {
+          "text": "Anlagenwert ausgebucht; Gewinn/Verlust entsprechend Einrichtung"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Abgang prüfen",
+      "description": "Anlagenstatistik und Finanzposten kontrollieren.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagenstatistik",
+      "document": "Abgangshistorie",
+      "effects": [
+        {
+          "text": "Abgang nachvollziehbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Anlagenbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

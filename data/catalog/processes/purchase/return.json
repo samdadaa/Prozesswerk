@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-return",
+  "version": "1.0.0",
+  "title": "Einkaufsretoure",
+  "summary": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+      "actor": "Einkauf"
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Reklamation erstellen",
+      "description": "Ursprungsbeleg und zurückzugebende Artikel referenzieren.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsreklamationen",
+      "document": "Einkaufsreklamation",
+      "effects": [
+        {
+          "text": "Rücksendung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Ware bereitstellen",
+      "description": "Menge und ggf. Chargen prüfen, Lagerprozess ausführen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Retourenposition",
+      "effects": [
+        {
+          "text": "Ware versandbereit"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rücksendung buchen",
+      "description": "Tatsächlich zurückgesendete Menge buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Gebuchte Rücksendung",
+      "effects": [
+        {
+          "text": "Lagerbestand sinkt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Gutschrift buchen",
+      "description": "Lieferantengutschrift erfassen und ggf. mit Rechnung ausgleichen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Gebuchte Einkaufsgutschrift",
+      "effects": [
+        {
+          "text": "Verbindlichkeit bzw. Aufwand und ggf. Steuer korrigiert"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

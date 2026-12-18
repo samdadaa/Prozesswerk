@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-invoice",
+  "version": "1.0.0",
+  "title": "Projektabrechnung",
+  "summary": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+      "actor": "Projektleiter / Vertrieb"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Abrechenbare Leistungen prüfen",
+      "description": "Fakturierbare Projektplanungszeilen, bereits berechnete Beträge und Leistungsstand prüfen.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Abrechnungszeilen",
+      "effects": [
+        {
+          "text": "Fakturierungsmenge bestimmt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Verkaufsrechnung erstellen",
+      "description": "Aus ausgewählten Projektplanungszeilen eine Verkaufsrechnung erzeugen.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Rechnungsbeleg erstellt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Beleg und Projektbezug kontrollieren, Rechnung buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Gebuchte Verkaufsrechnung / Projektposten",
+      "effects": [
+        {
+          "text": "Forderung und projektbezogener fakturierter Wert"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Projektstatus prüfen",
+      "description": "Restleistungen und Ist-/Planwerte auswerten.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektstatistik",
+      "document": "Projektabrechnung",
+      "effects": [
+        {
+          "text": "Abrechnungsfortschritt sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektleiter / Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

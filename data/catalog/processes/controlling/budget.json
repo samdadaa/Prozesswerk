@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-budget",
+  "version": "1.0.0",
+  "title": "FiBu-Budget und Soll-Ist",
+  "summary": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+      "actor": "Controller",
+      "prerequisites": [
+        "Einheitliche Berichtszeiträume und gültige Konten-/Dimensionszuordnung."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Budget anlegen",
+      "description": "Budgetname, Zeitraum und relevante Dimensionen definieren.",
+      "actor": "Controller",
+      "bcPage": "Fibubudgets",
+      "document": "Budget",
+      "effects": [
+        {
+          "text": "Planstruktur vorhanden"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Planwerte erfassen",
+      "description": "Sollbeträge je Sachkonto, Datum und Dimension eintragen oder importieren.",
+      "actor": "Controller",
+      "bcPage": "Fibubudgets",
+      "document": "Budgetposten",
+      "effects": [
+        {
+          "text": "Planwerte gespeichert"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Istwerte auswählen",
+      "description": "Gebuchte Sachposten im gleichen Zeitraum und Dimensionsumfang verwenden.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichte",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Vergleichbare Ist-Werte"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Abweichung analysieren",
+      "description": "Soll-Ist und prozentuale Abweichung im Bericht auswerten.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Budgetvergleich",
+      "effects": [
+        {
+          "text": "Abweichungen und Handlungsbedarf sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-customer",
+  "version": "1.0.0",
+  "title": "Debitor anlegen",
+  "summary": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+      "actor": "Vertrieb"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Kundenkarte anlegen",
+      "description": "Debitor ggf. anhand einer Vorlage erstellen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitoren",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Debitorennummer vergeben"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäftsdaten erfassen",
+      "description": "Name, Rechnungs- und Lieferadresse, Kontakte und ggf. USt-IdNr. erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitorenkarte",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Belegdaten verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Zahlung und Kontierung pflegen",
+      "description": "Zahlungsbedingungen, Währung, Preisregeln, Buchungsgruppen und Dimensionen setzen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitorenkarte",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Vorgaben für Verkauf und Buchung"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Testbeleg prüfen",
+      "description": "Angebot anlegen und übernommene Daten kontrollieren.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsangebote",
+      "document": "Testangebot",
+      "effects": [
+        {
+          "text": "Debitor für Verkauf vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

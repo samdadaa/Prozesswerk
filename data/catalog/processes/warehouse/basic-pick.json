@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "warehouse-basic-pick",
+  "version": "1.0.0",
+  "title": "Einfache Lagerkommissionierung",
+  "summary": "Auslieferung mit Lagerkommissionierung in einer einfacheren Lagerkonfiguration.",
+  "module": "warehouse",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Auslieferung mit Lagerkommissionierung in einer einfacheren Lagerkonfiguration.",
+      "actor": "Lager",
+      "prerequisites": [
+        "Einfacher Lagerort mit Inventory Pick; nicht mit erweitertem Warehouse Pick verwechseln."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Quellauftrag freigeben",
+      "description": "Lieferbare Mengen aus dem Verkaufsauftrag bereitstellen.",
+      "actor": "Lager",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Offener Ausgang"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Lagerkommissionierung anlegen",
+      "description": "Entnahmemengen und Lagerplätze übernehmen.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierungen (Inventory Pick)",
+      "document": "Lagerkommissionierung",
+      "effects": [
+        {
+          "text": "Entnahmebeleg erstellt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Artikel entnehmen",
+      "description": "Mengen prüfen und kommissionieren.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierung",
+      "document": "Entnahmemengen",
+      "effects": [
+        {
+          "text": "Ware versandbereit"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Kommissionierung buchen",
+      "description": "Lagerkommissionierung buchen; zugehörige Lieferung wird gebucht.",
+      "actor": "Business Central",
+      "bcPage": "Lagerkommissionierung",
+      "document": "Gebuchte Verkaufslieferung",
+      "effects": [
+        {
+          "text": "Bestandsabgang; Rechnung folgt separat"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lager"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

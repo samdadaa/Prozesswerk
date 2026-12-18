@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-number-series",
+  "version": "1.0.0",
+  "title": "Nummernserien einrichten",
+  "summary": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+      "actor": "Administrator"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Serie anlegen",
+      "description": "Code und Zweck der Serie festlegen.",
+      "actor": "Administrator",
+      "bcPage": "Nr.-Serie",
+      "document": "Nummernserie",
+      "effects": [
+        {
+          "text": "Nummernbereich definiert"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Serienzeilen definieren",
+      "description": "Startnummer, ggf. Endnummer, Startdatum und Regeln für Nummernvergabe setzen.",
+      "actor": "Administrator",
+      "bcPage": "Nr.-Serienzeilen",
+      "document": "Nummernserienzeilen",
+      "effects": [
+        {
+          "text": "Gültige Nummern verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Serie zuweisen",
+      "description": "Serie in der passenden Moduleinrichtung auswählen.",
+      "actor": "Administrator",
+      "bcPage": "Verkauf & Debitoren Einrichtung",
+      "document": "Nummernserienzuordnung",
+      "effects": [
+        {
+          "text": "Dokumentart nutzt zugewiesene Serie"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Nummerierung testen",
+      "description": "Neuen Testbeleg anlegen und Vergabe kontrollieren.",
+      "actor": "Administrator",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Testbeleg",
+      "effects": [
+        {
+          "text": "Eindeutige Belegnummer vergeben"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Administrator"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

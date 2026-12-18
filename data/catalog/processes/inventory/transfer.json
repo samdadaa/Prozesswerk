@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-transfer",
+  "version": "1.0.0",
+  "title": "Umlagerung",
+  "summary": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+      "actor": "Lagerverantwortlicher",
+      "prerequisites": [
+        "Lagerorte und Transitlager eingerichtet."
+      ],
+      "notes": [
+        "Direktumlagerung ist ein alternativer Ablauf ohne getrennten Transitschritt."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Umlagerungsauftrag anlegen",
+      "description": "Quell-, Ziel- und Transitlagerort sowie Artikelmenge bestimmen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Umlagerungsaufträge",
+      "document": "Umlagerungsauftrag",
+      "effects": [
+        {
+          "text": "Offener Transferbedarf"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Lieferung buchen",
+      "description": "Abgang am Quelllagerort buchen.",
+      "actor": "Business Central",
+      "bcPage": "Umlagerungsauftrag",
+      "document": "Gebuchte Umlagerungslieferung",
+      "effects": [
+        {
+          "text": "Bestand Quelle sinkt und Transitbestand steigt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Wareneingang buchen",
+      "description": "Ankunft am Ziellagerort bestätigen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Umlagerungsauftrag",
+      "document": "Gebuchter Umlagerungseingang",
+      "effects": [
+        {
+          "text": "Transitbestand sinkt, Zielbestand steigt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Bestände kontrollieren",
+      "description": "Artikelposten je Lagerort und vollständige Transfermenge kontrollieren.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikelposten",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Transfer nachvollziehbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

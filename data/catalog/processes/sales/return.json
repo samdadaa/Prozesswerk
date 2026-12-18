@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-return",
+  "version": "1.0.0",
+  "title": "Verkaufsretoure",
+  "summary": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Gebuchte Ausgangsrechnung bzw. nachvollziehbarer Bezug; gültige Rückgaberegeln."
+      ],
+      "notes": [
+        "Preisnachlass ohne Warenrückgabe kann als Gutschrift ohne physische Artikelbewegung abgebildet werden."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Retoure anlegen",
+      "description": "Debitor und ursprüngliche Verkaufspositionen übernehmen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsreklamationen",
+      "document": "Verkaufsreklamation",
+      "effects": [
+        {
+          "text": "Rückgabeauftrag erfasst"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Rückware prüfen",
+      "description": "Menge, Zustand, Artikelverfolgung und Bezug zur ursprünglichen Lieferung prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Retourenposition",
+      "effects": [
+        {
+          "text": "Rücknahme vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rücklieferung buchen",
+      "description": "Eingegangene Rückware buchen, ggf. über Lagerprozesse.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Gebuchte Rücklieferung",
+      "effects": [
+        {
+          "text": "Positiver Artikelposten für Lagerartikel"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Gutschrift buchen",
+      "description": "Retourenbetrag fakturieren und ggf. gegen Originalrechnung ausgleichen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Gebuchte Verkaufsgutschrift",
+      "effects": [
+        {
+          "text": "Forderungs- und Erlöskorrektur; ggf. Steuerkorrektur"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

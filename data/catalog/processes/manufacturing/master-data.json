@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-master-data",
+  "version": "1.0.0",
+  "title": "Fertigungsgrundlagen",
+  "summary": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+      "actor": "Produktionsplaner",
+      "prerequisites": [
+        "Fertigungsfunktion (Premium); Artikel und Kapazitätsstammdaten."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Fertigungsstückliste erstellen",
+      "description": "Komponenten, Mengen und Einheiten definieren, Stückliste zertifizieren.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Fertigungsstücklisten",
+      "document": "Fertigungsstückliste",
+      "effects": [
+        {
+          "text": "Materialbedarf bestimmbar"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Kapazitäten definieren",
+      "description": "Arbeitsplätze oder Arbeitsplatzgruppen, Kalender und Kapazitätskosten pflegen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Arbeitsplätze / Arbeitsplatzgruppen",
+      "document": "Kapazitätsstammdaten",
+      "effects": [
+        {
+          "text": "Kapazität und Kostenbasis verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Arbeitsplan erstellen",
+      "description": "Arbeitsgänge, Reihenfolge, Rüst- und Laufzeiten definieren und zertifizieren.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Arbeitspläne",
+      "document": "Arbeitsplan",
+      "effects": [
+        {
+          "text": "Vorgänge planbar"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Fertigungsartikel zuordnen",
+      "description": "Stückliste und Arbeitsplan am Artikel zuordnen und Beschaffungsmethode prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Artikelkarte",
+      "document": "Fertigungsartikel",
+      "effects": [
+        {
+          "text": "Fertigungsauftrag kann Komponenten und Arbeitsgänge ableiten"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktionsplaner"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

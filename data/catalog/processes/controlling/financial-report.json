@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-financial-report",
+  "version": "1.0.0",
+  "title": "Finanzbericht erstellen",
+  "summary": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+      "actor": "Controller"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Berichtsdefinition wählen",
+      "description": "Finanzbericht mit Zeilen- und Spaltendefinition konfigurieren.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichte",
+      "document": "Zeilen-/Spaltendefinition",
+      "effects": [
+        {
+          "text": "Auswertungsstruktur festgelegt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Konten zuordnen",
+      "description": "Sachkonten bzw. Summenbereiche in Berichtszeilen festlegen.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichtszeilen",
+      "document": "Kontenzuordnung",
+      "effects": [
+        {
+          "text": "Finanzpositionen definiert"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Filter setzen",
+      "description": "Zeitraum, Dimensionen und ggf. Budgets auswählen.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Filter",
+      "effects": [
+        {
+          "text": "Vergleichsgrundlage festgelegt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ergebnis analysieren",
+      "description": "Beträge berechnen, auf zugrundeliegende Posten zurückverfolgen und auswerten.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Bilanz / GuV",
+      "effects": [
+        {
+          "text": "Finanzsicht auf gebuchte Daten"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

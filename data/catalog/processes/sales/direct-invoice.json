@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-direct-invoice",
+  "version": "1.0.0",
+  "title": "Direkte Verkaufsrechnung",
+  "summary": "Leistung oder direkt fakturierbaren Verkauf ohne Verkaufsauftrag abrechnen.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Leistung oder direkt fakturierbaren Verkauf ohne Verkaufsauftrag abrechnen.",
+      "actor": "Vertrieb"
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Rechnung erfassen",
+      "description": "Debitor und abrechenbare Leistungs- oder Artikelzeilen eingeben.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsrechnungen",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Ungebuchter Rechnungsbeleg"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Daten prüfen",
+      "description": "Menge, Preis, Dimensionen und Steuer prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Buchungsreife Daten"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Rechnung buchen; Artikelbewegung entsteht nur bei entsprechendem Artikelvorgang.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Forderung, Erlös und ggf. Steuer sowie Artikel-/Wertposten"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Rechnung übermitteln",
+      "description": "Gebuchten Beleg dem Kunden bereitstellen.",
+      "actor": "Vertrieb",
+      "bcPage": "Gebuchte Verkaufsrechnungen",
+      "document": "Rechnungsbeleg",
+      "effects": [
+        {
+          "text": "Kunde erhält Zahlungsgrundlage"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

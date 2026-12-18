@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-order-to-payment",
+  "version": "1.0.0",
+  "title": "Bestellung bis Zahlung",
+  "summary": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
+      "actor": "Einkauf",
+      "prerequisites": [
+        "Kreditor, Artikel, Buchungsgruppen und ggf. Genehmigung."
+      ],
+      "notes": [
+        "Buchungen auf Zwischenkonten hängen u.a. von erwarteter Kostenbuchung und Einrichtung ab."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Bestellung erstellen",
+      "description": "Lieferant, Artikel, Menge, Preis und Lagerort erfassen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Erwarteter Zugang"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "decision",
+      "title": "Eingang und Rechnung",
+      "description": "Entscheiden, ob physischer Eingang und Fakturierung separat oder gemeinsam erfolgen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellung"
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Wareneingang buchen",
+      "description": "Tatsächlich erhaltene Menge erfassen und buchen, bei Bedarf über Lagerbeleg.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsbestellung / Wareneingang",
+      "document": "Gebuchter Einkaufslieferschein",
+      "effects": [
+        {
+          "text": "Positiver Artikelposten; noch keine fakturierte Verbindlichkeit"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Eingangsrechnung buchen",
+      "description": "Lieferantenrechnung mit erhaltenen Mengen, Preis und Steuer abgleichen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Gebuchte Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Kreditorenposten, Sachposten und ggf. MwSt.- und Wertposten"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Erhalten und fakturieren",
+      "description": "Eingang und Rechnung gemeinsam buchen, sofern Prozess und Lagerkonfiguration dies zulassen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Gebuchter Einkaufslieferschein und Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Bestandszugang und Verbindlichkeit"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "posting",
+      "title": "Zahlung buchen",
+      "description": "Lieferantenzahlung über Zahlungsbuchblatt erfassen und Rechnung zuordnen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Kreditorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Verbindlichkeit ganz oder teilweise ausgeglichen"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3",
+      "label": "Getrennt",
+      "condition": "Getrennt"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n2",
+      "to": "n5",
+      "label": "Gemeinsam",
+      "condition": "Gemeinsam"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "n6"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "n6"
+    },
+    {
+      "id": "e8",
+      "from": "n6",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Getrennt",
+      "description": "Beispielpfad: Getrennt",
+      "decisions": {
+        "n2": "e3"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Gemeinsam",
+      "description": "Beispielpfad: Gemeinsam",
+      "decisions": {
+        "n2": "e5"
+      }
+    }
+  ]
+}

@@ -2,5 +2,526 @@
   "$schema": "../schema/catalog.schema.json",
   "schemaVersion": 1,
   "language": "de",
-  "processes": []
+  "processes": [
+    {
+      "processId": "setup-company",
+      "name": "Mandant einrichten",
+      "category": "Einrichtung",
+      "summary": "Eine neue Gesellschaft für operative Prozesse vorbereiten.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/company.json"
+    },
+    {
+      "processId": "setup-posting-groups",
+      "name": "Buchungsgruppen einrichten",
+      "category": "Einrichtung",
+      "summary": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/posting-groups.json"
+    },
+    {
+      "processId": "setup-dimensions",
+      "name": "Dimensionen einrichten",
+      "category": "Einrichtung",
+      "summary": "Geschäftsvorfälle für Kostenstellen und weitere Auswertungsmerkmale klassifizieren.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/dimensions.json"
+    },
+    {
+      "processId": "setup-number-series",
+      "name": "Nummernserien einrichten",
+      "category": "Einrichtung",
+      "summary": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/number-series.json"
+    },
+    {
+      "processId": "master-data-customer",
+      "name": "Debitor anlegen",
+      "category": "Stammdaten",
+      "summary": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+      "tags": [
+        "master-data"
+      ],
+      "definition": "processes/master-data/customer.json"
+    },
+    {
+      "processId": "master-data-vendor",
+      "name": "Kreditor anlegen",
+      "category": "Stammdaten",
+      "summary": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+      "tags": [
+        "master-data"
+      ],
+      "definition": "processes/master-data/vendor.json"
+    },
+    {
+      "processId": "master-data-item",
+      "name": "Artikel anlegen",
+      "category": "Stammdaten",
+      "summary": "Artikel für Beschaffung, Verkauf und Bestand vorbereiten.",
+      "tags": [
+        "master-data"
+      ],
+      "definition": "processes/master-data/item.json"
+    },
+    {
+      "processId": "sales-quote-to-cash",
+      "name": "Angebot bis Zahlung",
+      "category": "Verkauf",
+      "summary": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/quote-to-cash.json"
+    },
+    {
+      "processId": "sales-direct-invoice",
+      "name": "Direkte Verkaufsrechnung",
+      "category": "Verkauf",
+      "summary": "Leistung oder direkt fakturierbaren Verkauf ohne Verkaufsauftrag abrechnen.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/direct-invoice.json"
+    },
+    {
+      "processId": "sales-return",
+      "name": "Verkaufsretoure",
+      "category": "Verkauf",
+      "summary": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/return.json"
+    },
+    {
+      "processId": "sales-order",
+      "name": "Auftrag und Teillieferung",
+      "category": "Verkauf",
+      "summary": "Offenen Verkaufsauftrag in mehreren Lieferungen erfüllen.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/order.json"
+    },
+    {
+      "processId": "purchase-quote",
+      "name": "Anfrage zur Bestellung",
+      "category": "Einkauf",
+      "summary": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/quote.json"
+    },
+    {
+      "processId": "purchase-order-to-payment",
+      "name": "Bestellung bis Zahlung",
+      "category": "Einkauf",
+      "summary": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/order-to-payment.json"
+    },
+    {
+      "processId": "purchase-invoice",
+      "name": "Direkte Einkaufsrechnung",
+      "category": "Einkauf",
+      "summary": "Lieferantenrechnung ohne vorgelagerten Bestellprozess erfassen.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/invoice.json"
+    },
+    {
+      "processId": "purchase-return",
+      "name": "Einkaufsretoure",
+      "category": "Einkauf",
+      "summary": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/return.json"
+    },
+    {
+      "processId": "inventory-transfer",
+      "name": "Umlagerung",
+      "category": "Lagerbestand",
+      "summary": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/transfer.json"
+    },
+    {
+      "processId": "inventory-count",
+      "name": "Inventur",
+      "category": "Lagerbestand",
+      "summary": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/count.json"
+    },
+    {
+      "processId": "inventory-adjust",
+      "name": "Bestandskorrektur",
+      "category": "Lagerbestand",
+      "summary": "Nicht aus Belegen resultierende Mehr- oder Fehlmengen erfassen.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/adjust.json"
+    },
+    {
+      "processId": "inventory-tracking",
+      "name": "Chargen- und Serienverfolgung",
+      "category": "Lagerbestand",
+      "summary": "Verfolgungsnummern vom Eingang bis zum Ausgang nachvollziehen.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/tracking.json"
+    },
+    {
+      "processId": "warehouse-inbound",
+      "name": "Wareneingang und Einlagerung",
+      "category": "Lagerlogistik",
+      "summary": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+      "tags": [
+        "warehouse"
+      ],
+      "definition": "processes/warehouse/inbound.json"
+    },
+    {
+      "processId": "warehouse-outbound",
+      "name": "Kommissionierung und Warenausgang",
+      "category": "Lagerlogistik",
+      "summary": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+      "tags": [
+        "warehouse"
+      ],
+      "definition": "processes/warehouse/outbound.json"
+    },
+    {
+      "processId": "warehouse-basic-pick",
+      "name": "Einfache Lagerkommissionierung",
+      "category": "Lagerlogistik",
+      "summary": "Auslieferung mit Lagerkommissionierung in einer einfacheren Lagerkonfiguration.",
+      "tags": [
+        "warehouse"
+      ],
+      "definition": "processes/warehouse/basic-pick.json"
+    },
+    {
+      "processId": "finance-general-journal",
+      "name": "FiBu-Buchblatt",
+      "category": "Finanzbuchhaltung",
+      "summary": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/general-journal.json"
+    },
+    {
+      "processId": "finance-customer-payment",
+      "name": "Zahlungseingang und OP-Ausgleich",
+      "category": "Finanzbuchhaltung",
+      "summary": "Kundenzahlung einer oder mehreren offenen Rechnungen zuordnen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/customer-payment.json"
+    },
+    {
+      "processId": "finance-vendor-payment",
+      "name": "Lieferantenzahlung",
+      "category": "Finanzbuchhaltung",
+      "summary": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/vendor-payment.json"
+    },
+    {
+      "processId": "finance-bank-reconciliation",
+      "name": "Bankabstimmung",
+      "category": "Finanzbuchhaltung",
+      "summary": "Bankauszug mit gebuchten Bankposten abstimmen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/bank-reconciliation.json"
+    },
+    {
+      "processId": "finance-year-close",
+      "name": "Geschäftsjahresabschluss",
+      "category": "Finanzbuchhaltung",
+      "summary": "Aufgelaufene GuV-Salden auf das Eigenkapitalkonto übertragen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/year-close.json"
+    },
+    {
+      "processId": "crm-contact",
+      "name": "Geschäftskontakt entwickeln",
+      "category": "CRM",
+      "summary": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+      "tags": [
+        "crm"
+      ],
+      "definition": "processes/crm/contact.json"
+    },
+    {
+      "processId": "crm-opportunity",
+      "name": "Verkaufschance",
+      "category": "CRM",
+      "summary": "Interessenten über Verkaufszyklus bis zum Abschluss begleiten.",
+      "tags": [
+        "crm"
+      ],
+      "definition": "processes/crm/opportunity.json"
+    },
+    {
+      "processId": "crm-interaction",
+      "name": "Kontaktinteraktion",
+      "category": "CRM",
+      "summary": "Telefonate, E-Mails oder Termine nachvollziehbar dokumentieren.",
+      "tags": [
+        "crm"
+      ],
+      "definition": "processes/crm/interaction.json"
+    },
+    {
+      "processId": "manufacturing-master-data",
+      "name": "Fertigungsgrundlagen",
+      "category": "Fertigung",
+      "summary": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+      "tags": [
+        "manufacturing"
+      ],
+      "definition": "processes/manufacturing/master-data.json"
+    },
+    {
+      "processId": "manufacturing-production-order",
+      "name": "Fertigungsauftrag ausführen",
+      "category": "Fertigung",
+      "summary": "Erzeugnis mit einem freigegebenen Fertigungsauftrag herstellen.",
+      "tags": [
+        "manufacturing"
+      ],
+      "definition": "processes/manufacturing/production-order.json"
+    },
+    {
+      "processId": "manufacturing-consumption-output",
+      "name": "Verbrauch und Istmeldung",
+      "category": "Fertigung",
+      "summary": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+      "tags": [
+        "manufacturing"
+      ],
+      "definition": "processes/manufacturing/consumption-output.json"
+    },
+    {
+      "processId": "planning-mrp",
+      "name": "Bedarfsplanung mit MPS/MRP",
+      "category": "Produktionsplanung",
+      "summary": "Bedarf und Versorgung berechnen und passende Beschaffungsvorschläge ableiten.",
+      "tags": [
+        "planning"
+      ],
+      "definition": "processes/planning/mrp.json"
+    },
+    {
+      "processId": "planning-requisition",
+      "name": "Bestellvorschläge",
+      "category": "Produktionsplanung",
+      "summary": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+      "tags": [
+        "planning"
+      ],
+      "definition": "processes/planning/requisition.json"
+    },
+    {
+      "processId": "planning-order-planning",
+      "name": "Auftragsbezogene Planung",
+      "category": "Produktionsplanung",
+      "summary": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+      "tags": [
+        "planning"
+      ],
+      "definition": "processes/planning/order-planning.json"
+    },
+    {
+      "processId": "assembly-bom",
+      "name": "Montagestückliste",
+      "category": "Montage",
+      "summary": "Komponenten eines einfach montierten Verkaufsartikels definieren.",
+      "tags": [
+        "assembly"
+      ],
+      "definition": "processes/assembly/bom.json"
+    },
+    {
+      "processId": "assembly-to-stock",
+      "name": "Montage für Lager",
+      "category": "Montage",
+      "summary": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+      "tags": [
+        "assembly"
+      ],
+      "definition": "processes/assembly/to-stock.json"
+    },
+    {
+      "processId": "assembly-to-order",
+      "name": "Auftragsmontage",
+      "category": "Montage",
+      "summary": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+      "tags": [
+        "assembly"
+      ],
+      "definition": "processes/assembly/to-order.json"
+    },
+    {
+      "processId": "projects-setup",
+      "name": "Projekt planen",
+      "category": "Projektmanagement",
+      "summary": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+      "tags": [
+        "projects"
+      ],
+      "definition": "processes/projects/setup.json"
+    },
+    {
+      "processId": "projects-usage",
+      "name": "Projektverbrauch und Zeit",
+      "category": "Projektmanagement",
+      "summary": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+      "tags": [
+        "projects"
+      ],
+      "definition": "processes/projects/usage.json"
+    },
+    {
+      "processId": "projects-invoice",
+      "name": "Projektabrechnung",
+      "category": "Projektmanagement",
+      "summary": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+      "tags": [
+        "projects"
+      ],
+      "definition": "processes/projects/invoice.json"
+    },
+    {
+      "processId": "service-order",
+      "name": "Serviceauftrag",
+      "category": "Service",
+      "summary": "Kundenservice von Erfassung bis Rechnungsstellung durchführen.",
+      "tags": [
+        "service"
+      ],
+      "definition": "processes/service/order.json"
+    },
+    {
+      "processId": "service-contract",
+      "name": "Servicevertrag",
+      "category": "Service",
+      "summary": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+      "tags": [
+        "service"
+      ],
+      "definition": "processes/service/contract.json"
+    },
+    {
+      "processId": "fixed-assets-acquire",
+      "name": "Anlagenanschaffung",
+      "category": "Anlagenbuchhaltung",
+      "summary": "Anlage erfassen und Anschaffungskosten aktivieren.",
+      "tags": [
+        "fixed-assets"
+      ],
+      "definition": "processes/fixed-assets/acquire.json"
+    },
+    {
+      "processId": "fixed-assets-depreciation",
+      "name": "Anlagenabschreibung",
+      "category": "Anlagenbuchhaltung",
+      "summary": "Periodische Abschreibung nach AfA-Buch berechnen und buchen.",
+      "tags": [
+        "fixed-assets"
+      ],
+      "definition": "processes/fixed-assets/depreciation.json"
+    },
+    {
+      "processId": "fixed-assets-disposal",
+      "name": "Anlagenabgang",
+      "category": "Anlagenbuchhaltung",
+      "summary": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+      "tags": [
+        "fixed-assets"
+      ],
+      "definition": "processes/fixed-assets/disposal.json"
+    },
+    {
+      "processId": "approval-configure",
+      "name": "Genehmigungsworkflow einrichten",
+      "category": "Genehmigungen",
+      "summary": "Eine Einkaufsbestellung mit Genehmigungspflicht absichern.",
+      "tags": [
+        "approval"
+      ],
+      "definition": "processes/approval/configure.json"
+    },
+    {
+      "processId": "approval-purchase",
+      "name": "Einkaufsfreigabe",
+      "category": "Genehmigungen",
+      "summary": "Eine genehmigungspflichtige Bestellung freigeben oder ablehnen.",
+      "tags": [
+        "approval"
+      ],
+      "definition": "processes/approval/purchase.json"
+    },
+    {
+      "processId": "controlling-financial-report",
+      "name": "Finanzbericht erstellen",
+      "category": "Controlling",
+      "summary": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+      "tags": [
+        "controlling"
+      ],
+      "definition": "processes/controlling/financial-report.json"
+    },
+    {
+      "processId": "controlling-budget",
+      "name": "FiBu-Budget und Soll-Ist",
+      "category": "Controlling",
+      "summary": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+      "tags": [
+        "controlling"
+      ],
+      "definition": "processes/controlling/budget.json"
+    },
+    {
+      "processId": "controlling-analysis-view",
+      "name": "Dimensionsanalyse",
+      "category": "Controlling",
+      "summary": "Gebuchte Sachposten entlang mehrerer Dimensionen analysieren.",
+      "tags": [
+        "controlling"
+      ],
+      "definition": "processes/controlling/analysis-view.json"
+    }
+  ]
 }

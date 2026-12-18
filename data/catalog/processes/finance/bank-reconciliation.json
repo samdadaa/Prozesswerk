@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-bank-reconciliation",
+  "version": "1.0.0",
+  "title": "Bankabstimmung",
+  "summary": "Bankauszug mit gebuchten Bankposten abstimmen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Bankauszug mit gebuchten Bankposten abstimmen.",
+      "actor": "Finanzbuchhalter",
+      "prerequisites": [
+        "Bankkonto und tatsächlicher Kontoauszug."
+      ],
+      "notes": [
+        "Zahlungsabstimmungsbuchblatt ist ein anderer Ablauf mit Zahlungsbuchung und optionaler Bankabstimmung."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Abstimmung anlegen",
+      "description": "Bankkonto, Auszugsnummer, Datum und Endsaldo erfassen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Bankkontoabstimmungen",
+      "document": "Bankkontoabstimmung",
+      "effects": [
+        {
+          "text": "Abstimmungsbeleg erstellt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Auszugszeilen importieren",
+      "description": "Bankumsätze importieren oder manuell erfassen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Bankkontoabstimmung",
+      "document": "Kontoauszugszeilen",
+      "effects": [
+        {
+          "text": "Bankbewegungen vorhanden"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Posten zuordnen",
+      "description": "Auszugszeilen zu vorhandenen Bankposten abgleichen; fehlende Buchungen prüfen und separat erfassen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Bankkontoabstimmung",
+      "document": "Zuordnungen",
+      "effects": [
+        {
+          "text": "Differenzen sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Abstimmung buchen",
+      "description": "Abgestimmte Posten und Salden kontrollieren und Abstimmungsbeleg buchen.",
+      "actor": "Business Central",
+      "bcPage": "Bankkontoabstimmung",
+      "document": "Gebuchte Bankabstimmung",
+      "effects": [
+        {
+          "text": "Bankposten abgestimmt"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

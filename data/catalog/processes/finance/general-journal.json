@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-general-journal",
+  "version": "1.0.0",
+  "title": "FiBu-Buchblatt",
+  "summary": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+      "actor": "Finanzbuchhalter"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Buchblattzeile erfassen",
+      "description": "Buchungsdatum, Belegnummer, Konto, Betrag und Gegenkonto erfassen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "FiBu Buch.-Blätter",
+      "document": "Buchblattzeile",
+      "effects": [
+        {
+          "text": "Ungebuchter Geschäftsvorfall"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Kontierung prüfen",
+      "description": "Dimensionen, zulässige Buchungsperiode und ggf. Steuer prüfen; Soll und Haben abstimmen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "FiBu Buch.-Blatt",
+      "document": "Buchungsvorschau",
+      "effects": [
+        {
+          "text": "Kontierung nachvollziehbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Buchblatt buchen",
+      "description": "Geprüfte Zeilen buchen.",
+      "actor": "Business Central",
+      "bcPage": "FiBu Buch.-Blatt",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Salden werden aktualisiert"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Posten kontrollieren",
+      "description": "Gebuchte Sachposten anhand Belegnummer prüfen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Sachposten",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Buchung nachvollziehbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "crm-contact",
+  "version": "1.0.0",
+  "title": "Geschäftskontakt entwickeln",
+  "summary": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+  "module": "crm",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Native BC-Beziehungsverwaltung; kein Dynamics-365-Sales-Backend vorausgesetzt."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Firmenkontakt anlegen",
+      "description": "Unternehmen mit Kontaktdaten und Zuordnung erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontakte",
+      "document": "Firmenkontakt",
+      "effects": [
+        {
+          "text": "Zentraler Ansprechpartner-Kontext"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Personenkontakt zuordnen",
+      "description": "Ansprechpartner der Organisation erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontakte",
+      "document": "Personenkontakt",
+      "effects": [
+        {
+          "text": "Person mit Firma verbunden"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Beziehungsdaten pflegen",
+      "description": "Branche, Geschäftsbeziehungen und relevante Merkmale ergänzen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontaktkarte",
+      "document": "Kontaktprofil",
+      "effects": [
+        {
+          "text": "Segmentierung möglich"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Debitor verknüpfen",
+      "description": "Bei Bedarf vorhandenen Debitor verknüpfen oder entsprechend den Regeln anlegen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontaktkarte",
+      "document": "Kontakt-Debitor-Beziehung",
+      "effects": [
+        {
+          "text": "Vertrieb und Stammdaten verbunden"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

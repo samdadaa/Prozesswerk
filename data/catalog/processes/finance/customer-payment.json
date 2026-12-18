@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-customer-payment",
+  "version": "1.0.0",
+  "title": "Zahlungseingang und OP-Ausgleich",
+  "summary": "Kundenzahlung einer oder mehreren offenen Rechnungen zuordnen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Kundenzahlung einer oder mehreren offenen Rechnungen zuordnen.",
+      "actor": "Debitorenbuchhalter",
+      "prerequisites": [
+        "Gebuchte offene Debitorenrechnung und tatsächlicher Zahlungseingang."
+      ],
+      "notes": [
+        "Beispiel ohne Skonto, Toleranzen oder Kursdifferenzen."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Zahlung erfassen",
+      "description": "Debitor, Zahlungsbetrag, Bankgegenkonto und Belegreferenz angeben.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Zahlungszeile",
+      "effects": [
+        {
+          "text": "Zahlungsbuchung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Offene Posten auswählen",
+      "description": "Zahlung den zutreffenden offenen Rechnungen zuordnen.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Debitorenpostenausgleich",
+      "document": "Ausgleichszuordnung",
+      "effects": [
+        {
+          "text": "Ausgleichsbetrag festgelegt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Zahlungsbetrag prüfen",
+      "description": "Reicht der Betrag zur vollständigen Deckung des ausgewählten Rechnungspostens?",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Zahlungseingangs Buch.-Blatt"
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Vollständig ausgleichen",
+      "description": "Zahlung buchen und vollständigen Ausgleich durchführen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Rechnung geschlossen, sofern keine Restbeträge bestehen"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Teilzahlung buchen",
+      "description": "Zahlung buchen und nur zugeordneten Teilbetrag ausgleichen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Restbetrag bleibt offen"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Debitorenbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Vollzahlung",
+      "condition": "Vollzahlung"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n5",
+      "label": "Teilzahlung",
+      "condition": "Teilzahlung"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "end"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Vollzahlung",
+      "description": "Beispielpfad: Vollzahlung",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Teilzahlung",
+      "description": "Beispielpfad: Teilzahlung",
+      "decisions": {
+        "n3": "e5"
+      }
+    }
+  ]
+}

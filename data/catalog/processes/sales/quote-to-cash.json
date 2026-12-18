@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-quote-to-cash",
+  "version": "1.0.0",
+  "title": "Angebot bis Zahlung",
+  "summary": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Debitor, Artikel, Buchungseinrichtung, verfügbarer Bestand und ggf. Freigabe."
+      ],
+      "notes": [
+        "Beispiel für einen Lagerartikel. Lagerhandling und Sachkontenbuchung bei Lieferung hängen von Lager- und Kostenbuchungseinrichtung ab."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Angebot erstellen",
+      "description": "Kunde, Artikel, Menge, Preis und Gültigkeit erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsangebote",
+      "document": "Verkaufsangebot",
+      "effects": [
+        {
+          "text": "Noch keine Bestands- oder Finanzbuchung"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Auftrag erstellen",
+      "description": "Akzeptiertes Angebot in Verkaufsauftrag umwandeln, Liefertermin prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Offener Auftrag und Bedarf"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Liefer- und Rechnungsvariante",
+      "description": "Auswählen, ob Lieferung und Rechnung getrennt oder gemeinsam gebucht werden.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsauftrag"
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Lieferung buchen",
+      "description": "Gelieferte Menge buchen, ggf. über Lagerbeleg.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag / Warenausgang",
+      "document": "Gebuchte Verkaufslieferung",
+      "effects": [
+        {
+          "text": "Artikelposten für Lagerabgang; noch keine Forderung aus der Lieferung allein"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Gelieferte, fakturierbare Mengen abrechnen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Debitorenposten und Sachposten; ggf. MwSt.-Posten und Wertposten"
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "posting",
+      "title": "Liefern und fakturieren",
+      "description": "Lieferung und Rechnung in einem Buchungsvorgang erzeugen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufslieferung und Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Bestandsabgang und Forderung mit zugehörigen Posten"
+        }
+      ]
+    },
+    {
+      "id": "n7",
+      "type": "posting",
+      "title": "Zahlung buchen und ausgleichen",
+      "description": "Kundenzahlung erfassen und dem offenen Rechnungsbetrag zuordnen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Forderung wird je nach Zahlungsbetrag ganz oder teilweise ausgeglichen"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Getrennt",
+      "condition": "Getrennt"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n3",
+      "to": "n6",
+      "label": "Gemeinsam",
+      "condition": "Gemeinsam"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "n7"
+    },
+    {
+      "id": "e8",
+      "from": "n6",
+      "to": "n7"
+    },
+    {
+      "id": "e9",
+      "from": "n7",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Getrennt",
+      "description": "Beispielpfad: Getrennt",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Gemeinsam",
+      "description": "Beispielpfad: Gemeinsam",
+      "decisions": {
+        "n3": "e6"
+      }
+    }
+  ]
+}

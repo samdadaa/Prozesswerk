@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-to-stock",
+  "version": "1.0.0",
+  "title": "Montage für Lager",
+  "summary": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+      "actor": "Montage"
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Montageauftrag anlegen",
+      "description": "Montageartikel, Menge und Lagerort erfassen; Komponenten übernehmen.",
+      "actor": "Montage",
+      "bcPage": "Montageaufträge",
+      "document": "Montageauftrag",
+      "effects": [
+        {
+          "text": "Komponentenbedarf erzeugt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Komponenten bereitstellen",
+      "description": "Bestand und ggf. Lagerhandling prüfen.",
+      "actor": "Montage",
+      "bcPage": "Montageauftrag",
+      "document": "Montagezeilen",
+      "effects": [
+        {
+          "text": "Material verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Montage buchen",
+      "description": "Verbrauch und Montageausbringung gemeinsam buchen.",
+      "actor": "Business Central",
+      "bcPage": "Montageauftrag",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Komponentenbestand sinkt; Montageartikelbestand steigt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ergebnis prüfen",
+      "description": "Artikel- und Wertposten kontrollieren.",
+      "actor": "Montage",
+      "bcPage": "Artikelposten",
+      "document": "Gebuchte Montage",
+      "effects": [
+        {
+          "text": "Montagekosten nachvollziehbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Montage"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

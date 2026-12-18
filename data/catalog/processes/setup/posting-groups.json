@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-posting-groups",
+  "version": "1.0.0",
+  "title": "Buchungsgruppen einrichten",
+  "summary": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+      "actor": "Finanzbuchhalter",
+      "prerequisites": [
+        "Kontenplan; fachliche Kontierungsregeln."
+      ],
+      "notes": [
+        "Kontierung und Steuer Behandlung hängen von Einrichtung, Land und Vorgang ab."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Kontenplan prüfen",
+      "description": "Benötigte Erlös-, Aufwands-, Bestands- und Personenkonten festlegen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Kontenplan",
+      "document": "Sachkonten",
+      "effects": [
+        {
+          "text": "Zielkonten vorhanden"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäfts- und Produktbuchungsgruppen",
+      "description": "Gruppen definieren und Konten je relevanter Kombination in der Buchungsmatrix einrichten.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Buchungsmatrix Einrichtung",
+      "document": "Buchungsmatrix",
+      "effects": [
+        {
+          "text": "Zuordnung für Erlöse und Aufwände"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "MwSt.- und weitere Gruppen",
+      "description": "MwSt.-Buchungsmatrix sowie Debitoren-, Kreditoren- und Lagerbuchungsgruppen einrichten.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "MwSt.-Buchungsmatrix Einrichtung",
+      "document": "Buchungsgruppen",
+      "effects": [
+        {
+          "text": "Steuer- und Nebenbuchkonten festgelegt"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Stammdaten zuordnen",
+      "description": "Passende Buchungsgruppen in Debitoren, Kreditoren und Artikeln pflegen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Debitoren / Kreditoren / Artikel",
+      "document": "Stammdaten",
+      "effects": [
+        {
+          "text": "Buchungslogik kann die Einrichtung verwenden"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Buchungsvorschau prüfen",
+      "description": "Repräsentative Belege in Testumgebung simulieren und erwartete Posten prüfen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Verkaufsauftrag / Einkaufsbestellung",
+      "document": "Buchungsvorschau",
+      "effects": [
+        {
+          "text": "Fehlkonfigurationen vor Produktivbuchung erkennbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

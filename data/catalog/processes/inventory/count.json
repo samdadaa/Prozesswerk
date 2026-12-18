@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-count",
+  "version": "1.0.0",
+  "title": "Inventur",
+  "summary": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+      "actor": "Lagerverantwortlicher",
+      "prerequisites": [
+        "Beispiel für Lagerort ohne gesteuerte Einlagerung und Kommissionierung."
+      ],
+      "notes": [
+        "Erweiterte Lagerorte erfordern Lagerinventur und Synchronisation der Lager-/Artikelposten."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Sollbestand berechnen",
+      "description": "Artikel und Lagerorte für Inventur auswählen und erwartete Mengen berechnen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Inventurzeilen",
+      "effects": [
+        {
+          "text": "Sollmengen erfasst"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Istbestand zählen",
+      "description": "Tatsächlich vorhandene Mengen erfassen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Zählmengen",
+      "effects": [
+        {
+          "text": "Abweichungen sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Differenzen prüfen",
+      "description": "Zählergebnis und Einheiten plausibilisieren, ggf. erneut zählen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Inventurdifferenzen",
+      "effects": [
+        {
+          "text": "Freigegebene Korrekturmengen"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Inventur buchen",
+      "description": "Positive bzw. negative Differenzen buchen.",
+      "actor": "Business Central",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Systembestand angepasst"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-consumption-output",
+  "version": "1.0.0",
+  "title": "Verbrauch und Istmeldung",
+  "summary": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+      "actor": "Produktion",
+      "prerequisites": [
+        "Freigegebener Fertigungsauftrag; Beispiel mit manuellen Buchungen."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Komponentenbedarf prüfen",
+      "description": "Geplante Komponenten und offene Mengen des freigegebenen Auftrags anzeigen.",
+      "actor": "Produktion",
+      "bcPage": "Fertigungsauftragskomponenten",
+      "document": "Komponentenbedarf",
+      "effects": [
+        {
+          "text": "Sollverbrauch sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Verbrauch erfassen",
+      "description": "Verbrauchte Mengen mit Lagerort und Verfolgungsnummern buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verbrauchs Buch.-Blatt",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Materialabgang und Istverbrauch"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Arbeitsgänge rückmelden",
+      "description": "Istzeiten, Gutmenge und ggf. Ausschuss dokumentieren.",
+      "actor": "Produktion",
+      "bcPage": "Istmeldungs Buch.-Blatt",
+      "document": "Istmeldungszeilen",
+      "effects": [
+        {
+          "text": "Ist-Daten vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Istmeldung buchen",
+      "description": "Rückmeldung buchen; bei relevanter Endoperation Ausbringung des Fertigartikels erfassen.",
+      "actor": "Business Central",
+      "bcPage": "Istmeldungs Buch.-Blatt",
+      "document": "Kapazitäts- und Artikelposten",
+      "effects": [
+        {
+          "text": "Istzeiten und ggf. Fertigbestand erfasst"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Soll-Ist vergleichen",
+      "description": "Geplante und gebuchte Mengen/Zeiten abgleichen.",
+      "actor": "Produktion",
+      "bcPage": "Fertigungsauftrag",
+      "document": "Auftragsstatistik",
+      "effects": [
+        {
+          "text": "Abweichungen sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktion"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

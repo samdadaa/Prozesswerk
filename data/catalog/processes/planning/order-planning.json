@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-order-planning",
+  "version": "1.0.0",
+  "title": "Auftragsbezogene Planung",
+  "summary": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+      "actor": "Produktionsplaner"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Auftragsbedarf anzeigen",
+      "description": "Bedarfe aus Verkäufen oder Komponenten im Auftragsplan anzeigen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Bedarfszeilen",
+      "effects": [
+        {
+          "text": "Ungedeckte Mengen sichtbar"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Versorgung bestimmen",
+      "description": "Beschaffungsmethode, Lagerort, verfügbare Menge und Termin prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Planungszeilen",
+      "effects": [
+        {
+          "text": "Konkrete Versorgung vorgeschlagen"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Versorgungsauftrag erstellen",
+      "description": "Passende Beschaffung aus ausgewählten Vorschlagszeilen erzeugen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Einkaufs- / Fertigungs- / Montage- / Umlagerungsauftrag",
+      "effects": [
+        {
+          "text": "Bedarf kann durch neuen Auftrag gedeckt werden"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktionsplaner"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

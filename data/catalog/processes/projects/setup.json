@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-setup",
+  "version": "1.0.0",
+  "title": "Projekt planen",
+  "summary": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+      "actor": "Projektleiter"
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Projekt anlegen",
+      "description": "Kundenbezug, Beschreibung, Projektbuchungsgruppe und Status definieren.",
+      "actor": "Projektleiter",
+      "bcPage": "Projekte",
+      "document": "Projektkarte",
+      "effects": [
+        {
+          "text": "Projektstamm vorhanden"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Aufgaben strukturieren",
+      "description": "Projektaufgaben und relevante Buchungsaufgaben einrichten.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektaufgaben",
+      "document": "Aufgabenstruktur",
+      "effects": [
+        {
+          "text": "Arbeitspakete festgelegt"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Planungszeilen erfassen",
+      "description": "Budgetierte und fakturierbare Mengen, Ressourcen, Artikel und Beträge planen.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Projektbudget / Abrechnungsplan",
+      "effects": [
+        {
+          "text": "Sollkosten und Erlöse planbar"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Projekt freigeben",
+      "description": "Projektplanung prüfen und Status für operative Erfassung setzen.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektkarte",
+      "document": "Projektstatus",
+      "effects": [
+        {
+          "text": "Projektbearbeitung möglich"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektleiter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

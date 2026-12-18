@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-to-order",
+  "version": "1.0.0",
+  "title": "Auftragsmontage",
+  "summary": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+      "actor": "Vertrieb / Montage",
+      "prerequisites": [
+        "Artikel mit Montagepolitik Auftragsmontage; passender Lagerprozess."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Verkaufsauftrag anlegen",
+      "description": "Auftragsmontageartikel und erforderliche Menge erfassen.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Montagebedarf aus Verkauf"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Verknüpften Montageauftrag prüfen",
+      "description": "Komponenten und benötigte Menge im verbundenen Auftrag kontrollieren.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Auftragsmontage",
+      "document": "Verknüpfter Montageauftrag",
+      "effects": [
+        {
+          "text": "Montage vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Montage durchführen",
+      "description": "Komponenten bereitstellen und konfigurierte Mengen montieren.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Montageauftrag",
+      "document": "Montagezeilen",
+      "effects": [
+        {
+          "text": "Montagebereit zur Lieferung"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Verkauf liefern",
+      "description": "Verkaufslieferung buchen; gekoppelte Auftragsmontage wird im vorgesehenen Buchungsprozess mitgebucht.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Montageposten / Verkaufslieferung",
+      "effects": [
+        {
+          "text": "Komponentenverbrauch, Montageausbringung und Verkaufsabgang"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Verkaufsrechnung buchen",
+      "description": "Gelieferte Menge abrechnen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Forderung entsteht"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb / Montage"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

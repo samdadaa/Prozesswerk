@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-requisition",
+  "version": "1.0.0",
+  "title": "Bestellvorschläge",
+  "summary": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+      "actor": "Einkauf",
+      "prerequisites": [
+        "Beispiel mit Einkauf als Beschaffungsmethode."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Artikelparameter prüfen",
+      "description": "Lieferanten, Wiederbeschaffungszeit, Meldebestand und ggf. Lagerhaltungsdaten prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Artikelkarte",
+      "document": "Planungsparameter",
+      "effects": [
+        {
+          "text": "Berechnung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Plan berechnen",
+      "description": "Bedarf und vorhandene Versorgung im Bestellvorschlag berechnen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Vorschlagszeilen",
+      "effects": [
+        {
+          "text": "Beschaffungsbedarf vorgeschlagen"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vorschläge bewerten",
+      "description": "Mengen, Termine, Lieferanten und Ereignismeldungen prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Akzeptierte Vorschläge",
+      "effects": [
+        {
+          "text": "Ausführung vorbereitet"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Bestellungen erzeugen",
+      "description": "Akzeptierte Einkaufsvorschläge übernehmen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Einkaufsbestellungen",
+      "effects": [
+        {
+          "text": "Beschaffungsaufträge erstellt"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

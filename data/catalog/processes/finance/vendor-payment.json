@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-vendor-payment",
+  "version": "1.0.0",
+  "title": "Lieferantenzahlung",
+  "summary": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+      "actor": "Kreditorenbuchhalter",
+      "prerequisites": [
+        "Offene Kreditorenposten, berechtigte Zahlungsfreigabe."
+      ],
+      "notes": [
+        "Bankexport und Bankbuchungszeitpunkt hängen vom tatsächlichen Zahlungsworkflow ab."
+      ]
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Fälligkeiten ermitteln",
+      "description": "Offene Kreditorenposten nach Fälligkeit prüfen, ggf. Zahlungsvorschlag erzeugen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Zahlungsvorschlag",
+      "effects": [
+        {
+          "text": "Zu zahlende Posten ermittelt"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zahlung vorbereiten",
+      "description": "Betrag, Bankverbindung und Ausgleich kontrollieren; Zahlungsdatei bei eingerichtetem Format erstellen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Zahlungszeilen",
+      "effects": [
+        {
+          "text": "Freigabereife Zahlungsdaten"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Zahlung ausführen",
+      "description": "Zahlung über den vereinbarten Bankprozess autorisieren und ausführen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Bankprozess",
+      "document": "Zahlungsanweisung",
+      "effects": [
+        {
+          "text": "Bankzahlung veranlasst"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Zahlung buchen und ausgleichen",
+      "description": "Ausgeführte Zahlung mit Kreditorenposten abgleichen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Kreditorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Verbindlichkeit reduziert"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Kreditorenbuchhalter"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

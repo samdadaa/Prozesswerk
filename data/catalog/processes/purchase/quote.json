@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-quote",
+  "version": "1.0.0",
+  "title": "Anfrage zur Bestellung",
+  "summary": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+      "actor": "Einkauf"
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Anfrage erstellen",
+      "description": "Lieferant, Artikel oder Leistung und Menge angeben.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsanfragen",
+      "document": "Einkaufsanfrage",
+      "effects": [
+        {
+          "text": "Ungebuchte Anfrage"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Angebot bewerten",
+      "description": "Lieferantenangebot, Preis, Lieferzeit und Konditionen prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsanfrage",
+      "document": "Angebotsdaten",
+      "effects": [
+        {
+          "text": "Bestellentscheidung getroffen"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Bestellung erstellen",
+      "description": "Akzeptierte Anfrage in Einkaufsbestellung umwandeln.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Offene Beschaffung; noch keine Verbindlichkeit"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

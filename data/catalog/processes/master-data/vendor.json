@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-vendor",
+  "version": "1.0.0",
+  "title": "Kreditor anlegen",
+  "summary": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+      "actor": "Einkauf"
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Lieferantenkarte erstellen",
+      "description": "Kreditor ggf. über Vorlage anlegen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditoren",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Kreditorennummer vergeben"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäfts- und Zahlungsdaten pflegen",
+      "description": "Adresse, Zahlungsbedingungen, Währung und verifizierte Bankdaten erfassen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditorenkarte",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Vorgaben für Einkauf und Zahlung"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Buchungsgruppen und Dimensionen",
+      "description": "Passende Gruppen, Steuermerkmale und Dimensionen hinterlegen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditorenkarte",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Kontierungsvorgaben verfügbar"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Testbestellung prüfen",
+      "description": "Belegvorschläge prüfen, ohne produktiv zu buchen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Testbestellung",
+      "effects": [
+        {
+          "text": "Kreditor verwendbar"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

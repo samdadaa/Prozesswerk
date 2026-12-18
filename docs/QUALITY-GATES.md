@@ -22,3 +22,23 @@
 - BC-Adapter per Mock prüfen; tatsächliche AL-Kompilierung und Control-Add-in-Ausführung in Sandbox separat bestätigen.
 - Fehlende Sandbox/Zugang, Zielversion oder IDs als offenes Gate kennzeichnen.
 - README mit validierten Befehlen, Build-Artefakten und Integrationsschritten aktualisieren.
+
+## Test-Befehle und Build-Matrix (Stand Phase 1)
+| Gate | Befehl | Prüft |
+| --- | --- | --- |
+| Typen | `npm run typecheck` | TypeScript strict über src, tests, scripts, Konfiguration |
+| Lint | `npm run lint` | ESLint (typescript-eslint), inkl. Skripte |
+| Unit/Integration | `npm run test` | Validierung, Schema-Übereinstimmung (ajv), Repository, Workflow, App+Mock-Host, Standalone-/BC-Adapter, AL-Vertrag |
+| Daten | `npm run validate:data` | `data/` gegen den Vertrag (gleicher Code wie Laufzeit) |
+| Build | `npm run build` | `dist/pages`, `dist/offline`, `dist/bc`, BC-Ressourcenübergabe |
+| Artefakte | `npm run verify:dist` | relative Pfade, keine externen URLs, Unterpfad `/sub/prozesswerk/`, file://-Start, BC-Mock im Browser |
+| Dev-E2E | `npm run verify:dev` | Fixture: Katalog → Prozess → Workflow → Renderer im Headless-Browser |
+| Alles | `npm run check` | alle obigen in Reihenfolge (CI: `.github/workflows/ci.yml`) |
+
+| Ziel | Build-Modus | Daten | Ausgabe |
+| --- | --- | --- | --- |
+| GitHub Pages | `pages` | fetch (`./data/…`) | `dist/pages/` |
+| Offline | `offline` | eingebettet | `dist/offline/prozesswerk.html` |
+| BC | `bc` | eingebettet | `dist/bc/prozesswerk.{js,css}` → `platform/business-central/resources/` |
+
+**Nicht automatisiert prüfbar (offen):** AL-Kompilierung, Ausführung in BC-Sandbox, BC-CSP/Iframe-Verhalten, echte Browser-Matrix (nur Chrome headless), visuelle/Accessibility-Prüfungen (Phase 2).

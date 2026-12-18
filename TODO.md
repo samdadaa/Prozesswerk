@@ -6,39 +6,41 @@ Reihenfolge: Claude (Phase 1) → GPT (Phase 2) → Integration und Abnahme (Pha
 
 ## Phase 1 – Fundament und Übergabe (Claude)
 
-### ☐ PW-001 | Claude – Projektstruktur und Toolchain
+### ☑ PW-001 | Claude – Projektstruktur und Toolchain
 - Verzeichnisstruktur überprüfen; Vite/TypeScript-Projekt, package.json, Lockfile, TypeScript strict, Lint und Test-Runner einrichten.
 - Minimalen ausführbaren technischen Einstieg erstellen, ohne finales UI-Design.
 - Abnahme: Install, Dev-Start, Typecheck, Tests und Produktionsbuild reproduzierbar.
 
-### ☐ PW-002 | Claude – Datenmodell und JSON-Schema
+### ☑ PW-002 | Claude – Datenmodell und JSON-Schema
 - Datenvertrag aus docs/PROCESS-MODEL.md in TS-Typen und JSON Schema umsetzen; Katalog und Prozess-Repository.
 - Eine minimale, klar als Test-Fixture gekennzeichnete Prozessdefinition mit Abzweigung erstellen.
 - Abnahme: gültige Definition wird geladen, fehlerhafte IDs/Kanten/Startpunkte werden erkannt.
 
-### ☐ PW-003 | Claude – Workflow-Kern und öffentliche Schnittstellen
+### ☑ PW-003 | Claude – Workflow-Kern und öffentliche Schnittstellen
 - Zustandsmodell, aktuelle Schritte, Pfadverfolgung, Entscheidungen, Zurück/Nächster Schritt, Reset und deterministische Tests.
 - Renderer- und Animationsschnittstelle definieren, keine finale Visualisierung.
 - Abnahme: Workflow-Logik funktioniert unabhängig von DOM, Host und Animation.
 
-### ☐ PW-004 | Claude – Host-Abstraktion
+### ☑ PW-004 | Claude – Host-Abstraktion
 - Gemeinsamen App-Bootstrap, Standalone- und BC-Host-Verträge, Mock-Host, Theme-/Resize-/Initialisierungsereignisse.
 - Abnahme: gleiche App-API lässt sich ohne echten BC-Zugriff testen.
 
-### ☐ PW-005 | Claude – Build und plattformübergreifendes Packaging
+### ☑ PW-005 | Claude – Build und plattformübergreifendes Packaging
 - Static/GitHub-Pages, Offline-Lokal und BC-Ressourcenpaket vorbereiten. Relative Pfade, keine externen Runtime-Abhängigkeiten.
 - GitHub-Actions-Workflow für CI/Build vorbereiten; kein Release ohne Freigabe.
 - Abnahme: alle Web-Artefakttypen gebaut und überprüft; AL-spezifische Abnahme separat.
 
-### ☐ PW-006 | Claude – BC AL-Integrationsgerüst
+### ☑ PW-006 | Claude – BC AL-Integrationsgerüst
 - Isoliertes AL-Projekt mit sinnvoller Struktur, Control-Add-in-Ressourcenvertrag, Page-Bootstrap und Build-Übergabe vorbereiten.
 - Offene Zielversion, Publisher, IDs und erforderliche Symbole dokumentieren; keine produktiven IDs behaupten.
 - Abnahme: nachvollziehbarer Integrationsweg, Mock-Test; echte Kompilierung falls Umgebung konfiguriert.
+- **Abgenommen mit Vorbehalt:** Mock-Test grün; AL-Kompilierung/BC-Sandbox **offen** (kein AL-Compiler, keine Zielversion/Publisher/IDs bestätigt).
 
-### ☐ PW-007 | Claude – Harness, Quality Gates und Übergabe an GPT
+### ☑ PW-007 | Claude – Harness, Quality Gates und Übergabe an GPT
 - Testbefehle und Build-Matrix dokumentieren, technische Tests ausführen, Architekturentscheidungen festhalten.
 - docs/HANDOFF.md aktualisieren; GPT erhält Datenverträge, funktionsfähigen Bootstrap und klare Einstiegspunkte.
 - Abnahme: Phase-1-Gates erfüllt; noch nicht prüfbare Host-Gates ausdrücklich markieren.
+- Ergebnis: siehe docs/HANDOFF.md (Testergebnisse, offene Host-Gates).
 
 ## Phase 2 – Produkt, UI und Workflows (GPT)
 

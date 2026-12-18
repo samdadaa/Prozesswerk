@@ -1,0 +1,16 @@
+{
+  "_hinweis": "TEMPLATE. Wird von scripts/configure-bc.mjs nach app.json gerendert, sobald BC-Zielversion, Publisher und ID-Bereich bestätigt sind. Nichts hier ist bestätigt.",
+  "id": "{{APP_ID_GUID}}",
+  "name": "Prozesswerk",
+  "publisher": "{{PUBLISHER}}",
+  "version": "0.1.0.0",
+  "brief": "Interaktive Prozesslandkarte (read-only)",
+  "description": "Visualisiert Geschäftsprozesse in Business Central über ein JavaScript Control Add-in.",
+  "platform": "{{PLATFORM_VERSION}}",
+  "application": "{{APPLICATION_VERSION}}",
+  "runtime": "{{RUNTIME_VERSION}}",
+  "idRanges": [{ "from": 0, "to": 0 }],
+  "resourceExposurePolicy": { "allowDebugging": false, "allowDownloadingSource": false, "includeSourceInSymbolFile": false },
+  "target": "Cloud",
+  "features": ["NoImplicitWith"]
+}

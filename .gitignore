@@ -11,3 +11,8 @@ test-results/
 .env.*
 !.env.example
 .DS_Store
+
+# BC: generierte Ressourcen/Konfiguration (werden von npm run build bzw. configure-bc erzeugt)
+platform/business-central/resources/prozesswerk.js
+platform/business-central/resources/prozesswerk.css
+platform/business-central/app.json

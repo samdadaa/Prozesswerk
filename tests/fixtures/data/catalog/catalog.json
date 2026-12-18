@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../data/schema/catalog.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "processes": [
+    {
+      "processId": "fixture-branching",
+      "name": "[TEST-FIXTURE] Abzweigung",
+      "category": "fixture",
+      "summary": "Rein technische Test-Fixture.",
+      "tags": ["fixture"],
+      "definition": "processes/fixture-branching.process.json"
+    }
+  ]
+}

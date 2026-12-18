@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../data/schema/process.schema.json",
+  "schemaVersion": 1,
+  "id": "fixture-branching",
+  "version": "0.0.1",
+  "language": "de",
+  "title": "[TEST-FIXTURE] Abzweigung",
+  "summary": "Rein technische Test-Fixture. Kein fachlicher Inhalt, nicht für Anwender gedacht.",
+  "module": "fixture",
+  "startNodeId": "start",
+  "nodes": [
+    { "id": "start", "type": "start", "title": "Start", "description": "Technischer Startpunkt." },
+    { "id": "a", "type": "task", "title": "Schritt A", "description": "Gemeinsamer erster Schritt.", "actor": "Testrolle", "bcPage": "Testseite" },
+    { "id": "choose", "type": "decision", "title": "Entscheidung", "description": "Wahl zwischen Pfad X und Pfad Y." },
+    { "id": "x", "type": "document", "title": "Pfad X", "description": "Erster Zweig.", "document": "Testbeleg", "effects": [{ "kind": "document", "text": "Testbeleg entsteht." }] },
+    { "id": "y", "type": "posting", "title": "Pfad Y", "description": "Zweiter Zweig.", "effects": [{ "kind": "other", "text": "Testbuchung." }], "notes": ["Nur Test."] },
+    { "id": "join", "type": "task", "title": "Zusammenführung", "description": "Beide Zweige münden hier." },
+    { "id": "end", "type": "end", "title": "Ende", "description": "Technischer Endpunkt." }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "a" },
+    { "id": "e2", "from": "a", "to": "choose" },
+    { "id": "e3", "from": "choose", "to": "x", "label": "Pfad X", "isDefault": true },
+    { "id": "e4", "from": "choose", "to": "y", "label": "Pfad Y", "condition": "Nur im Test." },
+    { "id": "e5", "from": "x", "to": "join" },
+    { "id": "e6", "from": "y", "to": "join" },
+    { "id": "e7", "from": "join", "to": "end" }
+  ],
+  "scenarios": [
+    { "id": "via-y", "title": "Über Pfad Y", "description": "Testszenario.", "decisions": { "choose": "e4" } }
+  ]
+}

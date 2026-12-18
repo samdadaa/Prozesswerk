@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "Prozesswerk Prozesskatalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "language", "processes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "language": { "type": "string", "pattern": "\\S" },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["processId", "name", "category", "summary", "tags", "definition"],
+        "properties": {
+          "processId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,63}$" },
+          "name": { "type": "string", "pattern": "\\S" },
+          "category": { "type": "string", "pattern": "\\S" },
+          "summary": { "type": "string", "pattern": "\\S" },
+          "tags": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+          "definition": {
+            "type": "string",
+            "description": "Relativer .json-Pfad zur Katalogdatei, ohne Schema, ohne führenden Slash, ohne '..'.",
+            "pattern": "^(?![A-Za-z][A-Za-z0-9+.-]*:)(?!/)(?!.*\\\\)(?!(.*/)?\\.\\.(/|$)).*\\.json$"
+          }
+        }
+      }
+    }
+  }
+}

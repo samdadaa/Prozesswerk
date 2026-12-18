@@ -1,0 +1,38 @@
+# CI: prüft und baut alle Web-Artefakte. Bewusst KEIN Deployment, Release oder Publish (Freigabe durch den Benutzer nötig).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run validate:data
+      - run: npm run build
+      # Browser-Smoke nutzt das auf ubuntu-latest vorinstallierte Chrome (CHROME_BIN bei Bedarf setzen).
+      - run: CHROME_BIN="$(command -v google-chrome || command -v chromium || true)" npm run verify:dist
+      - run: CHROME_BIN="$(command -v google-chrome || command -v chromium || true)" npm run verify:dev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prozesswerk-dist
+          path: |
+            dist/pages
+            dist/offline
+            dist/bc
+          if-no-files-found: error

@@ -99,12 +99,15 @@ describe('JSON Schema stimmt mit der Laufzeitvalidierung überein', () => {
   });
 
   it('alle Dateien unter data/ erfüllen Schema UND Laufzeitvalidierung', () => {
-    for (const f of listJsonFiles(join(ROOT, 'data', 'catalog'))) {
+    const catalogDir = join(ROOT, 'data', 'catalog');
+    const nestedProcesses = new Set(listJsonFiles(join(catalogDir, 'processes')));
+    for (const f of listJsonFiles(catalogDir)) {
+      if (nestedProcesses.has(f)) continue;
       const j = readJson(f);
       expect(catValidate(j), f).toBe(true);
       expect(validateCatalog(j).ok, f).toBe(true);
     }
-    for (const f of listJsonFiles(join(ROOT, 'data', 'processes'))) {
+    for (const f of [...nestedProcesses, ...listJsonFiles(join(ROOT, 'data', 'processes'))]) {
       const j = readJson(f);
       expect(procValidate(j), f).toBe(true);
       expect(validateProcess(j).ok, f).toBe(true);

@@ -12,20 +12,19 @@ Prozesswerk erklärt Geschäftsprozesse visuell: Nutzer wählen einen Prozess au
 - Read-only-Lern- und Visualisierungsanwendung: keine Buchungen oder Änderungen in BC ausführen.
 
 ## Start
-Phase 1 (technisches Fundament) ist umgesetzt: Toolchain, Datenvertrag, Workflow-Kern, Host-Abstraktion, Build-Ziele und BC-Gerüst. Es gibt noch **keine fertige Oberfläche** – `src/ui/shell.ts` ist ein ungestylter technischer Einstieg; der Prozesskatalog (`data/catalog/catalog.json`) ist bewusst leer, bis GPT in Phase 2 die Workflows liefert.
+Die Prozessübersicht enthält 52 Prozesse. Die drei [geprüften Lernabläufe](docs/PHASE-2.md) zu Verkauf, Einkauf und Zahlungseingang stehen am Anfang. Die Integration und finale Abnahme in Phase 3 stehen aus.
 
 Voraussetzung: Node.js ≥ 22.18 (getestet mit 24).
 ```bash
 npm ci               # reproduzierbare Installation (Lockfile)
-npm start            # Startpunkt zum Ausprobieren: öffnet den Browser mit der Test-Fixture (http://localhost:5173/)
+npm start            # Startpunkt zum Ausprobieren: öffnet die Prozessübersicht (http://localhost:5173/)
 npm run dev          # Dev-Server ohne Fixture (zeigt nur echte Prozesse aus data/); http://localhost:5173/?fixture#/process/fixture-branching zeigt die Test-Fixture
 npm run check        # typecheck + lint + test + validate:data + build + verify:dist + verify:dev
 ```
-1. Nächster Schritt: GPT, Phase 2 (PW-008 ff.) – Einstieg siehe `docs/HANDOFF.md`.
-2. Danach Integration und Abnahme der Phase 3.
+
 
 ## Lokal ausprobieren
-- `npm start`: Dev-Server, Browser öffnet die technische Shell mit der Test-Fixture (Weiter/Zurück/Entscheidung/Reset). Ohne `?fixture` erscheinen nur echte Prozesse aus `data/` (aktuell keine).
+- `npm start`: Prozess suchen oder nach Modul filtern, öffnen und mit „Abspielen“ oder „Weiter“ durchlaufen. An einer Entscheidung den Pfad im Diagramm oder im Detailbereich wählen.
 - Ohne Server: `npm run build:offline`, dann `dist/offline/prozesswerk.html` per Doppelklick öffnen.
 
 ## Neue Prozesse in BC
@@ -40,7 +39,7 @@ Prozess-JSON unter `data/processes/…` ablegen und in `data/catalog/catalog.jso
 | `npm run build` | alle Ziele nach `dist/pages`, `dist/offline`, `dist/bc` + BC-Ressourcenübergabe |
 | `npm run build:pages` / `build:offline` / `build:bc` | einzelne Ziele |
 | `npm run verify:dist` | Artefakte prüfen (relative Pfade, keine externen URLs, Unterpfad, file://, BC-Mock) |
-| `npm run verify:dev` | Ende-zu-Ende-Smoke mit der Test-Fixture im Headless-Browser |
+| `npm run verify:dev` | Fixture und drei Lernabläufe in Chrome mit Screenshots |
 
 Die Browser-Smokes nutzen ein vorhandenes Chrome/Chromium (`CHROME_BIN`); ohne Browser werden sie als SKIPPED ausgewiesen, nicht als bestanden.
 
@@ -51,7 +50,7 @@ Die Browser-Smokes nutzen ein vorhandenes Chrome/Chromium (`CHROME_BIN`); ohne B
 | Offline/Lokal | `dist/offline/prozesswerk.html` – eine eigenständige HTML-Datei |
 | Business Central | `dist/bc/prozesswerk.{js,css}` → `platform/business-central/resources/` plus AL Control Add-in (siehe dortige README) |
 
-Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängigkeiten. Die Render-/Animationsschicht ist als Schnittstelle definiert; die Bibliothekswahl trifft GPT in Phase 2.
+Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängigkeiten. Die Ansicht verwendet HTML, SVG und die Web Animations API.
 
 ## Dokumentation
 - [Projektregeln](AGENTS.md)

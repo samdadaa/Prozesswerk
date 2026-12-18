@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "language": "de",
   "id": "purchase-order-to-payment",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Bestellung bis Zahlung",
   "summary": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
   "module": "purchase",
@@ -12,8 +12,8 @@
     {
       "id": "start",
       "type": "start",
-      "title": "Start",
-      "description": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
+      "title": "Einkaufsbedarf",
+      "description": "Für das Lager werden zehn Stück benötigt. Der Einkauf prüft Lieferant und Konditionen.",
       "actor": "Einkauf",
       "prerequisites": [
         "Kreditor, Artikel, Buchungsgruppen und ggf. Genehmigung."
@@ -39,8 +39,8 @@
     {
       "id": "n2",
       "type": "decision",
-      "title": "Eingang und Rechnung",
-      "description": "Entscheiden, ob physischer Eingang und Fakturierung separat oder gemeinsam erfolgen.",
+      "title": "Rechnung vorhanden?",
+      "description": "Die Ware ist eingetroffen. Liegt die geprüfte Lieferantenrechnung bereits vor?",
       "actor": "Einkauf",
       "bcPage": "Einkaufsbestellung"
     },
@@ -49,12 +49,13 @@
       "type": "posting",
       "title": "Wareneingang buchen",
       "description": "Tatsächlich erhaltene Menge erfassen und buchen, bei Bedarf über Lagerbeleg.",
-      "actor": "Business Central",
+      "actor": "Lager",
       "bcPage": "Einkaufsbestellung / Wareneingang",
       "document": "Gebuchter Einkaufslieferschein",
       "effects": [
         {
-          "text": "Positiver Artikelposten; noch keine fakturierte Verbindlichkeit"
+          "kind": "itemLedger",
+          "text": "Der Bestand steigt um zehn Stück. Die Rechnung ist noch nicht gebucht."
         }
       ]
     },
@@ -63,12 +64,17 @@
       "type": "posting",
       "title": "Eingangsrechnung buchen",
       "description": "Lieferantenrechnung mit erhaltenen Mengen, Preis und Steuer abgleichen und buchen.",
-      "actor": "Business Central",
+      "actor": "Einkauf",
       "bcPage": "Einkaufsbestellung",
       "document": "Gebuchte Einkaufsrechnung",
       "effects": [
         {
-          "text": "Kreditorenposten, Sachposten und ggf. MwSt.- und Wertposten"
+          "kind": "vendorLedger",
+          "text": "Ein offener Kreditorenposten zeigt die Verbindlichkeit."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
         }
       ]
     },
@@ -77,12 +83,21 @@
       "type": "posting",
       "title": "Erhalten und fakturieren",
       "description": "Eingang und Rechnung gemeinsam buchen, sofern Prozess und Lagerkonfiguration dies zulassen.",
-      "actor": "Business Central",
+      "actor": "Einkauf",
       "bcPage": "Einkaufsbestellung",
       "document": "Gebuchter Einkaufslieferschein und Einkaufsrechnung",
       "effects": [
         {
-          "text": "Bestandszugang und Verbindlichkeit"
+          "kind": "itemLedger",
+          "text": "Lagerzugang von zehn Stück."
+        },
+        {
+          "kind": "vendorLedger",
+          "text": "Ein offener Kreditorenposten zeigt die Verbindlichkeit."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
         }
       ]
     },
@@ -90,22 +105,24 @@
       "id": "n6",
       "type": "posting",
       "title": "Zahlung buchen",
-      "description": "Lieferantenzahlung über Zahlungsbuchblatt erfassen und Rechnung zuordnen.",
-      "actor": "Business Central",
+      "description": "Die ausgeführte Überweisung über den vollen Betrag erfassen, der Rechnung zuordnen und mit Ausgleich buchen.",
+      "actor": "Kreditorenbuchhaltung",
       "bcPage": "Zahlungs Buch.-Blatt",
       "document": "Kreditorenposten / Bankposten",
       "effects": [
         {
-          "text": "Verbindlichkeit ganz oder teilweise ausgeglichen"
+          "kind": "generalLedger",
+          "text": "Bankguthaben und Verbindlichkeit sinken."
         }
       ]
     },
     {
       "id": "end",
       "type": "end",
-      "title": "Abgeschlossen",
-      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
-      "actor": "Einkauf"
+      "title": "Ausgleich prüfen",
+      "description": "Rechnung und Zahlung sind ausgeglichen. Der Restbetrag beider Posten beträgt 0 €.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Kreditorenposten"
     }
   ],
   "edges": [
@@ -124,7 +141,7 @@
       "from": "n2",
       "to": "n3",
       "label": "Getrennt",
-      "condition": "Getrennt"
+      "condition": "Rechnung erst später buchen"
     },
     {
       "id": "e4",
@@ -136,7 +153,7 @@
       "from": "n2",
       "to": "n5",
       "label": "Gemeinsam",
-      "condition": "Gemeinsam"
+      "condition": "Beide Belege in einem Buchungsvorgang"
     },
     {
       "id": "e6",

@@ -79,7 +79,7 @@ console.log('\n[pages]');
     }
     if (CHROME) {
       const { dom } = await dumpDom(base);
-      check(/\d+ Prozess\(e\) im Katalog/.test(dom), 'Browser unter Unterpfad: App startet, Katalog per fetch geladen');
+      check(/class="count"[^>]*>\d+ Prozesse?</.test(dom), 'Browser unter Unterpfad: App startet, Katalog per fetch geladen');
       check(!served.some((u) => !u.startsWith(prefix) && u !== '/favicon.ico'), 'Browser unter Unterpfad: keine Requests außerhalb des Unterpfads');
     } else skipped.push('pages-Browser-Smoke (kein Chrome gefunden)');
   } finally {
@@ -99,7 +99,7 @@ console.log('\n[offline]');
   check(html.includes("script-src 'sha256-"), 'CSP mit Skript-Hash');
   if (CHROME) {
     const { dom } = await dumpDom(pathToFileURL(join(dir, 'prozesswerk.html')).href);
-    check(/\d+ Prozess\(e\) im Katalog/.test(dom), 'Browser file://: App startet ohne Server/Netzwerk');
+    check(/class="count"[^>]*>\d+ Prozesse?</.test(dom), 'Browser file://: App startet ohne Server/Netzwerk');
   } else skipped.push('offline-Browser-Smoke (kein Chrome gefunden)');
 }
 

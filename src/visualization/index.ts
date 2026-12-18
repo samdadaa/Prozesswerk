@@ -1,2 +1,2 @@
 export * from './types.ts';
-export { createOutlineRenderer } from './outline-renderer.ts';
+export { graphRenderer } from './graph.ts';

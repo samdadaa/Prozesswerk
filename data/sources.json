@@ -50,10 +50,11 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
     ],
     "sales-quote-to-cash": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
     ],
     "sales-direct-invoice": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
@@ -79,8 +80,9 @@
       "https://learn.microsoft.com/dynamics365/business-central/purchasing-how-request-quotes"
     ],
     "purchase-order-to-payment": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-apply-purchase-transactions-manually",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
     ],
     "purchase-invoice": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
@@ -141,10 +143,7 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
     ],
     "finance-customer-payment": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
     ],
     "finance-vendor-payment": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",

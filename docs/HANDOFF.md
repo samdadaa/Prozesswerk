@@ -1,7 +1,24 @@
 # Agenten-Übergabe
 
 ## Aktueller Status
-Phase 1 (Claude) abgeschlossen am 2026-12-18. Fundament lauffähig und getestet; **keine** visuelle Gestaltung, keine Animationen, keine fachlichen Workflows (bewusst GPT vorbehalten). Nächster Schritt: **GPT, PW-008**.
+Phase 2 abgeschlossen am 18.12.2026. PW-008 bis PW-016 sind geprüft. [Prüfprotokoll mit Screenshots](PHASE-2.md) und [Entscheidungen](decisions/0002-phase-2.md). Als Nächstes folgt PW-017 bei Claude. Phase 3 ist offen.
+
+## Nachprüfung durch Claude (nach Abbruch von Codex wegen Nutzungslimit)
+- Codex' letzter Layout-Fix (Abstände bei Verzweigungen) war unvollständig: `verify:dev` schlug bei `crm-opportunity` (1366 px) fehl, weil das Label „Verloren“ die Beschriftung des Knotens darüber um ca. 1,5 px überlappte. Behoben in `src/visualization/layout.ts` durch größeren Abstand der Zweig-Spuren (232 → 248 px). Die dreifache Verzweigung nebeneinander (z. B. `planning-mrp`) war bereits umgesetzt und wurde visuell bestätigt.
+- Ergebnis nach Fix, vollständig ausgeführt: `typecheck`, `lint`, `test` (109 grün), `validate:data` (52 Prozesse), `build` (pages/offline/bc), `verify:dist` OK, `verify:dev` OK (Layout ohne Überlappungen für alle 52 Prozesse bei 390 und 1366 px).
+- Bundle-Größe gewachsen (BC-JS ≈ 168 kB, Offline-HTML ≈ 179 kB, v. a. Prozessdaten und Illustrationen); weiterhin keine externen Abhängigkeiten.
+- Weiterhin offen: PW-017 (CI-Lauf auf GitHub, BC-Sandbox/AL-Kompilierung), PW-018, PW-019. Fachliche Prüfung nur für 3 der 52 Prozesse (laut docs/PHASE-2.md).
+
+## Änderungen in Phase 2
+- UI und Design in `src/ui/shell.ts`, `src/ui/components/dom.ts`, `src/ui/views/workspace.ts`, `src/styles/base.css`.
+- `src/visualization/{graph,layout,index}.ts` ersetzt den Outline-Platzhalter. `src/animation/{flow,playback}.ts` steuert Bewegung und Timer.
+- `data/catalog/catalog.json` referenziert alle 52 vorhandenen Prozesse ab Datenwurzel. Unter `data/catalog/processes/` wurden nur `sales/quote-to-cash.json`, `purchase/order-to-payment.json` und `finance/customer-payment.json` auf 1.1.0 aktualisiert. Quellen in `data/sources.json`. Vertrag v1 und Host-API unverändert.
+- `package.json`, Lockfile, `scripts/verify-dev.mjs`, Katalogselektor in `scripts/verify-dist.mjs`, `tests/unit/{phase2,validation}.test.ts`, Projektdokumentation und Screenshots.
+- Nach `npm ci` öffnet `npm start` die Übersicht. `npm run dev` startet ohne Browser. Die Fixture bleibt über `?fixture#/process/fixture-branching` erreichbar.
+- Erfolgreich ausgeführt wurden `npm run typecheck`, `npm run lint`, `npm run test` (108 Tests), `npm run validate:data` (52 Prozesse) und `npm run verify:dev` (Chrome, Screenshots unter test-results/).
+- Für PW-017 bleiben `npm run build`, `npm run verify:dist`, CI und echte BC-Integration offen. Die früheren Build-Ergebnisse unten beziehen sich ausschließlich auf Phase 1. Keine Veröffentlichung.
+
+## Historie der Phase 1
 
 ## Abgearbeitete Tickets
 | Ticket | Ergebnis |
@@ -19,26 +36,6 @@ Phase 1 (Claude) abgeschlossen am 2026-12-18. Fundament lauffähig und getestet;
 - Datenwurzel `data/`; Katalog `data/catalog/catalog.json`; `definition` = Pfad ab Datenwurzel. **Neuer Prozess:** Datei unter `data/processes/<modul>/` + Katalogeintrag, dann `npm run validate:data`. Keine UI-Änderung nötig.
 - Abzweigung = `decision`-Knoten mit ≥ 2 eindeutig beschrifteten Kanten; Schleifen nur mit `loop: true`; Szenarien als Entscheidungsvorgaben; alle Texte Klartext, `language` je Datei.
 - Fixture: `tests/fixtures/data/` (nie ausgeliefert; im Dev per `?fixture`).
-
-## Einstiegspunkte für GPT (Phase 2)
-| Zweck | Datei |
-| --- | --- |
-| App-Schnittstelle für UI/Hosts | `src/app/types.ts` (`AppApi`, `AppState`), `src/app/app.ts` (`createApp`) |
-| Workflow-Zustand/Befehle/Events | `src/workflows/controller.ts` (`WorkflowController`: `view`, `next/back/choose/reset/goToStep/restore`, `subscribe`) |
-| Ansicht (abgeleitet) | `src/workflows/types.ts` (`WorkflowView`, `StepTransition` mit `revision`) |
-| Renderer ersetzen | `src/visualization/types.ts` (`WorkflowRenderer`), Platzhalter `outline-renderer.ts` |
-| Animation/Playback | `src/animation/types.ts` (`AnimationController`, `PlaybackController`, `NoopAnimationController`) |
-| UI ersetzen | `src/ui/shell.ts` (Platzhalter, nur `textContent`), Mount in `src/app/main-web.ts` und `src/app/main-bc.ts`; Ordner `src/ui/components`, `views`, `src/styles` |
-| Styles | `src/styles/base.css` ist nur ein technischer Stub (`color-scheme`, `.pw-visually-hidden`); Tokens/Themes: PW-008 |
-| Daten laden | `createDefaultSource()` in `src/app/data-source.ts` (fetch bei pages/dev, eingebettet bei offline/bc) |
-
-Spielregeln, die GPT einhalten muss, damit die Ziele weiter funktionieren:
-1. **Nie auf Animation warten**: Zustand ist sofort gültig; Animation folgt über `transition.revision` (veraltete verwerfen). Siehe Kommentar in `animation/types.ts`.
-2. Host-Spezifika nur in `src/hosts`; UI nutzt ausschließlich `AppApi`.
-3. Dynamische `import()`s und externe Assets vermeiden/prüfen: Offline-Build erlaubt nur **eine** Datei und bricht bei zusätzlichen Asset-Dateien ab (`vite.config.ts`). Bilder/Fonts → klein halten (werden bis `assetsInlineLimit` inline) oder SVG inline. Keine CDN/Fonts-URLs; `npm run verify:dist` schlägt bei externen URLs fehl.
-4. CSP: `script-src` nur eigene Datei bzw. Hash; `style-src 'unsafe-inline'` ist erlaubt. Kein `eval`, kein Inline-Event-Handler, kein `innerHTML` mit Daten.
-5. Neue Prozessdaten müssen `npm run validate:data` bestehen; Schemaänderung = `schemaVersion` + Migrationsnotiz hier.
-6. Phase 2 sollte `src/ui/shell.ts` und `outline-renderer.ts` ersetzen, nicht parallel danebenstellen; `tests/hosts` und `verify:dev` ggf. mitanpassen (verify:dev prüft Platzhalter-Texte wie „Schritt 1/1: Start“ und `data-node-id`).
 
 ## Geänderte Schnittstellen / Entscheidungen
 Siehe ADR `docs/decisions/0001-phase-1-grundlagen.md`. Abweichungen vom Entwurf: `definition`-Pfade gelten ab Datenwurzel (statt ab Katalogdatei); Vite-Modus heißt `offline` (nicht `local`, in Vite reserviert). Migrationsbedarf: keine (erste Version).
@@ -73,6 +70,3 @@ Voraussetzung: Node ≥ 22.18 (getestet 24.18.1, npm 11.16.0). Browser-Smokes: C
 - Lizenzdokumentation der Abhängigkeiten: noch offen (Phase 3, PW-019); aktuell nur Dev-Abhängigkeiten, keine Laufzeit-Bibliotheken im Bundle.
 - Standalone-Host: postMessage-Einbettung (iframe-Steuerung) nicht implementiert; falls gewünscht, als eigener Adapter mit Origin-Allowlist.
 - `npm ci` meldet eine Warnung zu `fsevents`-Installskripten (`allow-scripts`); ohne Auswirkung auf Build/Tests.
-
-## Nächster Agent
-GPT: Phase 2 (PW-008 bis PW-016) auf dieser Grundlage. Fachliche Workflows als JSON in `data/processes/{sales,purchase,finance}/` plus Katalogeinträge; Quellen laut docs/QUALITY-GATES.md dokumentieren. Danach Claude: PW-017 (Integration, Ziel-Builds, BC-Sandbox falls verfügbar).

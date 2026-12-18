@@ -44,41 +44,43 @@ Reihenfolge: Claude (Phase 1) → GPT (Phase 2) → Integration und Abnahme (Pha
 
 ## Phase 2 – Produkt, UI und Workflows (GPT)
 
-### ☐ PW-008 | GPT – UX-Konzept und Designsystem
+[Prüfergebnisse, Quellen und Screenshots für PW-008 bis PW-016](docs/PHASE-2.md)
+
+### ☑ PW-008 | GPT – UX-Konzept und Designsystem
 - Eigenständige moderne Fluent-inspirierte Gestaltung gemäß UX-Brief entwickeln: Hierarchie, Typografie, Farben, Spacing, Light/Dark und responsive Regeln.
 - Abnahme: sichtbarer, konsistenter erster Prototyp mit großzügigem Prozessbereich; keine Kachelwände.
 
-### ☐ PW-009 | GPT – Prozessauswahl und Workspace
+### ☑ PW-009 | GPT – Prozessauswahl und Workspace
 - Einstieg, Modul-/Prozessauswahl, Suche bzw. Filter, kompakte Navigation und dynamisches Laden.
 - Abnahme: Prozess mit wenigen Interaktionen auswählen, wechseln und zurück zur Übersicht navigieren.
 
-### ☐ PW-010 | GPT – Interaktiver Workflow-Renderer
+### ☑ PW-010 | GPT – Interaktiver Workflow-Renderer
 - Knoten, gerichtete Kanten, Abzweigungen, aktiver Pfad, Status, Layout, Fit-to-view und erforderliche Zoom-/Pan-Bedienung implementieren.
 - Abnahme: verschiedene Prozessdefinitionen ohne Anpassung des Renderers lesbar und navigierbar darstellen.
 
-### ☐ PW-011 | GPT – Animationsengine und Playback
+### ☑ PW-011 | GPT – Animationsengine und Playback
 - Hochwertige funktionale Animationen von Schrittwechseln, Beleg-/Datenflüssen und Verzweigungen.
 - Play/Pause, Vor/Zurück, Reset, Geschwindigkeit und Reduced Motion; Nutzeraktionen jederzeit responsiv.
 - Abnahme: Darstellung und Workflow-Zustand bleiben synchron, auch bei schnellen Bedienfolgen.
 
-### ☐ PW-012 | GPT – Schrittinformationen und Entscheidungserlebnis
+### ☑ PW-012 | GPT – Schrittinformationen und Entscheidungserlebnis
 - Kontext zu Rolle, Geschäftsvorfall, BC-Seite, Beleg, Buchung und Auswirkung direkt am aktiven Schritt integrieren.
 - Entscheidungspfade interaktiv auswählbar; relevante alternative Abläufe sichtbar.
 - Abnahme: fachliche Informationen wechseln korrekt mit Schritt und Pfad; keine redundante Textlast.
 
-### ☐ PW-013 | GPT – Workflow Verkauf (Order-to-Cash)
+### ☑ PW-013 | GPT – Workflow Verkauf (Order-to-Cash)
 - Fachlich geprüfte JSON-Definition: Angebot, Auftrag, Lieferung, Rechnung, Debitor, Zahlung und Ausgleich; sinnvolle Varianten zeigen.
 - Abnahme: vollständiger animierter Ablauf inklusive Daten-/Belegflüssen und Entscheidungen, ohne UI-Sondercode.
 
-### ☐ PW-014 | GPT – Workflow Einkauf (Procure-to-Pay)
+### ☑ PW-014 | GPT – Workflow Einkauf (Procure-to-Pay)
 - Fachlich geprüfte JSON-Definition: Bestellung, Wareneingang, Rechnung, Kreditor, Zahlung und Ausgleich; sinnvolle Varianten zeigen.
 - Abnahme: vollständiger animierter Ablauf inklusive Auswirkungen auf Belege und Posten.
 
-### ☐ PW-015 | GPT – Workflow Finanzbuchhaltung (Zahlung und OP-Ausgleich)
+### ☑ PW-015 | GPT – Workflow Finanzbuchhaltung (Zahlung und OP-Ausgleich)
 - Fachlich geprüfte JSON-Definition für Zahlungserfassung und Ausgleich, inklusive Teilzahlung als Beispiel.
 - Abnahme: offene/ausgeglichene Posten und Auswirkungen verständlich visualisiert.
 
-### ☐ PW-016 | GPT – Visuelle Qualität, Performance und Accessibility
+### ☑ PW-016 | GPT – Visuelle Qualität, Performance und Accessibility
 - Alle MVP-Workflows auf Desktop und schmalem eingebettetem Viewport prüfen. Light/Dark, Tastatur, Reduced Motion, Fokus, Labels und Lesbarkeit optimieren.
 - Abnahme: visuelle Prüfung sämtlicher Prozesse, reproduzierbare Browser-Tests und keine bekannten blockierenden UI-Fehler.
 

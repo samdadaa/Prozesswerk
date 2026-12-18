@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "language": "de",
   "id": "sales-quote-to-cash",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Angebot bis Zahlung",
   "summary": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
   "module": "sales",
@@ -12,8 +12,8 @@
     {
       "id": "start",
       "type": "start",
-      "title": "Start",
-      "description": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
+      "title": "Kundenanfrage",
+      "description": "Ein Kunde fragt zehn Lagerartikel an. Der Vertrieb prüft Bestand und Liefertermin.",
       "actor": "Vertrieb",
       "prerequisites": [
         "Debitor, Artikel, Buchungseinrichtung, verfügbarer Bestand und ggf. Freigabe."
@@ -53,8 +53,8 @@
     {
       "id": "n3",
       "type": "decision",
-      "title": "Liefer- und Rechnungsvariante",
-      "description": "Auswählen, ob Lieferung und Rechnung getrennt oder gemeinsam gebucht werden.",
+      "title": "Wann fakturieren?",
+      "description": "Die Ware ist versandbereit. Soll die Rechnung später oder direkt mit der Lieferung entstehen?",
       "actor": "Vertrieb",
       "bcPage": "Verkaufsauftrag"
     },
@@ -63,12 +63,13 @@
       "type": "posting",
       "title": "Lieferung buchen",
       "description": "Gelieferte Menge buchen, ggf. über Lagerbeleg.",
-      "actor": "Business Central",
+      "actor": "Lager",
       "bcPage": "Verkaufsauftrag / Warenausgang",
       "document": "Gebuchte Verkaufslieferung",
       "effects": [
         {
-          "text": "Artikelposten für Lagerabgang; noch keine Forderung aus der Lieferung allein"
+          "kind": "itemLedger",
+          "text": "Der Bestand sinkt um zehn Stück. Die Lieferung allein erzeugt noch keine Forderung."
         }
       ]
     },
@@ -77,12 +78,17 @@
       "type": "posting",
       "title": "Rechnung buchen",
       "description": "Gelieferte, fakturierbare Mengen abrechnen.",
-      "actor": "Business Central",
+      "actor": "Auftragsabwicklung",
       "bcPage": "Verkaufsauftrag",
       "document": "Gebuchte Verkaufsrechnung",
       "effects": [
         {
-          "text": "Debitorenposten und Sachposten; ggf. MwSt.-Posten und Wertposten"
+          "kind": "customerLedger",
+          "text": "Ein offener Debitorenposten zeigt die Forderung."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
         }
       ]
     },
@@ -91,35 +97,46 @@
       "type": "posting",
       "title": "Liefern und fakturieren",
       "description": "Lieferung und Rechnung in einem Buchungsvorgang erzeugen.",
-      "actor": "Business Central",
+      "actor": "Auftragsabwicklung",
       "bcPage": "Verkaufsauftrag",
       "document": "Gebuchte Verkaufslieferung und Verkaufsrechnung",
       "effects": [
         {
-          "text": "Bestandsabgang und Forderung mit zugehörigen Posten"
+          "kind": "itemLedger",
+          "text": "Lagerabgang von zehn Stück."
+        },
+        {
+          "kind": "customerLedger",
+          "text": "Ein offener Debitorenposten zeigt die Forderung."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
         }
       ]
     },
     {
       "id": "n7",
       "type": "posting",
-      "title": "Zahlung buchen und ausgleichen",
-      "description": "Kundenzahlung erfassen und dem offenen Rechnungsbetrag zuordnen.",
-      "actor": "Business Central",
+      "title": "Zahlung buchen",
+      "description": "Den vollständigen Bankeingang erfassen, die offene Rechnung zuordnen und mit Ausgleich buchen.",
+      "actor": "Debitorenbuchhaltung",
       "bcPage": "Zahlungseingangs Buch.-Blatt",
       "document": "Debitorenposten / Bankposten",
       "effects": [
         {
-          "text": "Forderung wird je nach Zahlungsbetrag ganz oder teilweise ausgeglichen"
+          "kind": "generalLedger",
+          "text": "Bankguthaben steigt, Forderung sinkt."
         }
       ]
     },
     {
       "id": "end",
       "type": "end",
-      "title": "Abgeschlossen",
-      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
-      "actor": "Vertrieb"
+      "title": "Ausgleich prüfen",
+      "description": "Rechnung und Zahlung sind ausgeglichen. Der Restbetrag beider Posten beträgt 0 €.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Debitorenposten"
     }
   ],
   "edges": [
@@ -143,7 +160,7 @@
       "from": "n3",
       "to": "n4",
       "label": "Getrennt",
-      "condition": "Getrennt"
+      "condition": "Rechnung erst später buchen"
     },
     {
       "id": "e5",
@@ -155,7 +172,7 @@
       "from": "n3",
       "to": "n6",
       "label": "Gemeinsam",
-      "condition": "Gemeinsam"
+      "condition": "Beide Belege in einem Buchungsvorgang"
     },
     {
       "id": "e7",

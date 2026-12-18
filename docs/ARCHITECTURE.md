@@ -44,8 +44,8 @@ Claude richtet TypeScript-Toolchain und Test-Harness ein. GPT wählt nach Protot
 ## Daten
 Statische, synthetische Lerninhalte, keine Kundendaten. Kein ERP-Backend. Erweiterbarkeit über JSON ohne Änderung der UI-Logik.
 
-## Umsetzungsstand (Phase 1)
-Details und Begründungen: `docs/decisions/0001-phase-1-grundlagen.md`.
+## Umsetzungsstand nach Phase 2
+Siehe [Fundament](decisions/0001-phase-1-grundlagen.md) und [Prozessansicht](decisions/0002-phase-2.md).
 
 | Schicht | Ort | Öffentliche Schnittstelle |
 | --- | --- | --- |
@@ -55,8 +55,8 @@ Details und Begründungen: `docs/decisions/0001-phase-1-grundlagen.md`.
 | Workflow | `src/workflows` | `WorkflowController` (next/back/choose/reset/goToStep/restore, `subscribe`, `view`), reine Engine-Funktionen |
 | App | `src/app` | `createApp({source, host})` → `AppApi` (DOM-frei) |
 | Hosts | `src/hosts` | `HostAdapter`: `StandaloneHost`, `BusinessCentralHost`, `MockHost` |
-| Darstellung | `src/visualization` | `WorkflowRenderer` (Vertrag) + Platzhalter `outline-renderer` |
-| Animation | `src/animation` | `AnimationController`, `PlaybackController` (Verträge) + `NoopAnimationController` |
-| Technische Shell | `src/ui/shell.ts` | Platzhalter, von Phase 2 zu ersetzen |
+| Darstellung | `src/visualization` | `graphRenderer` mit HTML-Knoten, SVG-Pfaden und automatischem Layout |
+| Animation | `src/animation` | `flow` und `playback` implementieren die vorhandenen Verträge |
+| Oberfläche | `src/ui` und `src/styles` | Katalog, Arbeitsbereich, Details, Themes |
 
 Datenfluss: `ProcessSource → ProcessRepository (validiert) → WorkflowController → (WorkflowEvent: view + transition) → Renderer/Animation/Detailansicht`. Hosts sprechen nur `AppApi`/`AppEvent`.

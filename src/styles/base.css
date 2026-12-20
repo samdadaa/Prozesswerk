@@ -1,24 +1,23 @@
 :root {
   color-scheme:light;
-  --bg:#f2f7f9; --ink:#142f40; --muted:#415f72; --rule:#30627b2e;
-  --glass:#f8fcfdbd; --solid:#057888; --accent:#006e7e;
+  --bg:#ffffff; --ink:#142f40; --muted:#415f72; --rule:#30627b2e;
+  --glass:#ffffff; --solid:#057888; --accent:#006e7e;
+  --sel:#00717f; --sel-bg:#e2f3f4;
   --blue:#2277c7; --teal:#008e92; --green:#248453;
   --sea:#41d1c437; --air:#518fe52b; --leaf:#60d79325;
 }
 :root[data-theme=dark] {
   color-scheme:dark;
-  --bg:#0e1e2c; --ink:#edf8ff; --muted:#b0cad8; --rule:#a5c9e339;
-  --glass:#12293be0; --accent:#65e8d7; --blue:#77b7fc; --green:#7bdfae; --teal:#57dcd3;
+  --bg:#0f1a24; --ink:#f1f8fd; --muted:#b4ccda; --rule:#a5c9e339;
+  --glass:#0f1a24; --sel:#4fd6cb; --sel-bg:#12383f; --accent:#65e8d7; --blue:#77b7fc; --green:#7bdfae; --teal:#57dcd3;
   --sea:#11beb424; --air:#347be435; --leaf:#33ba8c19;
 }
 body {margin:0}
 .pw,.pw * {box-sizing:border-box}
 .pw {
   font:15px/1.45 'Segoe UI',system-ui,sans-serif;
-  color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:auto;overflow-wrap:anywhere;
-  background:radial-gradient(ellipse at 16% 24%,var(--sea),transparent 36%),
-    radial-gradient(ellipse at 82% 72%,var(--air),transparent 39%),
-    radial-gradient(ellipse at 46% 100%,var(--leaf),transparent 31%),var(--bg);
+  color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden;overflow-wrap:break-word;hyphens:manual;
+  background:var(--bg);
 }
 .pw.expanded {position:fixed;inset:0;z-index:9999}
 .pw [hidden],.error:empty,.node:not(.done) .icon {display:none}
@@ -60,8 +59,8 @@ body {margin:0}
 .pw small,.module {color:var(--muted);font-size:14px;font-weight:400;display:block;margin-top:3px}
 .module {font-size:13px}
 .badge,.list button>.icon {color:var(--accent)}
-.work {flex:1;min-height:480px;display:flex;min-width:0}
-.main {flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+.work {flex:1;min-height:0;display:flex;min-width:0}
+.main {flex:1;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(150px,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
 .stage {position:relative;min-height:0}
 .viewport {position:absolute;inset:0;display:flex;overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-width:thin}
 .viewport:active {cursor:grabbing}
@@ -69,7 +68,7 @@ body {margin:0}
 .board {position:relative;transform-origin:left top;user-select:none}
 .routes {position:absolute;inset:0;pointer-events:none}
 .edge {fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;opacity:.55}
-.edge.taken {stroke-width:2;opacity:1;filter:drop-shadow(0 0 3px var(--sea))}
+.edge.taken {stroke-width:2;opacity:1}
 [data-cargo=sheet],[data-cargo=data] {color:var(--blue)}
 [data-cargo=box] {color:var(--teal)}
 [data-cargo=coin] {color:var(--green)}
@@ -79,27 +78,40 @@ body {margin:0}
 .scene {width:100%;height:100%;position:relative;display:grid;place-items:center}
 .scene::before {content:'';position:absolute;inset:68% 17% 5%;border-radius:50%;background:#16465526;filter:blur(11px)}
 .art {position:relative;width:100%;height:100%;overflow:visible}
-.node[aria-current] .scene::before,.node:enabled:hover .scene::before {inset:29% 7% 3%;background:var(--sea);filter:blur(16px)}
-.node[aria-current] .art {filter:drop-shadow(0 0 7px var(--sea))}
+.scene {border-radius:14px}
+/* Hover und manuelle Auswahl: identischer blauer Rahmen um den Schritt (nur Illustration, nicht die Beschriftung); ohne Layoutwirkung. */
+.node:hover .scene,.node.selected .scene {background:var(--sel-bg);box-shadow:inset 0 0 0 2px var(--sel)}
 .scene .icon {position:absolute;right:9%;top:10%;color:var(--green);stroke-width:2.5}
+.num {position:absolute;left:8%;top:8%;min-width:22px;height:22px;padding:0 5px;border-radius:11px;display:grid;place-items:center;
+  font-size:12px;font-weight:600;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums;border:1px solid var(--rule);background:var(--bg)}
+.node:hover .num,.node.selected .num {color:var(--sel);border-color:var(--sel)}
 .caption {position:absolute;top:100%;width:210px;color:var(--muted);font-size:17px;line-height:1.21;text-wrap:balance}
 .caption strong {font-weight:600}
-.node[aria-current] strong,.node:enabled:hover strong {color:var(--accent)}
-.node[aria-current] strong::before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px var(--teal);margin:0 7px 3px 0}
+.node:hover strong {color:var(--sel)}
+.node[aria-current] strong {color:var(--accent)}
+.node.selected strong {color:var(--sel)}
 .board .branch {padding:4px 8px;min-height:28px;font-size:15px;font-weight:600;white-space:nowrap;color:var(--muted)}
 .branch:enabled,.branch.taken {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .packet {position:absolute;top:0;left:0;offset-rotate:0deg;width:58px;height:54px;pointer-events:none;z-index:3}
 .packet::before {content:'';position:absolute;inset:30%;border-radius:50%;box-shadow:0 0 16px 3px currentColor;background:white;opacity:.55}
-.tools {position:absolute;right:2vw;bottom:-50px;gap:0;font-size:13px}
+.tools {position:absolute;right:10px;bottom:8px;z-index:4;gap:0;font-size:13px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:2px}
 .tools button:nth-child(2) {width:54px}
-.transport {justify-self:center;gap:6px;padding:5px 0}
+.transport {justify-self:center;gap:6px;padding:5px 8px;flex-wrap:wrap;justify-content:center;border-top:1px solid var(--rule);width:100%;background:var(--bg)}
+.meter {display:flex;align-items:center;gap:8px;width:clamp(96px,16vw,190px);margin:0 6px}
+.progress {position:relative;flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.progress-fill {position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--green);transition:width .2s}
+.progress-mark {position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--sel);border:2px solid var(--bg);transform:translate(-50%,-50%);transition:left .2s}
+.progress-text {min-width:5ch;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce) {.progress-fill,.progress-mark {transition:none}}
 .transport .primary {border-radius:50%;width:46px;height:46px}
 .transport .primary:disabled {background:var(--muted);box-shadow:none}
 .transport :disabled {opacity:.45}
 .transport select {border:none;font-size:14px;padding:0 3px}
-.details {margin:12px 3vw 0;border-top:1px solid var(--rule);display:flex;gap:3vw;padding:16px 0;height:clamp(142px,18vh,172px);overflow:auto;font-size:14px}
+.details {margin:0 3vw;display:flex;gap:3vw;padding:10px 0 12px;height:clamp(150px,24vh,220px);flex:none;overflow:auto;font-size:14px;border-top:1px solid var(--rule)}
 .details>* {flex:1;min-width:0}
 .details .intro {flex:1.4}
+.details :is(h2,p) {hyphens:auto}
+.details .choice {hyphens:manual}
 .details h2 {font-size:20px;line-height:1.18;letter-spacing:-.4px;margin:4px 0 6px}
 .details p,.details dt {color:var(--muted)}
 .details dl {display:grid;grid-template-columns:auto 1fr;align-content:start;gap:8px 14px;margin:0}
@@ -111,6 +123,7 @@ body {margin:0}
 .choice small {font-size:12px;margin:0}
 .compact .node {width:120px;height:104px}
 .compact .caption {width:170px;font-size:14px}
+.compact .num {min-width:18px;height:18px;font-size:11px}
 .compact .branch {font-size:13px}
 .node[data-side=right] .caption {left:calc(100% + 15px);top:auto;text-align:left}
 .multi.compact [data-side=bottom] .caption {width:140px}
@@ -122,7 +135,7 @@ body {margin:0}
   .pw nav h1 {font-size:14px}
   .pw .switcher {width:36px;padding:0;text-indent:40px}
   .pw .switcher option {text-indent:0}
-  .details {display:block;padding:12px 0;height:28vh;margin:5px 4vw 0;font-size:14px}
+  .details {display:block;padding:8px 0;height:26vh;margin:0 4vw;font-size:14px}
   .details>*+*,.details dl {margin-top:12px}
   .details h2 {font-size:18px}
   .details .choices {flex-direction:row;flex-wrap:wrap}
@@ -130,8 +143,6 @@ body {margin:0}
   .transport {padding:4px 8px;gap:3px}
 }
 @media(max-width:680px) {
-  .viewport {bottom:38px}
-  .tools {bottom:3px;right:10px}
   .tools button {min-height:30px;padding:5px}
   .filters {flex-direction:column;align-items:stretch}
   .filters select,.search {width:100%;flex:auto;height:42px}

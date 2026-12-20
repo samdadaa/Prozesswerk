@@ -1,4 +1,4 @@
-/* global document, window, localStorage -- Zugriffe in page.evaluate laufen im Browser */
+/* global document, window, localStorage, getComputedStyle, innerHeight, innerWidth -- Zugriffe in page.evaluate laufen im Browser */
 import { existsSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -23,7 +23,7 @@ try {
   const current = page.locator('[aria-current=step]');
   const check = async id => {
     assert.equal(await current.getAttribute('data-node-id'), id);
-    assert.equal(await current.locator('strong').innerText(), await page.locator('h2').innerText());
+    assert.equal(await current.locator('strong').innerText(), await page.locator('.details h2').innerText());
   };
   await page.goto('./?fixture');
   await page.locator('[data-process=fixture-branching]').waitFor();
@@ -222,6 +222,186 @@ try {
     }
     console.log('Layout OK',ids.length,'Prozesse bei',width,'px');
   }
+  // ---- Auswahl, Wiedergabe, Wissenspanel, Zoom, Resize -----------------------
+  await page.setViewportSize({width:1366,height:840});
+  await page.emulateMedia({ reducedMotion:'no-preference', colorScheme:'light' });
+  await page.evaluate(() => localStorage.clear());
+  await page.locator('[data-process="sales-quote-to-cash"]').click();
+  const node = id => page.locator('[data-node-id='+id+']');
+  const sel = async id => { await node(id).click(); await page.waitForFunction(i => document.querySelector('[aria-current=step]')?.dataset.nodeId === i, id); };
+  const done = () => page.locator('.node.done').evaluateAll(n => n.map(e => e.dataset.nodeId));
+  // Hintergrund: einfarbig, kein Verlauf
+  assert.equal(await page.locator('.pw').evaluate(e => { const c = getComputedStyle(e); return c.backgroundImage + '|' + c.backgroundColor; }), 'none|rgb(255, 255, 255)');
+  // Alle Schritte von Anfang an anklickbar, ohne redundante Tooltips, mit Nummern
+  assert.equal(await page.locator('.node:disabled').count(), 0);
+  assert.equal(await page.locator('.node[title]').count(), 0);
+  assert.equal(await page.locator('.node .num').allTextContents().then(a => a.join()), '1,2,3,4,5,6,7,8,9');
+  // Direktauswahl: Fortschritt unverändert, Details/Fokus synchron
+  await sel('n6');
+  assert.deepEqual(await done(), []);
+  assert.equal(await page.locator('.details h2').innerText(), await node('n6').locator('strong').innerText());
+  assert.equal(await page.locator('.progress').getAttribute('aria-valuenow'), '0');
+  assert.equal(await page.locator('.progress-text').innerText(), '7 / 9');
+  // Auswahl-Stil: blauer Rahmen nur um den Schritt (Illustration), kein Glow, Beschriftung ungerahmt
+  assert.equal(await page.locator('.node.selected').count(), 1);
+  const style = await node('n6').evaluate(e => { const c = getComputedStyle(e.querySelector('.scene')); return { shadow: c.boxShadow, bg: c.backgroundColor, filter: getComputedStyle(e.querySelector('.art')).filter }; });
+  assert.notEqual(style.shadow, 'none'); assert.notEqual(style.bg, 'rgba(0, 0, 0, 0)'); assert.equal(style.filter, 'none');
+  assert.equal(await node('n6').locator('.caption strong').evaluate(e => getComputedStyle(e).boxShadow), 'none');
+  // Hover = gleicher Rahmen wie Auswahl
+  await page.mouse.move(0, 0);
+  await node('n2').hover();
+  assert.equal(await node('n2').locator('.scene').evaluate(e => getComputedStyle(e).boxShadow), style.shadow);
+  await page.mouse.move(0, 0);
+  // Wiedergabe läuft, manuelle Auswahl pausiert und zeigt sofort
+  await page.getByLabel('Geschwindigkeit').selectOption('2');
+  await sel('n1');
+  await btn('Abspielen').click();
+  await page.waitForFunction(() => document.querySelector('[aria-current=step]')?.dataset.nodeId === 'n2');
+  assert.deepEqual(await done(), ['n1'], 'nur sequenziell verlassene Schritte sind abgespielt');
+  await sel('n7');
+  await btn('Abspielen').waitFor();
+  await page.waitForTimeout(2000);
+  assert.equal(await current.getAttribute('data-node-id'), 'n7', 'bleibt nach Auswahl pausiert');
+  assert.deepEqual(await done(), ['n1']);
+  // Schnelle Wechsel, Vorwärts-/Rückwärtssprünge
+  for (const id of ['end','start','n4','n2','n5','n1','n6','n3']) await node(id).click();
+  await check('n3');
+  assert.deepEqual(await done(), ['n1']);
+  // Weiterspielen nach Auswahl ab dem ausgewählten Schritt
+  await sel('n2');
+  await btn('Abspielen').click();
+  await page.waitForFunction(() => document.querySelector('[aria-current=step]')?.dataset.nodeId === 'n3');
+  assert.deepEqual((await done()).sort(), ['n1','n2']);
+  assert.equal(await page.locator('.node.selected').count(), 0, 'Auswahlmarkierung beim Abspielen entfernt');
+  await btn('Pause').click();
+  assert.equal(await page.locator('.node.selected').count(), 0);
+  // Tastatur: Pfeile bewegen den Fokus, Enter wählt aus, Umschalt+Pfeil = Weiter/Zurück
+  await node('n1').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.nodeId), 'n2');
+  await page.keyboard.press('Enter');
+  await check('n2');
+  await page.keyboard.press('Shift+ArrowRight');
+  await check('n3');
+  await page.keyboard.press('Shift+ArrowLeft');
+  await check('n2');
+  // Wissenspanel: Kopf zeigt den Schrittnamen, schnelle Wechsel brechen alte Aufbauten ab
+  await page.locator('.kw-toggle').click();
+  const header = page.locator('.kw-bar-title');
+  await sel('n3');
+  assert.equal(await header.innerText(), await node('n3').locator('strong').innerText());
+  assert.match(await page.locator('.kw-bar-eyebrow').innerText(), /Schritt 4/i);
+  for (const id of ['n1','n4','n2','n5']) await node(id).click();
+  await check('n5');
+  assert.equal(await header.innerText(), await node('n5').locator('strong').innerText());
+  assert.equal(await page.locator('.kw-article').count(), 1);
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click();
+  assert.equal(await page.locator('.kw-article [hidden]').count(), 0);
+  // Bereits gelesen: erneute Auswahl ohne Animation, kein Aufbau-Werkzeug
+  await sel('n1');
+  await sel('n5');
+  assert.equal(await page.locator('.kw-article.kw-static').count(), 1);
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('.kw-body').evaluate(e => e.scrollTop), 0, 'gelesener Artikel beginnt oben');
+  assert.equal(await page.getByRole('button', { name: 'Aufbau überspringen' }).count() ? await page.getByRole('button', { name: 'Aufbau überspringen' }).isVisible() : false, false);
+  // Noch nicht gelesen: animiert, ca. 3x schneller und überspringbar
+  await sel('n6');
+  assert.equal(await page.locator('.kw-article.kw-static').count(), 0);
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click();
+  // Panel öffnen/vergrößern: ausgewählter Schritt bleibt sichtbar (auch bei Zoom)
+  const visible = async id => page.evaluate(i => {
+    const v = document.querySelector('.viewport').getBoundingClientRect();
+    const r = document.querySelector('[data-node-id='+i+']').getBoundingClientRect();
+    return r.left >= v.left - 1 && r.right <= v.right + 1 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1;
+  }, id);
+  await sel('n7');
+  const resizer2 = page.getByRole('separator', { name: 'Breite des Wissensbereichs ändern' });
+  await resizer2.focus();
+  await page.keyboard.press('End');
+  await page.waitForTimeout(300);
+  assert.equal(await visible('n7'), true, 'sichtbar nach Panel-Vergrößerung');
+  await page.keyboard.press('Home');
+  await page.waitForTimeout(300);
+  assert.equal(await visible('n7'), true, 'sichtbar nach Panel-Verkleinerung');
+  for (let i = 0; i < 4; i++) await btn('Vergrößern').click();
+  await page.waitForTimeout(200);
+  assert.equal(await visible('n7'), true, 'sichtbar nach Zoom');
+  await btn('Gesamten Prozess anzeigen').click();
+  await page.waitForTimeout(200);
+  assert.equal(await visible('n7'), true, 'sichtbar bei Gesamtansicht');
+  await page.screenshot({path:'test-results/selection-desktop-light.png'});
+  // Transport bleibt im Blick; kein Seiten-Scroll; Panel schließen passt den Workflow an
+  assert.equal(await page.locator('.transport').evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), true);
+  await page.getByRole('button', { name: 'Wissensbereich schließen' }).first().click();
+  await page.waitForTimeout(200);
+  assert.equal(await visible('n7'), true);
+  // Dunkel: einfarbiger Hintergrund
+  await btn('Dunkles Design').click();
+  const dark = await page.locator('.pw').evaluate(e => { const c = getComputedStyle(e); return c.backgroundImage + '|' + c.backgroundColor; });
+  assert.match(dark, /^none\|rgb\(\d+, \d+, \d+\)$/);
+  await sel('n4');
+  await page.screenshot({path:'test-results/selection-desktop-dark.png'});
+  await page.setViewportSize({width:390,height:780});
+  await sel('n3');
+  assert.equal(await page.locator('.transport').evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), true, 'Transport schmal sichtbar');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  await page.screenshot({path:'test-results/selection-narrow-dark.png'});
+  // Reduzierte Bewegung: keine Aufbau-Animation, Auswahl funktioniert
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await page.locator('.kw-toggle').click();
+  await sel('n6');
+  assert.equal(await page.locator('.kw-article.kw-static').count(), 1);
+  await page.getByRole('button', { name: 'Wissensbereich schließen' }).first().click();
+  console.log('OK Auswahl, Wiedergabe, Panel, Zoom');
+  // ---- Layout-Stabilität während der automatischen Wiedergabe -------------------
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  await page.setViewportSize({width:1366,height:840});
+  const snap = () => page.evaluate(() => {
+    const r = e => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(v => Math.round(v * 10) / 10).join(','); };
+    const v = document.querySelector('.viewport');
+    return JSON.stringify({
+      nodes: [...document.querySelectorAll('.node')].map(r), branches: [...document.querySelectorAll('.branch')].map(r),
+      stage: r(document.querySelector('.stage')), transport: r(document.querySelector('.transport')), details: r(document.querySelector('.details')),
+      frame: r(document.querySelector('.frame')), zoom: document.querySelector('.tools button:nth-child(2)').textContent,
+      scroll: [v.scrollLeft, v.scrollTop], transform: document.querySelector('.board').style.transform, controls: [...document.querySelectorAll('.transport > *')].map(r),
+    });
+  });
+  for (const [id, withPanel] of [['sales-direct-invoice', false], ['sales-quote-to-cash', true], ['planning-mrp', false], ['finance-customer-payment', true]]) {
+    await btn('Übersicht').click();
+    await page.locator('[data-process="'+id+'"]').click();
+    await page.getByLabel('Geschwindigkeit').selectOption('2');
+    const open = await page.locator('.work').getAttribute('data-kw') === 'open';
+    if (withPanel !== open) await page.locator('.kw-toggle').click();
+    await page.waitForTimeout(400);
+    const before = await snap();
+    await btn('Abspielen').click();
+    const seen = new Set();
+    for (let i = 0; i < 6; i++) {
+      await page.waitForFunction(prev => document.querySelector('[aria-current=step]')?.dataset.nodeId !== prev, await current.getAttribute('data-node-id'), { timeout: 8000 }).catch(() => {});
+      for (const t of [100, 900]) { // mitten in der Animation und nach dem Schritt
+        await page.waitForTimeout(t);
+        assert.equal(await snap(), before, id + ': Layout/Position/Zoom/Scroll unverändert während der Wiedergabe');
+        assert.equal(await page.locator('.node.selected').count(), 0, id + ': keine Auswahlmarkierung bei Wiedergabe');
+      }
+      seen.add(await current.getAttribute('data-node-id'));
+      if (!(await btn('Pause').count())) break; // Ende erreicht (an Entscheidungen hält die Wiedergabe)
+    }
+    assert.ok(seen.size >= 2, id + ': Wiedergabe schreitet voran');
+    assert.ok(await page.locator('.node.done').count() >= 1, id + ': grüne Häkchen');
+    if (await btn('Pause').count()) await btn('Pause').click();
+    // Direktauswahl nach Wiedergabe: Markierung erscheint, Layout bleibt (Nachbarn unverändert)
+    const first = await page.locator('.node').first().getAttribute('data-node-id');
+    const rects = await page.locator('.node').evaluateAll(n => n.map(e => JSON.stringify(e.getBoundingClientRect())));
+    await node(first).click();
+    assert.equal(await page.locator('.node.selected').count(), 1);
+    assert.deepEqual(await page.locator('.node').evaluateAll(n => n.map(e => JSON.stringify(e.getBoundingClientRect()))), rects, 'Auswahl verändert keine Schritte');
+    // Längere/kürzere Schrittinformationen: Detailbereich behält seine Höhe
+    const heights = new Set();
+    for (const n of await page.locator('.node').evaluateAll(a => a.map(e => e.dataset.nodeId))) { await node(n).click(); heights.add(await page.locator('.details').evaluate(e => e.getBoundingClientRect().height)); }
+    assert.equal(heights.size, 1, id + ': feste Höhe des Infobereichs');
+    await page.screenshot({path:'test-results/stability-'+id+'.png'});
+  }
+  console.log('OK Layout-Stabilität bei Wiedergabe');
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

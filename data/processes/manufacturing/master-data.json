@@ -1,0 +1,871 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-master-data",
+  "version": "1.0.0",
+  "title": "Fertigungsgrundlagen",
+  "summary": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+      "actor": "Produktionsplaner",
+      "prerequisites": [
+        "Fertigungsfunktion (Premium); Artikel und Kapazitätsstammdaten."
+      ],
+      "knowledge": {
+        "lead": "Fertigungsstückliste, Arbeitsplan und Kapazitäten für ein Erzeugnis vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Premium-Fertigung verfügbar",
+                  "Artikel und Produktionskonzept definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erzeugnis, Materialstruktur und Arbeitsgänge festlegen"
+                  },
+                  {
+                    "text": "Fertigungsstückliste von Montagestückliste unterscheiden"
+                  },
+                  {
+                    "text": "Fertigungseinrichtung und Nummernserien prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Montage oder Fertigung?",
+                "columns": [
+                  "Kriterium",
+                  "Montage",
+                  "Fertigung"
+                ],
+                "rows": [
+                  [
+                    "Struktur",
+                    "Montagestückliste",
+                    "Fertigungsstückliste"
+                  ],
+                  [
+                    "Arbeitsablauf",
+                    "Einfache Ressourcen",
+                    "Arbeitsgänge und Kapazitäten"
+                  ],
+                  [
+                    "Buchung",
+                    "Gemeinsamer Verbrauch und Ausbringung",
+                    "Separate Rückmeldungen möglich"
+                  ],
+                  [
+                    "Lizenz",
+                    "Standard-Montage",
+                    "Premium-Funktion"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Grundlage für Fertigung und Kostenrechnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Fertigungsseiten fehlen",
+                    "cause": "Lizenz, Experience oder Berechtigung",
+                    "solution": "Premium-Erfahrung und Berechtigungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Montage verwenden, wenn detaillierte Kapazitätsplanung notwendig ist"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsstückliste erstellen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Fertigungsstückliste erstellen",
+      "description": "Komponenten, Mengen und Einheiten definieren, Stückliste zertifizieren.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Fertigungsstücklisten",
+      "document": "Fertigungsstückliste",
+      "effects": [
+        {
+          "text": "Materialbedarf bestimmbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Komponenten, Mengen und Einheiten definieren, Stückliste zertifizieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Komponentenartikel und Einheiten angelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fertigungsstücklisten öffnen"
+                  },
+                  {
+                    "text": "Nummer und Basiseinheit erfassen"
+                  },
+                  {
+                    "text": "Komponenten mit Menge pro und Einheit eintragen"
+                  },
+                  {
+                    "text": "ggf. Ausschuss und Versionsgültigkeit prüfen"
+                  },
+                  {
+                    "text": "Status Zertifiziert setzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "10 Fahrräder ohne Ausschuss",
+                "columns": [
+                  "Komponente",
+                  "Menge pro",
+                  "Bedarf"
+                ],
+                "rows": [
+                  [
+                    "Rahmen",
+                    "1",
+                    "10"
+                  ],
+                  [
+                    "Rad",
+                    "2",
+                    "20"
+                  ],
+                  [
+                    "Lenker",
+                    "1",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zertifizierte Materialstruktur, noch kein Verbrauch"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Stückliste nicht zertifizierbar",
+                    "cause": "Fehlende Einheit, ungültige Zeile oder Schleife",
+                    "solution": "Komponenten und Hierarchie korrigieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Neue Version oder kontrollierte Änderung mit Gültigkeitsdatum nutzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kapazitäten definieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Kapazitäten definieren",
+      "description": "Arbeitsplätze oder Arbeitsplatzgruppen, Kalender und Kapazitätskosten pflegen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Arbeitsplätze / Arbeitsplatzgruppen",
+      "document": "Kapazitätsstammdaten",
+      "effects": [
+        {
+          "text": "Kapazität und Kostenbasis verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Arbeitsplätze oder Arbeitsplatzgruppen, Kalender und Kapazitätskosten pflegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Produktionseinrichtung und Kapazitätsstruktur bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Arbeitsplatzgruppen (Work Centers) und bei Bedarf Arbeitsplätze (Machine Centers) anlegen"
+                  },
+                  {
+                    "text": "Kapazität, Effizienz, Kosten und Einheiten pflegen"
+                  },
+                  {
+                    "text": "Betriebskalender und Schichten einrichten"
+                  },
+                  {
+                    "text": "Kalender berechnen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kapazitäts- und Kostenbasis für Arbeitsgänge"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine verfügbare Kapazität",
+                    "cause": "Kalender fehlt oder Zeitraum nicht berechnet",
+                    "solution": "Kalender, Schichten und Kapazitätsdaten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kosten-/Kapazitätsänderungen auf offene Aufträge abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Arbeitsplan erstellen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Arbeitsplan erstellen",
+      "description": "Arbeitsgänge, Reihenfolge, Rüst- und Laufzeiten definieren und zertifizieren.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Arbeitspläne",
+      "document": "Arbeitsplan",
+      "effects": [
+        {
+          "text": "Vorgänge planbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Arbeitsgänge, Reihenfolge, Rüst- und Laufzeiten definieren und zertifizieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Arbeitsplatzgruppen oder Arbeitsplätze mit Kalender vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Arbeitspläne öffnen"
+                  },
+                  {
+                    "text": "Arbeitsgangnummer, Arbeitsplatztyp und Nummer wählen"
+                  },
+                  {
+                    "text": "Rüst-, Laufzeiten und Zeiteinheiten pflegen"
+                  },
+                  {
+                    "text": "Reihenfolge und ggf. Verbindungscodes prüfen"
+                  },
+                  {
+                    "text": "zertifizieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Arbeitsplan für 10 Stück",
+                "columns": [
+                  "Arbeitsgang",
+                  "Rüstzeit",
+                  "Laufzeit je Stück",
+                  "Zeit"
+                ],
+                "rows": [
+                  [
+                    "Zuschnitt",
+                    "10 min",
+                    "3 min",
+                    "40 min"
+                  ],
+                  [
+                    "Montage",
+                    "5 min",
+                    "7 min",
+                    "75 min"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Vereinfachte Betrachtung ohne Überlappung, Wartezeiten oder abweichende Kapazitäts-/Effizienzparameter."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zertifizierter Arbeitsplan für Termin- und Kapazitätsrechnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Arbeitsgang nicht planbar",
+                    "cause": "Ungültige Ressource oder Zeitangabe",
+                    "solution": "Kapazitätskalender und Arbeitsgang prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Arbeitsplan versionieren statt laufende Aufträge unkontrolliert zu verändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsartikel zuordnen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Fertigungsartikel zuordnen",
+      "description": "Stückliste und Arbeitsplan am Artikel zuordnen und Beschaffungsmethode prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Artikelkarte",
+      "document": "Fertigungsartikel",
+      "effects": [
+        {
+          "text": "Fertigungsauftrag kann Komponenten und Arbeitsgänge ableiten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Stückliste und Arbeitsplan am Artikel zuordnen und Beschaffungsmethode prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zertifizierte Fertigungsstückliste und Arbeitsplan"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelkarte öffnen"
+                  },
+                  {
+                    "text": "Beschaffungsmethode Fertigungsauftrag wählen"
+                  },
+                  {
+                    "text": "Fertigungsstücklistennr. und Arbeitsplannr. zuordnen"
+                  },
+                  {
+                    "text": "Fertigungsart, Buchungsmethode und Kostenverfahren prüfen"
+                  },
+                  {
+                    "text": "Testauftrag berechnen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fertigungsartikel mit Planungsgrundlagen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag ohne Komponenten",
+                    "cause": "Stückliste fehlt, falsche Version oder Status",
+                    "solution": "Zuordnung und Gültigkeit am Auftragsdatum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Neuberechnung bestehende Rückmeldungen berücksichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktionsplaner",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Testauftrag berechnet und geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Komponentenmengen, Arbeitsgänge und Kapazitätsbedarf prüfen"
+                  },
+                  {
+                    "text": "Standardkosten bei Standardkostenverfahren kalkulieren und freigegeben übernehmen"
+                  },
+                  {
+                    "text": "Einrichtung dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdaten einsatzbereit, keine Produktionsbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kalkulation unerwartet",
+                    "cause": "Fehler in Mengen, Einheiten oder Kapazitätskosten",
+                    "solution": "Kostenaufschlüsselung und Stammdaten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Neue Kalkulation vor Freigabe testen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsstücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms"
+          },
+          {
+            "title": "Arbeitspläne",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings"
+          },
+          {
+            "title": "Kapazitäten einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

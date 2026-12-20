@@ -1,0 +1,659 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "crm-interaction",
+  "version": "1.0.0",
+  "title": "Kontaktinteraktion",
+  "summary": "Telefonate, E-Mails oder Termine nachvollziehbar dokumentieren.",
+  "module": "crm",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Telefonate, E-Mails oder Termine nachvollziehbar dokumentieren.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Telefonate, E-Mails oder Termine nachvollziehbar dokumentieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontakt vorhanden",
+                  "Interaktionsvorlagen und Marketing Einrichtung gepflegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kommunikationsart und Zweck festlegen"
+                  },
+                  {
+                    "text": "prüfen, ob Interaktion bereits automatisch protokolliert wurde"
+                  },
+                  {
+                    "text": "für Telefonat, Besprechung oder E-Mail passende Vorlage verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktivität vorbereitet; keine Finanzposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppeltes Protokoll",
+                    "cause": "Automatische Beleginteraktion und manuelle Erfassung überschneiden sich",
+                    "solution": "Interaktionsprotokoll des Kontakts prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur ergänzende tatsächliche Information dokumentieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontakt wählen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Interaktionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions"
+          },
+          {
+            "title": "Interaktionen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Kontakt wählen",
+      "description": "Passenden Firmen- oder Personenkontakt öffnen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontakte",
+      "document": "Kontakt",
+      "effects": [
+        {
+          "text": "Bezug hergestellt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Passenden Firmen- oder Personenkontakt öffnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Firmen- oder Personenkontakt bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontakte öffnen"
+                  },
+                  {
+                    "text": "Firma und Ansprechpartner anhand Nummer und Kontaktdaten prüfen"
+                  },
+                  {
+                    "text": "zuständigen Verkäufer bestimmen"
+                  },
+                  {
+                    "text": "Kontaktkarte öffnen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kommunikation dem richtigen Kontakt zugeordnet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falscher Kontakt mit gleichem Namen",
+                    "cause": "Dubletten oder verwechslungsfähige Ansprechpartner",
+                    "solution": "Firmennr. und weitere Kontaktmerkmale prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Abschluss zum korrekten Kontakt wechseln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Interaktion erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Interaktionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions"
+          },
+          {
+            "title": "Interaktionen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Interaktion erfassen",
+      "description": "Interaktionsvorlage wählen, Datum, Beschreibung und Ergebnis festhalten.",
+      "actor": "Vertrieb",
+      "bcPage": "Interaktionen erstellen",
+      "document": "Interaktion",
+      "effects": [
+        {
+          "text": "Aktivität vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Interaktionsvorlage wählen, Datum, Beschreibung und Ergebnis festhalten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Interaktionsvorlage vorhanden",
+                  "tatsächliches Gesprächsergebnis bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktion Interaktion/Aktivität erstellen (Create Interaction) wählen"
+                  },
+                  {
+                    "text": "Vorlagencode, Datum, Beschreibung und Verkäufer erfassen"
+                  },
+                  {
+                    "text": "Kommunikationsrichtung und ggf. Bewertung, Dauer oder Anlage gemäß Vorlage ergänzen"
+                  },
+                  {
+                    "text": "Folgeaufgabe bei Bedarf festlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Interaktionsarten (Beispiele)",
+                "columns": [
+                  "Art",
+                  "Typischer Inhalt"
+                ],
+                "rows": [
+                  [
+                    "Telefonat",
+                    "Anlass und vereinbarte nächste Schritte"
+                  ],
+                  [
+                    "Besprechung",
+                    "Ergebnis und Aufgaben"
+                  ],
+                  [
+                    "E-Mail",
+                    "Betreff und Bezug zum Geschäftsvorgang"
+                  ],
+                  [
+                    "Automatisch protokollierter Beleg",
+                    "Belegbezug gemäß Marketing-Einrichtung"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Interaktionsvorlagen und automatische Protokollierung hängen von der Einrichtung ab. Aktivitäten und Interaktionen sind nicht automatisch identisch: Eine Aufgabe ist geplant, eine Interaktion dokumentiert einen Kontaktvorgang."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Interaktionsentwurf; Vorlage liefert Standardwerte"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vorlage fehlt oder Anlage nicht passend",
+                    "cause": "Interaktionsvorlagen unvollständig",
+                    "solution": "Vorlage und Einstellungen für Kommunikation prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entwurf bei Unterbrechung als verschobene Interaktion sichern und später fortsetzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Interaktion protokollieren",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Interaktionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions"
+          },
+          {
+            "title": "Interaktionen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Interaktion protokollieren",
+      "description": "Interaktion abschließen und bei Bedarf eine nächste Aktivität planen.",
+      "actor": "Vertrieb",
+      "bcPage": "Interaktionsprotokollposten",
+      "document": "Interaktionsprotokoll",
+      "effects": [
+        {
+          "text": "Kontaktverlauf dokumentiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Interaktion abschließen und bei Bedarf eine nächste Aktivität planen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Interaktionsdaten geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Assistent abschließen"
+                  },
+                  {
+                    "text": "Interaktionsprotokollposten bzw. Interaction Log Entries öffnen"
+                  },
+                  {
+                    "text": "Kontakt, Datum und Beschreibung prüfen"
+                  },
+                  {
+                    "text": "nächste Aufgabe mit Verantwortlichem und Termin planen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Historie der Kommunikation dokumentiert; keine Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Erfassung nicht im Protokoll",
+                    "cause": "Interaktion verschoben statt abgeschlossen",
+                    "solution": "Postponed Interactions prüfen und fortsetzen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche protokollierte Interaktion mit vorgesehener Abbruch-/Stornofunktion behandeln; Nachweis beachten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Interaktionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions"
+          },
+          {
+            "title": "Interaktionen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Protokoll vorhanden",
+                  "Folgeaufgabe bei Bedarf angelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Letzte Interaktion und nächste Aktivität kontrollieren"
+                  },
+                  {
+                    "text": "Verkaufschance bei Bedarf aktualisieren"
+                  },
+                  {
+                    "text": "nur sachlich notwendige Geschäftsinformationen dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kommunikation nachvollziehbar und Folgetermin klar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Folgetermin fehlt",
+                    "cause": "Interaktion dokumentiert, aber keine Aufgabe erstellt",
+                    "solution": "Aufgabenliste und Verkäuferzuständigkeit prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine fiktiven Interaktionen zur Ergänzung der Historie anlegen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufschancen bearbeiten",
+                    "process": "crm-opportunity"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Interaktionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions"
+          },
+          {
+            "title": "Interaktionen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

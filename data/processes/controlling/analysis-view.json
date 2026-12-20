@@ -1,0 +1,845 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-analysis-view",
+  "version": "1.0.0",
+  "title": "Dimensionsanalyse",
+  "summary": "Gebuchte Sachposten entlang mehrerer Dimensionen analysieren.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Gebuchte Sachposten entlang mehrerer Dimensionen analysieren.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Gebuchte Sachposten entlang mehrerer Dimensionen analysieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionen und Dimensionswerte eingerichtet",
+                  "Sachposten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auswertungsziel definieren, z. B. Kostenstelle, Region und Produktbereich"
+                  },
+                  {
+                    "text": "Kontenbereich und benötigte Detailtiefe festlegen"
+                  },
+                  {
+                    "text": "schnelle Sachkontenfilter von wiederverwendbarer Analyseansicht unterscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Von der Buchung zur Analyse",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Beleg mit Dimensionen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Sachposten",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Analyseansicht aktualisieren",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Matrix",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Drilldown",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Analyseplanung ohne Buchungswirkung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Erwartete Dimension fehlt",
+                    "cause": "Buchungen wurden ohne passenden Dimensionswert erzeugt",
+                    "solution": "Sachposten und Dimensionsvorgaben prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhafte Dimensionen nur über unterstützte Sachposten-Dimensionskorrektur berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Analyseansicht definieren",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Analyseansicht definieren",
+      "description": "Kontenfilter und gewünschte Analyse-Dimensionen einstellen.",
+      "actor": "Controller",
+      "bcPage": "Analyseansichten",
+      "document": "Analyseansicht",
+      "effects": [
+        {
+          "text": "Auswerteraster definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kontenfilter und gewünschte Analyse-Dimensionen einstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionscodes und Kontenbereich bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Analyseansichten öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Code, Beschreibung, Kontenfilter, Startdatum und Datumskomprimierung setzen"
+                  },
+                  {
+                    "text": "bis zu vier Analysedimensionen zuordnen"
+                  },
+                  {
+                    "text": "ggf. weitere feste Filter, Budgeteinbeziehung und Aktualisierung bei Buchung konfigurieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Analyseansichtsdefinition; Datengrundlage wird bei Aktualisierung aufgebaut"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Gewünschte tägliche Auswertung nicht möglich",
+                    "cause": "Datumskomprimierung zu grob",
+                    "solution": "Komprimierung passend zur benötigten Detailtiefe wählen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Analyseansicht nach Änderung kontrolliert neu aktualisieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Daten aktualisieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Daten aktualisieren",
+      "description": "Analyseansicht mit Sachposten aktualisieren bzw. konfigurierte Aktualisierungslogik nutzen.",
+      "actor": "Controller",
+      "bcPage": "Analyseansicht",
+      "document": "Analyseansichtsposten",
+      "effects": [
+        {
+          "text": "Verdichtete Daten verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Analyseansicht mit Sachposten aktualisieren bzw. konfigurierte Aktualisierungslogik nutzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Analyseansicht eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Analyseansicht öffnen"
+                  },
+                  {
+                    "text": "Aktualisieren (Update) ausführen oder automatische Aktualisierung bei Buchung gemäß Einrichtung prüfen"
+                  },
+                  {
+                    "text": "letzte Aktualisierung und ggf. Budgeteinbeziehung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aggregierte Analyseposten aktualisiert; keine neuen Sachkontenbuchungen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Neue Sachposten fehlen",
+                    "cause": "Analyseansicht nicht aktuell oder Filter schließen Daten aus",
+                    "solution": "Aktualisieren und Konten-/Datumsfilter prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht wegen veralteter Analyseansicht Buchungen wiederholen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Matrix filtern",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Matrix filtern",
+      "description": "Dimensionen und Zeitraum in Analyse nach Dimensionen auswählen.",
+      "actor": "Controller",
+      "bcPage": "Analyse nach Dimensionen",
+      "document": "Analysematrix",
+      "effects": [
+        {
+          "text": "Geschäftsauswertung nach Merkmalen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Dimensionen und Zeitraum in Analyse nach Dimensionen auswählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Aktuelle Analyseansicht vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Analyse nach Dimensionen (Analysis by Dimensions) öffnen"
+                  },
+                  {
+                    "text": "Zeilen- und Spaltendimension auswählen"
+                  },
+                  {
+                    "text": "Datumsfilter, Dimensionswerte, Konten und ggf. Budgetname setzen"
+                  },
+                  {
+                    "text": "Matrix anzeigen (Show Matrix)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Kosten je Kostenstelle und Monat",
+                "columns": [
+                  "Kostenstelle",
+                  "Januar",
+                  "Februar",
+                  "Summe"
+                ],
+                "rows": [
+                  [
+                    "Vertrieb",
+                    "12.000 €",
+                    "13.000 €",
+                    "25.000 €"
+                  ],
+                  [
+                    "Lager",
+                    "8.000 €",
+                    "7.500 €",
+                    "15.500 €"
+                  ],
+                  [
+                    "IT",
+                    "6.000 €",
+                    "6.500 €",
+                    "12.500 €"
+                  ],
+                  [
+                    "Gesamt",
+                    "26.000 €",
+                    "27.000 €",
+                    "53.000 €"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Mehrdimensionale Ansicht der aggregierten Daten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Matrix leer oder Zeitintervall nicht wählbar",
+                    "cause": "Filter unpassend oder Zeitraum kleiner als Datumskomprimierung",
+                    "solution": "Filter lösen und kompatiblen Zeitraum einstellen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Analysefilter korrigieren; bei Bedarf neue Ansicht mit feinerer Komprimierung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis vertiefen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ergebnis vertiefen",
+      "description": "Abweichungen untersuchen und zugrunde liegende Posten prüfen.",
+      "actor": "Controller",
+      "bcPage": "Analyse nach Dimensionen / Sachposten",
+      "document": "Analyseauswertung",
+      "effects": [
+        {
+          "text": "Treiber nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abweichungen untersuchen und zugrunde liegende Posten prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Matrixwerte sichtbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auffälligen Betrag auswählen"
+                  },
+                  {
+                    "text": "Drilldown auf Analyseposten und verfügbare Details prüfen"
+                  },
+                  {
+                    "text": "zugrunde liegende Sachposten anhand desselben Konten-, Datums- und Dimensionsfilters abstimmen"
+                  },
+                  {
+                    "text": "fehlende Dimensionen untersuchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ursache der Abweichung nachvollziehbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Sachposten und Analyse stimmen nicht überein",
+                    "cause": "Aktualisierungsstand, Filter oder Dimensionskorrektur abweichend",
+                    "solution": "Analyseansicht neu aktualisieren und identische Filter verwenden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Dimensionsfehler kontrolliert über Standardkorrektur berichtigen und Analyseansichten erneut aktualisieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Analysewerte abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Matrix bzw. Auswertung bereitstellen"
+                  },
+                  {
+                    "text": "Definition, Filter und Aktualisierungsdatum dokumentieren"
+                  },
+                  {
+                    "text": "Verantwortliche über Abweichungen informieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reproduzierbarer Dimensionsbericht"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vergleich zwischen Monaten unplausibel",
+                    "cause": "Unterschiedliche Periodenlänge oder Filter",
+                    "solution": "Einheitliche Perioden und Dimensionsumfang verwenden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine nachträgliche Änderung von Buchungen allein zur Zielerreichung"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Finanzbericht erstellen",
+                    "process": "controlling-financial-report"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Analyseansicht Datenmodell",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

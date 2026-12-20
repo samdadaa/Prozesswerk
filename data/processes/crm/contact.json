@@ -1,0 +1,843 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "crm-contact",
+  "version": "1.0.0",
+  "title": "Geschäftskontakt entwickeln",
+  "summary": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+  "module": "crm",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Native BC-Beziehungsverwaltung; kein Dynamics-365-Sales-Backend vorausgesetzt."
+      ],
+      "knowledge": {
+        "lead": "Firmen- und Personenkontakte für Vertriebsarbeit erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Marketing Einrichtung und Kontaktnummernserie vorhanden",
+                  "Zuständigkeit geklärt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vor Neuanlage Kontakt- und Debitorenliste durchsuchen"
+                  },
+                  {
+                    "text": "Firmenkontakt für Organisation, Personenkontakt für Ansprechpartner unterscheiden"
+                  },
+                  {
+                    "text": "erforderliche Kontaktdaten und zulässige Nutzung klären"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Welcher Datensatz ist richtig?",
+                "columns": [
+                  "Datensatz",
+                  "Verwendung"
+                ],
+                "rows": [
+                  [
+                    "Firmenkontakt",
+                    "Organisation, Interessent oder Geschäftspartner"
+                  ],
+                  [
+                    "Personenkontakt",
+                    "Ansprechpartner einer Organisation, ggf. eigenständige Person"
+                  ],
+                  [
+                    "Debitor",
+                    "Verkaufsbelege, Forderungen, Zahlungen"
+                  ],
+                  [
+                    "Kreditor",
+                    "Einkaufsbelege, Verbindlichkeiten, Zahlungen"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Vom Interessenten zur Verkaufsbeziehung",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Firmenkontakt",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Ansprechpartner",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Verkaufschance",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Debitor / Angebot",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontaktanlage vorbereitet; keine Finanzposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kontakt bereits vorhanden",
+                    "cause": "Organisation wurde schon über Debitor oder Marketing erfasst",
+                    "solution": "Namens-, Adress- und Dublettensuche durchführen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestehende Kontakte ergänzen, statt Dubletten zu erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Firmenkontakt anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Firmenkontakt anlegen",
+      "description": "Unternehmen mit Kontaktdaten und Zuordnung erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontakte",
+      "document": "Firmenkontakt",
+      "effects": [
+        {
+          "text": "Zentraler Ansprechpartner-Kontext"
+        }
+      ],
+      "knowledge": {
+        "lead": "Unternehmen mit Kontaktdaten und Zuordnung erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontaktnummernserie und Unternehmensdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontakte öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Typ Firma (Company) auswählen"
+                  },
+                  {
+                    "text": "Name, Adresse, Land, Telefon und E-Mail soweit erforderlich erfassen"
+                  },
+                  {
+                    "text": "Verkäufercode und ggf. Suchname pflegen"
+                  },
+                  {
+                    "text": "Dublettenprüfung nutzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Firmenkontakt als Grundlage für Beziehungen und Ansprechpartner"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falscher Typ oder doppelter Firmenkontakt",
+                    "cause": "Neuanlage ohne bestehende Firmensuche",
+                    "solution": "Firmenkontakte vergleichen und richtige Organisation wählen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unverknüpfte Dublette kontrolliert bereinigen; bei bestehenden Belegen zuerst Abhängigkeiten prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Personenkontakt zuordnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Personenkontakt zuordnen",
+      "description": "Ansprechpartner der Organisation erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontakte",
+      "document": "Personenkontakt",
+      "effects": [
+        {
+          "text": "Person mit Firma verbunden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ansprechpartner der Organisation erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Firmenkontakt vorhanden",
+                  "Ansprechpartnerdaten verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Neuen Kontakt mit Typ Person anlegen"
+                  },
+                  {
+                    "text": "Firmennr. des zugehörigen Unternehmens auswählen"
+                  },
+                  {
+                    "text": "Name, berufliche Kontaktdaten und ggf. Funktion erfassen"
+                  },
+                  {
+                    "text": "übernommene gemeinsame Felder prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Personenkontakt mit Organisationsbezug; keine neue Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Firma oder Kontakt ohne Verbindung",
+                    "cause": "Firmennummer fehlt oder falscher Datensatz gewählt",
+                    "solution": "Personenkarte und Firmennummer kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zuordnung vor weiterer Nutzung korrigieren; Auswirkungen auf bestehende Beziehungen prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Beziehungsdaten pflegen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Beziehungsdaten pflegen",
+      "description": "Branche, Geschäftsbeziehungen und relevante Merkmale ergänzen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontaktkarte",
+      "document": "Kontaktprofil",
+      "effects": [
+        {
+          "text": "Segmentierung möglich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Branche, Geschäftsbeziehungen und relevante Merkmale ergänzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontakte angelegt",
+                  "Branchen- und Beziehungskennzeichen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontaktkarte öffnen"
+                  },
+                  {
+                    "text": "Branchen, Geschäftsbeziehungen und weitere Klassifikationen über zugehörige Aktionen pflegen"
+                  },
+                  {
+                    "text": "Verkäuferzuständigkeit kontrollieren"
+                  },
+                  {
+                    "text": "nur erforderliche und sachliche Informationen erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auswertbare Kontaktprofile und Segmentierungsgrundlage"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Klassifikation nicht auswählbar",
+                    "cause": "Marketing-Stammdaten fehlen",
+                    "solution": "Branchen- und Geschäftsbeziehungscodes einrichten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verknüpfte Geschäftsbeziehung nicht mit reinem Klassifikationsmerkmal verwechseln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitor verknüpfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Debitor verknüpfen",
+      "description": "Bei Bedarf vorhandenen Debitor verknüpfen oder entsprechend den Regeln anlegen.",
+      "actor": "Vertrieb",
+      "bcPage": "Kontaktkarte",
+      "document": "Kontakt-Debitor-Beziehung",
+      "effects": [
+        {
+          "text": "Vertrieb und Stammdaten verbunden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei Bedarf vorhandenen Debitor verknüpfen oder entsprechend den Regeln anlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Firmenkontakt",
+                  "Debitorenbeziehungscode in Marketing Einrichtung",
+                  "vorhandener Kunde oder freigegebene Neuanlage"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bei vorhandenem Debitor Verknüpfen mit vorhandenem (Link with existing) und Debitor wählen"
+                  },
+                  {
+                    "text": "bei abweichenden Stammdaten Current Master Fields bewusst festlegen"
+                  },
+                  {
+                    "text": "alternativ Erstellen als (Create as) Debitor mit geeigneter Vorlage nutzen"
+                  },
+                  {
+                    "text": "Buchungsgruppen, Zahlungsbedingungen und Verknüpfung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Verknüpfungsvarianten",
+                "columns": [
+                  "Situation",
+                  "Aktion"
+                ],
+                "rows": [
+                  [
+                    "Neuer Interessent wird Kunde",
+                    "Als Debitor erstellen; Stammdaten und Buchungsgruppen ergänzen"
+                  ],
+                  [
+                    "Debitor existiert bereits",
+                    "Mit vorhandenem Debitor verknüpfen"
+                  ],
+                  [
+                    "Nur Akquise",
+                    "Kontakt ohne Debitor behalten"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Vor der Anlage eines neuen Debitors auf bestehende Stammdaten prüfen. Ein Kontakt allein ist kein buchungsfähiger Debitor."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontakt-Debitor-Beziehung mit Synchronisation gemeinsamer Stammdaten; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Verknüpfung nicht zulässig oder Daten werden unerwartet überschrieben",
+                    "cause": "Beziehungscode fehlt, Datensatz bereits verknüpft oder falsche Masterfeldwahl",
+                    "solution": "Marketing Einrichtung und vorhandene Beziehungen prüfen; Feldkonflikte vor Bestätigung klären",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche Beziehung über vorgesehene Funktion lösen und betroffene Stammdaten kontrolliert korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontakt und mögliche Debitorenbeziehung geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ansprechpartner, Verkäufer, Kontaktkarte und Geschäftsbeziehungen kontrollieren"
+                  },
+                  {
+                    "text": "neue Interaktion oder Verkaufschance bei Bedarf anlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontaktstammdaten einsatzbereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Debitor trotz Kontakt nicht buchungsfähig",
+                    "cause": "Kreditoren-/Debitoren- oder MwSt.-Buchungsgruppen fehlen",
+                    "solution": "Debitorenkarte und Buchungseinrichtung vervollständigen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "CRM-Beziehung allein ersetzt keine buchungsfähigen Stammdaten"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufschance bearbeiten",
+                    "process": "crm-opportunity"
+                  },
+                  {
+                    "label": "Interaktionen protokollieren",
+                    "process": "crm-interaction"
+                  },
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Firmenkontakte anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies"
+          },
+          {
+            "title": "Marketing einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

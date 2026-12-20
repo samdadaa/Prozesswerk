@@ -1,0 +1,619 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-bom",
+  "version": "1.0.0",
+  "title": "Montagestückliste",
+  "summary": "Komponenten eines einfach montierten Verkaufsartikels definieren.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Komponenten eines einfach montierten Verkaufsartikels definieren.",
+      "actor": "Stammdatenpflege",
+      "knowledge": {
+        "lead": "Komponenten eines einfach montierten Verkaufsartikels definieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montagefähiges Produkt ohne komplexe Arbeitspläne definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Komponenten und ggf. einfache Ressourcen festlegen"
+                  },
+                  {
+                    "text": "Montagestückliste statt Fertigungsstückliste wählen"
+                  },
+                  {
+                    "text": "Artikelstammdaten vorbereiten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Montagekonzept definiert"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Detaillierte Maschinenkapazität benötigt",
+                    "cause": "Montage deckt Arbeitsplananforderung nicht ab",
+                    "solution": "Fertigung statt Montage prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschaffungsmethode frühzeitig festlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montageartikel bestimmen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagestücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms"
+          },
+          {
+            "title": "Stücklisten vergleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Montageartikel bestimmen",
+      "description": "Artikel für Montagebeschaffung konfigurieren; Montageart festlegen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikelkarte",
+      "document": "Montageartikel",
+      "effects": [
+        {
+          "text": "Montagebezug eingerichtet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel für Montagebeschaffung konfigurieren; Montageart festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fertigartikel mit Basiseinheit und Buchungsgruppen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelkarte öffnen"
+                  },
+                  {
+                    "text": "Beschaffungsmethode Montage wählen"
+                  },
+                  {
+                    "text": "Montageart Auftragsmontage oder Lagermontage festlegen"
+                  },
+                  {
+                    "text": "Kosten und Lagerort prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikel für Montage vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Montageauftrag entsteht nicht wie erwartet",
+                    "cause": "Beschaffungsmethode oder Montageart falsch",
+                    "solution": "Artikelkarte und Verkaufszeile prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Änderung nur nach Prüfung offener Aufträge"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Komponenten erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagestücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms"
+          },
+          {
+            "title": "Stücklisten vergleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Komponenten erfassen",
+      "description": "Artikel und ggf. Ressourcen mit Mengen pro Einheit in Montagestückliste pflegen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Montagestückliste",
+      "document": "Montagekomponenten",
+      "effects": [
+        {
+          "text": "Komponentenbedarf definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel und ggf. Ressourcen mit Mengen pro Einheit in Montagestückliste pflegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Komponentenartikel und Ressourcen angelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auf Artikelkarte Montage und Montagestückliste (Assembly BOM) öffnen"
+                  },
+                  {
+                    "text": "Typ Artikel oder Ressource, Nummer, Einheit und Menge pro erfassen"
+                  },
+                  {
+                    "text": "Unterbaugruppen und Mengen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Montagestückliste eines Geschenksets",
+                "columns": [
+                  "Typ",
+                  "Komponente",
+                  "Menge pro Set"
+                ],
+                "rows": [
+                  [
+                    "Artikel",
+                    "Tasse",
+                    "1 Stück"
+                  ],
+                  [
+                    "Artikel",
+                    "Kaffee",
+                    "2 Packungen"
+                  ],
+                  [
+                    "Artikel",
+                    "Karton",
+                    "1 Stück"
+                  ],
+                  [
+                    "Ressource",
+                    "Verpackungsarbeit",
+                    "0,1 Stunden"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Material-/Ressourcenstruktur ohne Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Mengen zu hoch",
+                    "cause": "Einheit oder Menge pro falsch",
+                    "solution": "Basiseinheiten und Produktstruktur überprüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verwendungsnachweis prüfen, bevor Stückliste geändert wird"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Testmontage prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagestücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms"
+          },
+          {
+            "title": "Stücklisten vergleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Testmontage prüfen",
+      "description": "Montageauftrag erzeugen und übernommene Positionen prüfen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Montageaufträge",
+      "document": "Ungebuchter Montageauftrag",
+      "effects": [
+        {
+          "text": "Montagestückliste verwendbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Montageauftrag erzeugen und übernommene Positionen prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montagestückliste gepflegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Montageauftrag im Testmandanten anlegen"
+                  },
+                  {
+                    "text": "Artikel und Menge setzen"
+                  },
+                  {
+                    "text": "automatisch übernommene Zeilen und Verfügbarkeit kontrollieren"
+                  },
+                  {
+                    "text": "Beispielkosten plausibilisieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Testauftrag dokumentiert; ohne Buchen keine Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Komponenten fehlen",
+                    "cause": "Falsche Artikelzuordnung oder fehlende Stücklistenzeilen",
+                    "solution": "Montagestückliste öffnen und Auftragsdaten abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Testauftrag nach Korrektur neu anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagestücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms"
+          },
+          {
+            "title": "Stücklisten vergleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Stammdatenpflege",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Test erfolgreich"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Komponenten und Kosten dokumentieren"
+                  },
+                  {
+                    "text": "Montageart für Verkauf oder Lagerbestand bestätigen"
+                  },
+                  {
+                    "text": "ungebuchte Testbelege bereinigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdaten bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Änderung wirkt nicht in bestehendem Auftrag",
+                    "cause": "Auftragszeilen bereits übernommen",
+                    "solution": "Bestehende Montageaufträge gezielt prüfen und korrigieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine historischen gebuchten Montagebelege ändern"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagestücklisten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms"
+          },
+          {
+            "title": "Stücklisten vergleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

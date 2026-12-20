@@ -1,0 +1,968 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "approval-purchase",
+  "version": "1.0.0",
+  "title": "Einkaufsfreigabe",
+  "summary": "Eine genehmigungspflichtige Bestellung freigeben oder ablehnen.",
+  "module": "approval",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eine genehmigungspflichtige Bestellung freigeben oder ablehnen.",
+      "actor": "Einkauf / Genehmiger",
+      "prerequisites": [
+        "Aktivierter passender Workflow, Genehmigungsbenutzer und Berechtigungen."
+      ],
+      "knowledge": {
+        "lead": "Eine genehmigungspflichtige Bestellung freigeben oder ablehnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Aktiver Einkaufsgenehmigungsworkflow",
+                  "Antragsteller und Genehmiger eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen, ob Bestellung unter Genehmigungsregel fällt"
+                  },
+                  {
+                    "text": "Beschaffungsbedarf und Budget klären"
+                  },
+                  {
+                    "text": "zuständige Genehmigungskette kennen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Genehmigungspflicht vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung fällt nicht unter vorgesehenen Workflow",
+                    "cause": "Bedingung oder Belegart passt nicht",
+                    "solution": "Workflowbedingungen und Betragsgrenze prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Genehmigungspflicht über Belegaufteilung umgehen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellung erfassen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Bestellung erfassen",
+      "description": "Einkaufsbestellung mit allen erforderlichen Daten vorbereiten.",
+      "actor": "Einkauf / Genehmiger",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Ungebuchter Beleg"
+        }
+      ],
+      "knowledge": {
+        "lead": "Einkaufsbestellung mit allen erforderlichen Daten vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Artikel/Sachkonto, Buchungsgruppen und Nummernserie vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsbestellung öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Kreditor, Zeilen, Menge, Preis, Lieferdatum und Dimensionen erfassen"
+                  },
+                  {
+                    "text": "Belegsumme, Steuer, Währung und Konditionen kontrollieren"
+                  },
+                  {
+                    "text": "erforderliche Nachweise anhängen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellung mit Status Offen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Fehlende Dimension oder fehlerhafter Preis",
+                    "cause": "Stammdaten oder Belegzeilen unvollständig",
+                    "solution": "Pflichtfelder und Beschaffungskonditionen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offenen Beleg vor Antrag korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmigung anfordern",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Genehmigung anfordern",
+      "description": "Freigabeanfrage an konfigurierte Genehmiger senden.",
+      "actor": "Einkauf / Genehmiger",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Genehmigungsposten",
+      "effects": [
+        {
+          "text": "Beleg wartet auf Genehmigung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Freigabeanfrage an konfigurierte Genehmiger senden.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bestellung vollständig",
+                  "passender Workflow aktiv"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Genehmigungsanforderung senden (Send Approval Request) ausführen"
+                  },
+                  {
+                    "text": "Bestätigung und Status Genehmigung ausstehend prüfen"
+                  },
+                  {
+                    "text": "Genehmigungsanforderungsposten öffnen, zuständigen Genehmiger und Status kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Belegstatus und Bedeutung",
+                "columns": [
+                  "Status",
+                  "Bedeutung"
+                ],
+                "rows": [
+                  [
+                    "Offen",
+                    "Beleg bearbeitbar, noch nicht vollständig genehmigt"
+                  ],
+                  [
+                    "Genehmigung ausstehend",
+                    "Genehmigung läuft; Verarbeitung nach Workflow eingeschränkt"
+                  ],
+                  [
+                    "Freigegeben",
+                    "Beleg für nächsten Prozessschritt freigegeben, noch nicht gebucht"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Genehmigungsposten haben eigene Statuswerte. Nach Ablehnung oder Abbruch den Belegstatus und die konfigurierte Reaktion separat prüfen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestellung wartet auf Genehmigung, Verarbeitung gesperrt gemäß eingerichtetem Workflow; offene Genehmigungsposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kein passender Workflow oder kein Genehmiger gefunden",
+                    "cause": "Workflowbedingung, User Setup oder Gruppe fehlt",
+                    "solution": "Aktivierung, Bedingungen und Genehmigerzuordnung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei erforderlicher Änderung Genehmigungsanforderung abbrechen, Beleg anpassen und erneut beantragen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmigung entscheiden",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Genehmigung entscheiden",
+      "description": "Genehmiger prüft Betrag, Konditionen und Zuständigkeit.",
+      "actor": "Einkauf / Genehmiger",
+      "bcPage": "Zu genehmigende Anforderungen",
+      "knowledge": {
+        "lead": "Genehmiger prüft Betrag, Konditionen und Zuständigkeit.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Anforderung dem Genehmiger zugeordnet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu genehmigende Anforderungen (Requests to Approve) öffnen"
+                  },
+                  {
+                    "text": "Beleg anzeigen"
+                  },
+                  {
+                    "text": "Betrag, Währung, Preis, Lieferant, Bedarf, Budget und Nachweise prüfen"
+                  },
+                  {
+                    "text": "eigene Freigabeberechtigung kontrollieren"
+                  },
+                  {
+                    "text": "bei fehlender Zuständigkeit zulässige Delegierung nutzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Entscheidung des Genehmigers",
+                "columns": [
+                  "Aktion",
+                  "Wann verwenden"
+                ],
+                "rows": [
+                  [
+                    "Genehmigen",
+                    "Fachlich geprüft und innerhalb der eigenen Zuständigkeit"
+                  ],
+                  [
+                    "Ablehnen",
+                    "Begründete Beanstandung oder fehlende Voraussetzung"
+                  ],
+                  [
+                    "Delegieren",
+                    "Zulässige Weitergabe gemäß Vertretungseinrichtung"
+                  ],
+                  [
+                    "Kommentar",
+                    "Rückfrage oder Entscheidungsgrund dokumentieren"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fachliche Entscheidung vorbereitet; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anforderung nicht sichtbar",
+                    "cause": "Andere Genehmigungsstufe oder anderer Benutzer zuständig",
+                    "solution": "Genehmigungsposten, Filter und Vertretung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Freigabe durch unzuständige Person; genehmigte Delegierung verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmigen",
+                    "step": "n4"
+                  },
+                  {
+                    "label": "Ablehnen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Genehmigen",
+      "description": "Geforderte Genehmigungen erteilen, ggf. weitere Freigabestufen durchlaufen.",
+      "actor": "Einkauf / Genehmiger",
+      "bcPage": "Zu genehmigende Anforderungen",
+      "document": "Genehmigungsposten",
+      "effects": [
+        {
+          "text": "Beleg nach letzter Freigabe gemäß Workflow freigegeben"
+        }
+      ],
+      "knowledge": {
+        "lead": "Geforderte Genehmigungen erteilen, ggf. weitere Freigabestufen durchlaufen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anfrage geprüft",
+                  "Genehmiger berechtigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anforderung auswählen und Genehmigen (Approve) wählen"
+                  },
+                  {
+                    "text": "bei mehrstufiger Kette nächste offene Stufe prüfen"
+                  },
+                  {
+                    "text": "nach letzter erforderlicher Genehmigung Belegstatus Freigegeben kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Genehmigungsposten abgeschlossen gemäß Stufe; Bestellung nach vollständiger Genehmigung freigegeben, noch nicht gebucht"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Status bleibt Genehmigung ausstehend",
+                    "cause": "Weitere Genehmiger oder Workflowreaktion ausstehend",
+                    "solution": "Offene Genehmigungsposten und Workflowablauf prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geänderte genehmigte Bestellung gemäß Freigaberichtlinie erneut genehmigen lassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Ablehnen",
+      "description": "Anfrage ablehnen und Grund kommunizieren; Bestellung zur Überarbeitung zurückgeben.",
+      "actor": "Einkauf / Genehmiger",
+      "bcPage": "Zu genehmigende Anforderungen",
+      "document": "Abgelehnter Genehmigungsposten",
+      "effects": [
+        {
+          "text": "Keine Freigabe für ursprünglichen Beleg"
+        }
+      ],
+      "knowledge": {
+        "lead": "Anfrage ablehnen und Grund kommunizieren; Bestellung zur Überarbeitung zurückgeben.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anforderung geprüft",
+                  "Ablehnungsgrund nachvollziehbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bei Ablehnungsbedarf Kommentar erfassen soweit vorgesehen"
+                  },
+                  {
+                    "text": "Ablehnen (Reject) wählen"
+                  },
+                  {
+                    "text": "Antragsteller informieren"
+                  },
+                  {
+                    "text": "Status und Workflowreaktion prüfen"
+                  },
+                  {
+                    "text": "Bestellung nach Rückgabe regulär überarbeiten und erneut einreichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anfrage abgelehnt; Bestellung nicht für genehmigungspflichtige Verarbeitung freigegeben"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung bleibt gesperrt",
+                    "cause": "Reaktion bei Ablehnung fehlt oder andere Anforderung offen",
+                    "solution": "Genehmigungsposten und Workflow prüfen; zulässigen Abbruchprozess nutzen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine manuelle Statusänderung zur Umgehung der Genehmigung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf / Genehmiger",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Genehmigungsentscheidung dokumentiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bei vollständiger Freigabe Einkaufsbestellung versenden und Wareneingang vorbereiten"
+                  },
+                  {
+                    "text": "bei Ablehnung Beleg überarbeiten oder verwerfen"
+                  },
+                  {
+                    "text": "offene Genehmigungen und Kommentare kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Genehmigungsprozess abgeschlossen; keine Kreditorenverbindlichkeit bis Rechnungsbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nach Freigabe wurden Konditionen geändert",
+                    "cause": "Beleg erneut geöffnet oder Änderung nicht genehmigt",
+                    "solution": "Freigaberegeln und Belegänderungen prüfen; bei Bedarf neue Genehmigung beantragen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestehende Freigabe nicht für wesentlich geänderte Konditionen wiederverwenden"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einkaufsbestellung bis Zahlung",
+                    "process": "purchase-order-to-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsworkflows verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Beispiel Einkaufsgenehmigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+          },
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Genehmigen",
+      "condition": "Genehmigen"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n5",
+      "label": "Ablehnen",
+      "condition": "Ablehnen"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "end"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Genehmigen",
+      "description": "Beispielpfad: Genehmigen",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Ablehnen",
+      "description": "Beispielpfad: Ablehnen",
+      "decisions": {
+        "n3": "e5"
+      }
+    }
+  ]
+}

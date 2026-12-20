@@ -97,7 +97,7 @@ Alles andere (`javascript:`, `http:`, fremde Domains, `user@host`) wird abgelehn
 
 ## Ablauf für einen neuen Artikel
 
-1. `knowledge` am Knoten in der Prozess-JSON ergänzen (Referenz: `data/catalog/processes/sales/quote-to-cash.json`).
+1. `knowledge` am Knoten in der Prozess-JSON ergänzen (Referenz: `data/processes/sales/quote-to-cash.json`).
 2. `npm run validate:data` – prüft Struktur, Links (auch prozessübergreifend), Tabellenbreiten, Buchungsseiten, Diagrammkanten.
 3. `npm start`, Prozess öffnen, **Wissen** wählen und den Aufbau ansehen (Hell/Dunkel, schmal).
 4. `npm run check`.

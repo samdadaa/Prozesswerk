@@ -2,7 +2,7 @@
 52 Prozesse, 16 Module, 329 Knoten, 283 Kanten, 13 vorkonfigurierte Szenarien.
 
 ## Installation
-Der Katalog liegt in data/catalog/catalog.json. Alle Definitionspfade gelten gemäß ADR 0001 ab data/. Die importierten Definitionen liegen unter data/catalog/processes/. Ein zweiter Dateisatz ist nicht erforderlich.
+Der Katalog liegt in data/catalog/catalog.json. Alle Definitionspfade gelten gemäß ADR 0001 ab data/. Die Definitionen liegen unter data/processes/<modul>/ (Pfade im Katalog: processes/<modul>/<name>.json). Ein zweiter Dateisatz existiert nicht mehr.
 
 ## Datenvertrag
 - schemaVersion: 1, language: de

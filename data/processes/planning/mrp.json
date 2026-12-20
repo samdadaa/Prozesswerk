@@ -1,0 +1,1283 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-mrp",
+  "version": "1.0.0",
+  "title": "Bedarfsplanung mit MPS/MRP",
+  "summary": "Bedarf und Versorgung berechnen und passende Beschaffungsvorschläge ableiten.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Bedarf und Versorgung berechnen und passende Beschaffungsvorschläge ableiten.",
+      "actor": "Produktionsplaner",
+      "prerequisites": [
+        "Planungsdaten und geeignete Beschaffungsmethoden; Fertigungsplanung ggf. Premium."
+      ],
+      "notes": [
+        "Planung erzeugt Vorschläge bzw. Aufträge, keine gebuchten Artikelbewegungen."
+      ],
+      "knowledge": {
+        "lead": "Bedarf und Versorgung berechnen und passende Beschaffungsvorschläge ableiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Planungsrelevante Artikel und aktuelle Bestandsdaten vorhanden",
+                  "Fertigungsfunktionen bei Bedarf lizenziert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Planungsvorschläge (Planning Worksheets) öffnen"
+                  },
+                  {
+                    "text": "Buchblatt und Planungshorizont festlegen"
+                  },
+                  {
+                    "text": "Verantwortlichkeiten für Freigabe definieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Planungswerkzeuge",
+                "columns": [
+                  "Werkzeug",
+                  "Typischer Einsatz"
+                ],
+                "rows": [
+                  [
+                    "Bestellvorschläge",
+                    "Einkauf und Umlagerung"
+                  ],
+                  [
+                    "Planungsvorschläge",
+                    "MPS/MRP über mehrere Versorgungsebenen"
+                  ],
+                  [
+                    "Auftragsplanung",
+                    "Konkrete ungedeckte Auftragsbedarfe"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Planungszyklus",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Bedarf",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Nettoabgleich",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Aktionsmeldungen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Versorgungsaufträge",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Planungszyklus vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Planung für falschen Standort",
+                    "cause": "Filter oder Lagerhaltungsdaten unpassend",
+                    "solution": "Mandant, Lagerort und Artikel prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Planungszeilen ohne Prüfung übernehmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Planungsgrundlagen pflegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Planungsgrundlagen pflegen",
+      "description": "Beschaffungsmethode, Wiederbeschaffungsparameter, Lagerbestand und Termine prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Artikelkarte / Lagerhaltungsdaten",
+      "document": "Planungsparameter",
+      "effects": [
+        {
+          "text": "Planungsregeln definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beschaffungsmethode, Wiederbeschaffungsparameter, Lagerbestand und Termine prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikel, Stücklisten, Arbeitspläne und Lagerhaltungsdaten gepflegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beschaffungsmethode, Dispositionsverfahren, Sicherheitsbestand und Vorlaufzeit kontrollieren"
+                  },
+                  {
+                    "text": "bei Fertigung zertifizierte Stückliste und Arbeitsplan prüfen"
+                  },
+                  {
+                    "text": "bei Transfer Versorgungslagerort und Route prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Planungsparameter bestimmen Versorgungsart und Losgröße"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Unerwartete Mengen oder Termine",
+                    "cause": "Übersteuernde Lagerhaltungsdaten oder fehlende Vorlaufzeit",
+                    "solution": "Artikel-/Lagerhaltungsdaten vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Parameter berichtigen und Rechenlauf erneut starten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bedarfe sammeln",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Bedarfe sammeln",
+      "description": "Verkaufsaufträge, Prognosen und Komponentenbedarf berücksichtigen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "document": "Bedarfsdaten",
+      "effects": [
+        {
+          "text": "Unabhängige und abhängige Bedarfe bekannt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verkaufsaufträge, Prognosen und Komponentenbedarf berücksichtigen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufsaufträge, Bestandsbewegungen und Prognosen aktuell"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Offene Bedarfe, Bestellungen, Fertigungs- und Montagekomponenten prüfen"
+                  },
+                  {
+                    "text": "Prognose und Planungshorizont abstimmen"
+                  },
+                  {
+                    "text": "Artikelverfügbarkeit nach Ereignis anzeigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zeitbezogene Bedarfs- und Versorgungsbasis"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bedarf doppelt berücksichtigt",
+                    "cause": "Unpassende Prognose oder redundante Belege",
+                    "solution": "Prognoseverrechnung und Bedarf je Quelle kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur wirklich überzählige Bedarfsbelege ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Plan berechnen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Plan berechnen",
+      "description": "MPS und/oder MRP für Zeitraum und relevante Artikel berechnen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "document": "Planungszeilen",
+      "effects": [
+        {
+          "text": "Vorgeschlagene Versorgungsaktionen"
+        }
+      ],
+      "knowledge": {
+        "lead": "MPS und/oder MRP für Zeitraum und relevante Artikel berechnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Planungsgrundlagen geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Regenerativen Plan berechnen (Calculate Regenerative Plan) für umfassende Neuplanung oder Nettoänderungsplan für Änderungen wählen"
+                  },
+                  {
+                    "text": "MPS/MRP und Zeitraum passend setzen"
+                  },
+                  {
+                    "text": "Lauf prüfen und Warnungen lesen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Planungsumfang",
+                "columns": [
+                  "Option",
+                  "Zweck"
+                ],
+                "rows": [
+                  [
+                    "MPS",
+                    "Planung von Endartikeln bzw. unabhängigem Bedarf"
+                  ],
+                  [
+                    "MRP",
+                    "Materialplanung einschließlich abhängiger Komponentenbedarfe"
+                  ],
+                  [
+                    "Regenerativ",
+                    "Vollständige Neuberechnung im Filter"
+                  ],
+                  [
+                    "Nettoänderung",
+                    "Planungsrelevante Änderungen seit letztem Lauf"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktionsmeldungen für neue, geänderte oder zu stornierende Versorgung; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Fehlende Komponenten oder Schleife",
+                    "cause": "Stücklistenfehler, Filter oder unvollständige Stammdaten",
+                    "solution": "Stücklistenstruktur und Planungsumfang prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor erneuter Berechnung manuelle Vorschlagsänderungen sichern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Beschaffungsart auswählen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "decision",
+      "title": "Beschaffungsart auswählen",
+      "description": "Vorschläge entsprechend Artikel-Beschaffungsmethode prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "knowledge": {
+        "lead": "Vorschläge entsprechend Artikel-Beschaffungsmethode prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Planungszeilen und deren Bedarfsbezug vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beschaffungsmethode je Zeile prüfen"
+                  },
+                  {
+                    "text": "bei Kauf Lieferant, bei Fertigung Arbeitsplan und Komponenten, bei Umlagerung Quellort, bei Montage Stückliste prüfen"
+                  },
+                  {
+                    "text": "Menge und Termine bewerten"
+                  },
+                  {
+                    "text": "Aktionsmeldung nur nach Prüfung akzeptieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Aktionsmeldungen",
+                "columns": [
+                  "Meldung",
+                  "Bedeutung"
+                ],
+                "rows": [
+                  [
+                    "Neu",
+                    "Versorgung erzeugen"
+                  ],
+                  [
+                    "Menge ändern",
+                    "Vorhandenen Zugang mengenmäßig anpassen"
+                  ],
+                  [
+                    "Neu terminieren",
+                    "Termin ändern"
+                  ],
+                  [
+                    "Neu terminieren und Menge ändern",
+                    "Beide Werte anpassen"
+                  ],
+                  [
+                    "Stornieren",
+                    "Nicht benötigte Versorgung prüfen und aufheben"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschaffungsentscheidung je Vorschlag; mehrere Arten können im selben Lauf auftreten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Beschaffungsart unerwartet",
+                    "cause": "Artikel oder Lagerhaltungsdaten falsch eingestellt",
+                    "solution": "Parameter an zuständigem Lagerort prüfen und neu planen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Versorgungsart nicht pauschal manuell ändern, ohne Folgeabhängigkeiten zu prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einkaufsvorschlag übernehmen",
+                    "step": "n5"
+                  },
+                  {
+                    "label": "Fertigungsvorschlag übernehmen",
+                    "step": "n6"
+                  },
+                  {
+                    "label": "Transfer- oder Montagevorschlag übernehmen",
+                    "step": "n7"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "document",
+      "title": "Einkaufsvorschlag übernehmen",
+      "description": "Akzeptierte Vorschläge in Einkaufsbestellungen übernehmen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Offene externe Beschaffung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Akzeptierte Vorschläge in Einkaufsbestellungen übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte Einkaufsvorschläge"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufslinien auswählen"
+                  },
+                  {
+                    "text": "Aktionsmeldungen durchführen"
+                  },
+                  {
+                    "text": "Einkaufsbestellung erzeugen oder ins Bestellvorschlagsblatt übertragen"
+                  },
+                  {
+                    "text": "Bestellnummer und Liefertermin prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Einkaufsversorgung; keine Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung fehlt",
+                    "cause": "Zeile nicht akzeptiert oder an Bestellvorschlag übertragen",
+                    "solution": "Ausführungsoptionen und Ziel-Buchblatt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor erneutem Lauf offene Bestellungen kontrollieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "type": "document",
+      "title": "Fertigungsvorschlag übernehmen",
+      "description": "Vorgeschlagenen Fertigungsauftrag entsprechend Planung übernehmen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "document": "Fertigungsauftrag",
+      "effects": [
+        {
+          "text": "Geplanter Produktionsbedarf"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vorgeschlagenen Fertigungsauftrag entsprechend Planung übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte Fertigungsvorschläge",
+                  "zertifizierte Fertigungsdaten"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktionsmeldungen durchführen"
+                  },
+                  {
+                    "text": "Status geplant, fest geplant oder freigegeben bewusst wählen"
+                  },
+                  {
+                    "text": "Komponenten und Arbeitsgänge im erzeugten Auftrag prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fertigungsversorgung; Freigabe kann bei Vorwärtsbuchung Posten erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Arbeitsgänge fehlen",
+                    "cause": "Ungültiger Arbeitsplan oder Stammdaten",
+                    "solution": "Arbeitsplan, Version und Auftragsberechnung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebene Aufträge mit gebuchten Posten nicht ungeprüft neu berechnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "type": "document",
+      "title": "Transfer- oder Montagevorschlag übernehmen",
+      "description": "Passenden Umlagerungs- oder Montageauftrag gemäß Planung erzeugen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Planungsvorschläge",
+      "document": "Umlagerungsauftrag / Montageauftrag",
+      "effects": [
+        {
+          "text": "Interne Versorgung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Passenden Umlagerungs- oder Montageauftrag gemäß Planung erzeugen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte Transfer-/Montagevorschläge"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktionsmeldungen für passende Zeilen durchführen"
+                  },
+                  {
+                    "text": "Umlagerungsauftrag mit Quell-/Ziellagerort oder Montageauftrag mit Komponenten öffnen"
+                  },
+                  {
+                    "text": "Termin und verfügbare Menge prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Versorgung; physische Bewegung erst bei Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Versorgung an falschem Ort",
+                    "cause": "Route oder Lagerhaltungsdaten falsch",
+                    "solution": "Lagerorte und Stückliste kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Aufträge berichtigen und neu planen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktionsplaner",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Akzeptierte Vorschläge übernommen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erzeugte und geänderte Versorgungsaufträge kontrollieren"
+                  },
+                  {
+                    "text": "kritische Unterdeckungen erneut prüfen"
+                  },
+                  {
+                    "text": "Einkauf, Fertigung und Lager zur Ausführung übergeben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Planungszyklus abgeschlossen, noch nicht alle Aufträge ausgeführt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbedarf trotz Planung",
+                    "cause": "Terminverschiebung oder nicht akzeptierte Zeilen",
+                    "solution": "Planungswarnungen und Auftragsverfolgung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur nach Bedarf erneut planen, keine Duplikate anlegen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "MPS und MRP ausführen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5",
+      "label": "Einkaufen",
+      "condition": "Einkaufen"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "n6",
+      "label": "Fertigen",
+      "condition": "Fertigen"
+    },
+    {
+      "id": "e7",
+      "from": "n4",
+      "to": "n7",
+      "label": "Umlagern oder montieren",
+      "condition": "Umlagern oder montieren"
+    },
+    {
+      "id": "e8",
+      "from": "n5",
+      "to": "end"
+    },
+    {
+      "id": "e9",
+      "from": "n6",
+      "to": "end"
+    },
+    {
+      "id": "e10",
+      "from": "n7",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Einkaufen",
+      "description": "Beispielpfad: Einkaufen",
+      "decisions": {
+        "n4": "e5"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Fertigen",
+      "description": "Beispielpfad: Fertigen",
+      "decisions": {
+        "n4": "e6"
+      }
+    },
+    {
+      "id": "scenario-3",
+      "title": "Umlagern oder montieren",
+      "description": "Beispielpfad: Umlagern oder montieren",
+      "decisions": {
+        "n4": "e7"
+      }
+    }
+  ]
+}

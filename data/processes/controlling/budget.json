@@ -1,0 +1,827 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-budget",
+  "version": "1.0.0",
+  "title": "FiBu-Budget und Soll-Ist",
+  "summary": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+      "actor": "Controller",
+      "prerequisites": [
+        "Einheitliche Berichtszeiträume und gültige Konten-/Dimensionszuordnung."
+      ],
+      "knowledge": {
+        "lead": "Geplante Werte gegen gebuchte Ergebnisse vergleichen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenplan und Planungszeitraum vorhanden",
+                  "Verantwortlichkeiten vereinbart"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Budgetzweck, Zeitraum und Version festlegen"
+                  },
+                  {
+                    "text": "Kosten- und Erlösplanung sowie Dimensionen definieren"
+                  },
+                  {
+                    "text": "FiBu-Budget von Projektbudget und Kostenbudget unterscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Planungsgrundlage ohne Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Planung mit falscher Vergleichsgrundlage",
+                    "cause": "Budget für anderes Jahr, Konten oder Dimensionen",
+                    "solution": "Budgetumfang und Bericht abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Freigabe Planungsgrundlage korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Budget anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Budget anlegen",
+      "description": "Budgetname, Zeitraum und relevante Dimensionen definieren.",
+      "actor": "Controller",
+      "bcPage": "Fibubudgets",
+      "document": "Budget",
+      "effects": [
+        {
+          "text": "Planstruktur vorhanden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Budgetname, Zeitraum und relevante Dimensionen definieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Budgetname, Konten und relevante Dimensionen bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "FiBu-Budgets (G/L Budgets) öffnen"
+                  },
+                  {
+                    "text": "Liste bearbeiten und neuen Budgetnamen mit Beschreibung anlegen"
+                  },
+                  {
+                    "text": "gewünschte Budgetdimensionen setzen"
+                  },
+                  {
+                    "text": "Budget bearbeiten und Periodenansicht/Filter wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Leeres Budget mit eigener Version; keine Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vorjahreswerte erscheinen im neuen Budget",
+                    "cause": "Falscher Budgetname oder kopierte Werte",
+                    "solution": "Budgetname, Zeitraum und vorhandene Budgetposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebenes Originalbudget nicht überschreiben; separate Forecast-Version anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Planwerte erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Planwerte erfassen",
+      "description": "Sollbeträge je Sachkonto, Datum und Dimension eintragen oder importieren.",
+      "actor": "Controller",
+      "bcPage": "Fibubudgets",
+      "document": "Budgetposten",
+      "effects": [
+        {
+          "text": "Planwerte gespeichert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Sollbeträge je Sachkonto, Datum und Dimension eintragen oder importieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Budgetmatrix und bestätigte Planbeträge vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Budget bearbeiten"
+                  },
+                  {
+                    "text": "Betrag je Sachkonto, Datum und Dimensionskombination in Matrix eingeben"
+                  },
+                  {
+                    "text": "alternativ Excel exportieren, Vorlage befüllen und importieren"
+                  },
+                  {
+                    "text": "Optionen Hinzufügen vs. Ersetzen, Zielbudget und Vorzeichen prüfen"
+                  },
+                  {
+                    "text": "Summen kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Importoptionen",
+                "columns": [
+                  "Option",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Hinzufügen",
+                    "Neue Werte zu bestehenden Budgetposten hinzufügen"
+                  ],
+                  [
+                    "Ersetzen",
+                    "Vorhandene Werte im betroffenen Budget gemäß Importoption ersetzen"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Vor dem Import Zielbudget und Umfang prüfen; niemals durch wiederholtes Hinzufügen eine freigegebene Planung verdoppeln."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Budgetposten, keine tatsächlichen Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Budgetbetrag doppelt",
+                    "cause": "Importoption Hinzufügen bei bereits vorhandenem Bestand",
+                    "solution": "Budgetposten und Importumfang vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Ersetzen Backup/Export sichern; falsche Budgetwerte nur im betroffenen Budget berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Istwerte auswählen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Istwerte auswählen",
+      "description": "Gebuchte Sachposten im gleichen Zeitraum und Dimensionsumfang verwenden.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichte",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Vergleichbare Ist-Werte"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gebuchte Sachposten im gleichen Zeitraum und Dimensionsumfang verwenden.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Budget vorhanden",
+                  "Sachposten im Vergleichszeitraum gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Finanzbericht mit Ist- und Budgetspalten öffnen oder Budgetvergleich im Kontenplan nutzen"
+                  },
+                  {
+                    "text": "Budgetname, Datums- und Dimensionsfilter identisch setzen"
+                  },
+                  {
+                    "text": "bei Analyseansicht Budgeteinbeziehung und Aktualisierung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vergleichbare Plan- und Istwerte"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Budgetspalte leer",
+                    "cause": "Falscher Budgetname, Filter oder fehlender Budgetimport",
+                    "solution": "Budgetposten und Spaltendefinition prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Berichtsfilter korrigieren statt Budgetposten unnötig neu importieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abweichung analysieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Abweichung analysieren",
+      "description": "Soll-Ist und prozentuale Abweichung im Bericht auswerten.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Budgetvergleich",
+      "effects": [
+        {
+          "text": "Abweichungen und Handlungsbedarf sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Soll-Ist und prozentuale Abweichung im Bericht auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Plan und Ist mit gleichem Zeitraum, Währung und Umfang verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Absolute Abweichung als Ist minus Plan berechnen"
+                  },
+                  {
+                    "text": "Prozentabweichung bei Plan ungleich null nach festgelegter Vorzeichenkonvention berechnen"
+                  },
+                  {
+                    "text": "Kostenüberschreitungen und Erlösabweichungen unterschiedlich bewerten"
+                  },
+                  {
+                    "text": "Drilldown zur Ursachenanalyse"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Soll-Ist-Vergleich (normalisierte positive Beträge)",
+                "columns": [
+                  "Position",
+                  "Plan",
+                  "Ist",
+                  "Ist − Plan",
+                  "Abweichung"
+                ],
+                "rows": [
+                  [
+                    "Umsatz",
+                    "100.000 €",
+                    "105.000 €",
+                    "+5.000 €",
+                    "+5 %"
+                  ],
+                  [
+                    "Personalkosten",
+                    "40.000 €",
+                    "44.000 €",
+                    "+4.000 €",
+                    "+10 %"
+                  ],
+                  [
+                    "Sonstige Kosten",
+                    "0 €",
+                    "500 €",
+                    "+500 €",
+                    "nicht definiert"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Mehr Umsatz ist hier positiv; höhere Kosten sind hier negativ für das Ergebnis. Bei Plan = 0 keine Prozentabweichung berechnen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Budgetabweichungen und Handlungsschwerpunkte sichtbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Prozentwert irreführend",
+                    "cause": "Plan ist null oder Vorzeichen von Erlösen nicht normalisiert",
+                    "solution": "Bei Nullbudget absolute Abweichung zeigen; Vorzeichenkonvention dokumentieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forecast gesondert aktualisieren, genehmigtes Ursprungsbudget erhalten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abweichungen nachvollzogen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Budgetbericht mit Version, Zeitraum und Filtern sichern"
+                  },
+                  {
+                    "text": "Ursachen und Maßnahmen dokumentieren"
+                  },
+                  {
+                    "text": "bei Bedarf neue Forecast-Version erstellen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Controlling-Zyklus abgeschlossen; keine Finanzbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abweichungen ändern sich nach Abschluss",
+                    "cause": "Nachbuchungen oder neue Budgetversion",
+                    "solution": "Datenstand und Budgetname dokumentieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Historische Planversion nicht an Istwerte angleichen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Finanzbericht erstellen",
+                    "process": "controlling-financial-report"
+                  },
+                  {
+                    "label": "Analyse nach Dimensionen",
+                    "process": "controlling-analysis-view"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "FiBu-Budgets erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets"
+          },
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Analyse nach Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

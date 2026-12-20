@@ -11,7 +11,7 @@
       "tags": [
         "setup"
       ],
-      "definition": "catalog/processes/setup/company.json"
+      "definition": "processes/setup/company.json"
     },
     {
       "processId": "setup-posting-groups",
@@ -21,7 +21,7 @@
       "tags": [
         "setup"
       ],
-      "definition": "catalog/processes/setup/posting-groups.json"
+      "definition": "processes/setup/posting-groups.json"
     },
     {
       "processId": "setup-dimensions",
@@ -31,7 +31,7 @@
       "tags": [
         "setup"
       ],
-      "definition": "catalog/processes/setup/dimensions.json"
+      "definition": "processes/setup/dimensions.json"
     },
     {
       "processId": "setup-number-series",
@@ -41,7 +41,7 @@
       "tags": [
         "setup"
       ],
-      "definition": "catalog/processes/setup/number-series.json"
+      "definition": "processes/setup/number-series.json"
     },
     {
       "processId": "master-data-customer",
@@ -51,7 +51,7 @@
       "tags": [
         "master-data"
       ],
-      "definition": "catalog/processes/master-data/customer.json"
+      "definition": "processes/master-data/customer.json"
     },
     {
       "processId": "master-data-vendor",
@@ -61,7 +61,7 @@
       "tags": [
         "master-data"
       ],
-      "definition": "catalog/processes/master-data/vendor.json"
+      "definition": "processes/master-data/vendor.json"
     },
     {
       "processId": "master-data-item",
@@ -71,7 +71,7 @@
       "tags": [
         "master-data"
       ],
-      "definition": "catalog/processes/master-data/item.json"
+      "definition": "processes/master-data/item.json"
     },
     {
       "processId": "sales-quote-to-cash",
@@ -83,7 +83,7 @@
         "Einstieg",
         "Order-to-Cash"
       ],
-      "definition": "catalog/processes/sales/quote-to-cash.json"
+      "definition": "processes/sales/quote-to-cash.json"
     },
     {
       "processId": "sales-direct-invoice",
@@ -93,7 +93,7 @@
       "tags": [
         "sales"
       ],
-      "definition": "catalog/processes/sales/direct-invoice.json"
+      "definition": "processes/sales/direct-invoice.json"
     },
     {
       "processId": "sales-return",
@@ -103,7 +103,7 @@
       "tags": [
         "sales"
       ],
-      "definition": "catalog/processes/sales/return.json"
+      "definition": "processes/sales/return.json"
     },
     {
       "processId": "sales-order",
@@ -113,7 +113,7 @@
       "tags": [
         "sales"
       ],
-      "definition": "catalog/processes/sales/order.json"
+      "definition": "processes/sales/order.json"
     },
     {
       "processId": "purchase-quote",
@@ -123,7 +123,7 @@
       "tags": [
         "purchase"
       ],
-      "definition": "catalog/processes/purchase/quote.json"
+      "definition": "processes/purchase/quote.json"
     },
     {
       "processId": "purchase-order-to-payment",
@@ -135,7 +135,7 @@
         "Einstieg",
         "Procure-to-Pay"
       ],
-      "definition": "catalog/processes/purchase/order-to-payment.json"
+      "definition": "processes/purchase/order-to-payment.json"
     },
     {
       "processId": "purchase-invoice",
@@ -145,7 +145,7 @@
       "tags": [
         "purchase"
       ],
-      "definition": "catalog/processes/purchase/invoice.json"
+      "definition": "processes/purchase/invoice.json"
     },
     {
       "processId": "purchase-return",
@@ -155,7 +155,7 @@
       "tags": [
         "purchase"
       ],
-      "definition": "catalog/processes/purchase/return.json"
+      "definition": "processes/purchase/return.json"
     },
     {
       "processId": "inventory-transfer",
@@ -165,7 +165,7 @@
       "tags": [
         "inventory"
       ],
-      "definition": "catalog/processes/inventory/transfer.json"
+      "definition": "processes/inventory/transfer.json"
     },
     {
       "processId": "inventory-count",
@@ -175,7 +175,7 @@
       "tags": [
         "inventory"
       ],
-      "definition": "catalog/processes/inventory/count.json"
+      "definition": "processes/inventory/count.json"
     },
     {
       "processId": "inventory-adjust",
@@ -185,7 +185,7 @@
       "tags": [
         "inventory"
       ],
-      "definition": "catalog/processes/inventory/adjust.json"
+      "definition": "processes/inventory/adjust.json"
     },
     {
       "processId": "inventory-tracking",
@@ -195,7 +195,7 @@
       "tags": [
         "inventory"
       ],
-      "definition": "catalog/processes/inventory/tracking.json"
+      "definition": "processes/inventory/tracking.json"
     },
     {
       "processId": "warehouse-inbound",
@@ -205,7 +205,7 @@
       "tags": [
         "warehouse"
       ],
-      "definition": "catalog/processes/warehouse/inbound.json"
+      "definition": "processes/warehouse/inbound.json"
     },
     {
       "processId": "warehouse-outbound",
@@ -215,7 +215,7 @@
       "tags": [
         "warehouse"
       ],
-      "definition": "catalog/processes/warehouse/outbound.json"
+      "definition": "processes/warehouse/outbound.json"
     },
     {
       "processId": "warehouse-basic-pick",
@@ -225,7 +225,7 @@
       "tags": [
         "warehouse"
       ],
-      "definition": "catalog/processes/warehouse/basic-pick.json"
+      "definition": "processes/warehouse/basic-pick.json"
     },
     {
       "processId": "finance-general-journal",
@@ -235,7 +235,7 @@
       "tags": [
         "finance"
       ],
-      "definition": "catalog/processes/finance/general-journal.json"
+      "definition": "processes/finance/general-journal.json"
     },
     {
       "processId": "finance-customer-payment",
@@ -247,7 +247,7 @@
         "Einstieg",
         "Teilzahlung"
       ],
-      "definition": "catalog/processes/finance/customer-payment.json"
+      "definition": "processes/finance/customer-payment.json"
     },
     {
       "processId": "finance-vendor-payment",
@@ -257,7 +257,7 @@
       "tags": [
         "finance"
       ],
-      "definition": "catalog/processes/finance/vendor-payment.json"
+      "definition": "processes/finance/vendor-payment.json"
     },
     {
       "processId": "finance-bank-reconciliation",
@@ -267,7 +267,7 @@
       "tags": [
         "finance"
       ],
-      "definition": "catalog/processes/finance/bank-reconciliation.json"
+      "definition": "processes/finance/bank-reconciliation.json"
     },
     {
       "processId": "finance-year-close",
@@ -277,7 +277,7 @@
       "tags": [
         "finance"
       ],
-      "definition": "catalog/processes/finance/year-close.json"
+      "definition": "processes/finance/year-close.json"
     },
     {
       "processId": "crm-contact",
@@ -287,7 +287,7 @@
       "tags": [
         "crm"
       ],
-      "definition": "catalog/processes/crm/contact.json"
+      "definition": "processes/crm/contact.json"
     },
     {
       "processId": "crm-opportunity",
@@ -297,7 +297,7 @@
       "tags": [
         "crm"
       ],
-      "definition": "catalog/processes/crm/opportunity.json"
+      "definition": "processes/crm/opportunity.json"
     },
     {
       "processId": "crm-interaction",
@@ -307,7 +307,7 @@
       "tags": [
         "crm"
       ],
-      "definition": "catalog/processes/crm/interaction.json"
+      "definition": "processes/crm/interaction.json"
     },
     {
       "processId": "manufacturing-master-data",
@@ -317,7 +317,7 @@
       "tags": [
         "manufacturing"
       ],
-      "definition": "catalog/processes/manufacturing/master-data.json"
+      "definition": "processes/manufacturing/master-data.json"
     },
     {
       "processId": "manufacturing-production-order",
@@ -327,7 +327,7 @@
       "tags": [
         "manufacturing"
       ],
-      "definition": "catalog/processes/manufacturing/production-order.json"
+      "definition": "processes/manufacturing/production-order.json"
     },
     {
       "processId": "manufacturing-consumption-output",
@@ -337,7 +337,7 @@
       "tags": [
         "manufacturing"
       ],
-      "definition": "catalog/processes/manufacturing/consumption-output.json"
+      "definition": "processes/manufacturing/consumption-output.json"
     },
     {
       "processId": "planning-mrp",
@@ -347,7 +347,7 @@
       "tags": [
         "planning"
       ],
-      "definition": "catalog/processes/planning/mrp.json"
+      "definition": "processes/planning/mrp.json"
     },
     {
       "processId": "planning-requisition",
@@ -357,7 +357,7 @@
       "tags": [
         "planning"
       ],
-      "definition": "catalog/processes/planning/requisition.json"
+      "definition": "processes/planning/requisition.json"
     },
     {
       "processId": "planning-order-planning",
@@ -367,7 +367,7 @@
       "tags": [
         "planning"
       ],
-      "definition": "catalog/processes/planning/order-planning.json"
+      "definition": "processes/planning/order-planning.json"
     },
     {
       "processId": "assembly-bom",
@@ -377,7 +377,7 @@
       "tags": [
         "assembly"
       ],
-      "definition": "catalog/processes/assembly/bom.json"
+      "definition": "processes/assembly/bom.json"
     },
     {
       "processId": "assembly-to-stock",
@@ -387,7 +387,7 @@
       "tags": [
         "assembly"
       ],
-      "definition": "catalog/processes/assembly/to-stock.json"
+      "definition": "processes/assembly/to-stock.json"
     },
     {
       "processId": "assembly-to-order",
@@ -397,7 +397,7 @@
       "tags": [
         "assembly"
       ],
-      "definition": "catalog/processes/assembly/to-order.json"
+      "definition": "processes/assembly/to-order.json"
     },
     {
       "processId": "projects-setup",
@@ -407,7 +407,7 @@
       "tags": [
         "projects"
       ],
-      "definition": "catalog/processes/projects/setup.json"
+      "definition": "processes/projects/setup.json"
     },
     {
       "processId": "projects-usage",
@@ -417,7 +417,7 @@
       "tags": [
         "projects"
       ],
-      "definition": "catalog/processes/projects/usage.json"
+      "definition": "processes/projects/usage.json"
     },
     {
       "processId": "projects-invoice",
@@ -427,7 +427,7 @@
       "tags": [
         "projects"
       ],
-      "definition": "catalog/processes/projects/invoice.json"
+      "definition": "processes/projects/invoice.json"
     },
     {
       "processId": "service-order",
@@ -437,7 +437,7 @@
       "tags": [
         "service"
       ],
-      "definition": "catalog/processes/service/order.json"
+      "definition": "processes/service/order.json"
     },
     {
       "processId": "service-contract",
@@ -447,7 +447,7 @@
       "tags": [
         "service"
       ],
-      "definition": "catalog/processes/service/contract.json"
+      "definition": "processes/service/contract.json"
     },
     {
       "processId": "fixed-assets-acquire",
@@ -457,7 +457,7 @@
       "tags": [
         "fixed-assets"
       ],
-      "definition": "catalog/processes/fixed-assets/acquire.json"
+      "definition": "processes/fixed-assets/acquire.json"
     },
     {
       "processId": "fixed-assets-depreciation",
@@ -467,7 +467,7 @@
       "tags": [
         "fixed-assets"
       ],
-      "definition": "catalog/processes/fixed-assets/depreciation.json"
+      "definition": "processes/fixed-assets/depreciation.json"
     },
     {
       "processId": "fixed-assets-disposal",
@@ -477,7 +477,7 @@
       "tags": [
         "fixed-assets"
       ],
-      "definition": "catalog/processes/fixed-assets/disposal.json"
+      "definition": "processes/fixed-assets/disposal.json"
     },
     {
       "processId": "approval-configure",
@@ -487,7 +487,7 @@
       "tags": [
         "approval"
       ],
-      "definition": "catalog/processes/approval/configure.json"
+      "definition": "processes/approval/configure.json"
     },
     {
       "processId": "approval-purchase",
@@ -497,7 +497,7 @@
       "tags": [
         "approval"
       ],
-      "definition": "catalog/processes/approval/purchase.json"
+      "definition": "processes/approval/purchase.json"
     },
     {
       "processId": "controlling-financial-report",
@@ -507,7 +507,7 @@
       "tags": [
         "controlling"
       ],
-      "definition": "catalog/processes/controlling/financial-report.json"
+      "definition": "processes/controlling/financial-report.json"
     },
     {
       "processId": "controlling-budget",
@@ -517,7 +517,7 @@
       "tags": [
         "controlling"
       ],
-      "definition": "catalog/processes/controlling/budget.json"
+      "definition": "processes/controlling/budget.json"
     },
     {
       "processId": "controlling-analysis-view",
@@ -527,7 +527,7 @@
       "tags": [
         "controlling"
       ],
-      "definition": "catalog/processes/controlling/analysis-view.json"
+      "definition": "processes/controlling/analysis-view.json"
     }
   ]
 }

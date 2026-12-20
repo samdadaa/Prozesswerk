@@ -1,0 +1,819 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-disposal",
+  "version": "1.0.0",
+  "title": "Anlagenabgang",
+  "summary": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Verkauf oder Stilllegung einer Anlage buchhalterisch erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufs- oder Stilllegungsentscheidung und Abgangsnachweis vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagen-Nr. und Bewertungsbücher ermitteln"
+                  },
+                  {
+                    "text": "Verkauf mit Erlös von Abgang ohne Erlös unterscheiden"
+                  },
+                  {
+                    "text": "vollständigen oder teilweisen Abgang fachlich klären"
+                  },
+                  {
+                    "text": "nächste AfA vor Abgang prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abgang vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anlage bereits abgegangen",
+                    "cause": "Vorheriger Abgang oder falscher Stammsatz",
+                    "solution": "Anlagenposten und Abgangsdatum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zweite Abgangsbuchung für dieselbe Anlage"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlage und Restbuchwert prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anlage und Restbuchwert prüfen",
+      "description": "Abgangsdatum, Restbuchwert und bis dahin erforderliche Abschreibung ermitteln.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagenkarte",
+      "document": "Anlagenwerte",
+      "effects": [
+        {
+          "text": "Abgang vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abgangsdatum, Restbuchwert und bis dahin erforderliche Abschreibung ermitteln.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Aktivierte Anlage",
+                  "Abgangsdatum und Bewertungsbuch bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenkarte und Statistik öffnen"
+                  },
+                  {
+                    "text": "Anschaffungskosten, kumulierte Abschreibung und Restbuchwert zum Abgangsstichtag prüfen"
+                  },
+                  {
+                    "text": "erforderliche AfA bis Stichtag zuerst berechnen und buchen"
+                  },
+                  {
+                    "text": "bei Teilabgang ggf. vorher über vorgesehenen Anlagenumbuchungsprozess aufteilen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Restbuchwert vor Abgang",
+                "columns": [
+                  "Position",
+                  "Betrag"
+                ],
+                "rows": [
+                  [
+                    "Anschaffungskosten",
+                    "12.000 €"
+                  ],
+                  [
+                    "Kumulierte Abschreibung",
+                    "−7.200 €"
+                  ],
+                  [
+                    "Restbuchwert",
+                    "4.800 €"
+                  ],
+                  [
+                    "Nettoerlös",
+                    "5.500 €"
+                  ],
+                  [
+                    "Rechnerischer Gewinn",
+                    "700 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Bei Erlös unter Restbuchwert ergibt sich rechnerisch ein Verlust; ohne Erlös entspricht dieser vereinfacht dem Restbuchwert."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abgangswertbasis abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbuchwert unerwartet hoch",
+                    "cause": "AfA bis Abgang fehlt oder falsches Bewertungsbuch",
+                    "solution": "Letzte AfA und Buchungsdatum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abgang nicht vor noch erforderlicher AfA buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgang erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Abgang erfassen",
+      "description": "Verkaufsrechnung mit Anlage oder geeignete Anlagenbuchblattzeile für Abgang erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Verkaufsrechnung / Anlagen-Fibu Buch.-Blatt",
+      "document": "Abgangsbeleg",
+      "effects": [
+        {
+          "text": "Erlös und Abgangsdaten vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verkaufsrechnung mit Anlage oder geeignete Anlagenbuchblattzeile für Abgang erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abgangsart geklärt",
+                  "Verkaufspreis oder Nachweis der Stilllegung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bei Verkauf Verkaufsrechnung mit Zeilentyp Anlage und zutreffendem AfA-Buch erstellen"
+                  },
+                  {
+                    "text": "beim Abgang ohne Erlös geeignete Anlagenbuchblattzeile mit Anlagenbuchungsart Abgang verwenden"
+                  },
+                  {
+                    "text": "Datum, Betrag, Dimensionen und Gegenkonten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Anlagenabgang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Betrag oder Vorzeichen unplausibel",
+                    "cause": "Verkaufserlös mit Restbuchwert verwechselt",
+                    "solution": "Abgangserlös und Bewertungsdaten getrennt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen berichtigen; bei Inzahlungnahme Kauf und Verkauf separat erfassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgang buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Abgang buchen",
+      "description": "Abgang mit passender Anlagenbuchungsart buchen.",
+      "actor": "Business Central",
+      "bcPage": "Anlagen-Fibu Buch.-Blatt / Verkaufsrechnung",
+      "document": "Anlagenposten und ggf. Sachposten",
+      "effects": [
+        {
+          "text": "Anlagenwert ausgebucht; Gewinn/Verlust entsprechend Einrichtung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abgang mit passender Anlagenbuchungsart buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abgangsdaten vollständig",
+                  "Abgangskonten eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsvorschau sofern verfügbar prüfen"
+                  },
+                  {
+                    "text": "Verkaufsrechnung oder passendes Anlagenbuchblatt buchen"
+                  },
+                  {
+                    "text": "Anlagenabgangs- und Sachposten sowie bei Verkauf Debitorenposten kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: Verkauf über Restbuchwert",
+                "condition": "Schematische konsolidierte Darstellung bei 5.500 € netto und 19 % Umsatzsteuer; tatsächliche BC-Buchungszeilen und Abgangskonten hängen von der Einrichtung ab.",
+                "lines": [
+                  {
+                    "account": "Forderungen",
+                    "debit": "6.545 €"
+                  },
+                  {
+                    "account": "Kumulierte Abschreibung",
+                    "debit": "7.200 €"
+                  },
+                  {
+                    "account": "Anlagenvermögen",
+                    "credit": "12.000 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "1.045 €"
+                  },
+                  {
+                    "account": "Gewinn aus Anlagenabgang",
+                    "credit": "700 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anschaffungskosten und kumulierte AfA werden ausgebucht; Differenz zwischen Erlös und Restbuchwert ergibt Gewinn oder Verlust nach Kontierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abgang lässt sich nicht buchen",
+                    "cause": "Abgangskonto fehlt oder Bewertungsbuch fehlerhaft",
+                    "solution": "Anlagenbuchungsgruppe, Abgangsdatum und Buchungsreihenfolge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchten Abgang über unterstützte Stornierungs-/Belegkorrektur gemäß Belegstatus korrigieren; Nebenbuch und FiBu gemeinsam abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgang prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Abgang prüfen",
+      "description": "Anlagenstatistik und Finanzposten kontrollieren.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagenstatistik",
+      "document": "Abgangshistorie",
+      "effects": [
+        {
+          "text": "Abgang nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Anlagenstatistik und Finanzposten kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abgang erfolgreich gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenstatistik und Abgangsposten prüfen"
+                  },
+                  {
+                    "text": "bei vollständigem Abgang Restbuchwert null erwarten"
+                  },
+                  {
+                    "text": "Erlös und Gewinn/Verlust mit Beleg und FiBu abstimmen"
+                  },
+                  {
+                    "text": "alle relevanten AfA-Bücher separat prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anlagenabgang nachvollziehbar; Verkaufsforderung ggf. offen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbuchwert verbleibt",
+                    "cause": "Teilabgang, anderes Bewertungsbuch oder unvollständiger Abgang",
+                    "solution": "Anlagenposten und Buchwerte je Buch kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine pauschale Sachbuchung zum Nullstellen des Anlagennebenbuchs"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abgangswerte und Belege abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenverzeichnis und physisches Inventar aktualisieren"
+                  },
+                  {
+                    "text": "bei Verkauf Rechnung übermitteln und Forderung überwachen"
+                  },
+                  {
+                    "text": "vollständigen Abgang dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abgang abgeschlossen; kein weiterer regulärer AfA-Lauf für vollständig abgegangene Anlage"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anlage im nächsten AfA-Lauf sichtbar",
+                    "cause": "Abgang in anderem Bewertungsbuch fehlt",
+                    "solution": "Alle relevanten Bücher und Filter kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zusätzliche Abschreibung auf vollständig abgegangenen Buchbestand buchen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitorenzahlung ausgleichen",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagenabgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Abschreibungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,923 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-to-order",
+  "version": "1.0.0",
+  "title": "Auftragsmontage",
+  "summary": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+      "actor": "Vertrieb / Montage",
+      "prerequisites": [
+        "Artikel mit Montagepolitik Auftragsmontage; passender Lagerprozess."
+      ],
+      "knowledge": {
+        "lead": "Montagebedarf direkt aus Verkaufsauftrag decken.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufsartikel mit Montageart Auftragsmontage und Stückliste"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kundenbedarf ermitteln"
+                  },
+                  {
+                    "text": "individuelle Konfiguration und Liefertermin abstimmen"
+                  },
+                  {
+                    "text": "Auftragsmontage statt Vorratsmontage wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Welche Montageart?",
+                "columns": [
+                  "Auftragsmontage",
+                  "Lagermontage"
+                ],
+                "rows": [
+                  [
+                    "Kundenbedarf löst gekoppelte Montage aus",
+                    "Vorrat löst unabhängige Montage aus"
+                  ],
+                  [
+                    "Kundenspezifische Anpassung möglich",
+                    "Standardprodukt für beliebige Kunden"
+                  ],
+                  [
+                    "Montage und Lieferung gekoppelt",
+                    "Montage vor Verkaufsauftrag möglich"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kundenbezogenes Montagekonzept"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel vorhanden, Komponenten fehlen",
+                    "cause": "Kundenauftrag verlangt zusätzliche Montage",
+                    "solution": "Verfügbarkeit des Fertigartikels und der Komponenten getrennt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lager- und Montagemenge bewusst aufteilen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsauftrag anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Verkaufsauftrag anlegen",
+      "description": "Auftragsmontageartikel und erforderliche Menge erfassen.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Montagebedarf aus Verkauf"
+        }
+      ],
+      "knowledge": {
+        "lead": "Auftragsmontageartikel und erforderliche Menge erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Montageartikel und Verkaufsnummernserie eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufsauftrag öffnen"
+                  },
+                  {
+                    "text": "Artikel, Menge, Lagerort und Liefertermin eingeben"
+                  },
+                  {
+                    "text": "Menge für Auftragsmontage (Qty. to Assemble to Order) prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verknüpfter Montageauftrag für Auftragsmontagemenge; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kein Montageauftrag",
+                    "cause": "Montageart oder Montagemenge falsch",
+                    "solution": "Artikelkarte und Verkaufszeile kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Montageanteil vor Lieferung anpassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verknüpften Montageauftrag prüfen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Verknüpften Montageauftrag prüfen",
+      "description": "Komponenten und benötigte Menge im verbundenen Auftrag kontrollieren.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Auftragsmontage",
+      "document": "Verknüpfter Montageauftrag",
+      "effects": [
+        {
+          "text": "Montage vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Komponenten und benötigte Menge im verbundenen Auftrag kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verknüpfter Montageauftrag vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auftragsmontagedetails aus Verkaufszeile öffnen"
+                  },
+                  {
+                    "text": "Komponenten, Ressourcen, Menge und Termin prüfen"
+                  },
+                  {
+                    "text": "kundenspezifische Anpassungen in zulässigen Zeilen vornehmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftragsmontage auf Kundenbedarf abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge nicht direkt editierbar",
+                    "cause": "Verknüpfte Kopfdaten werden vom Verkauf gesteuert",
+                    "solution": "Mengen/Termine in Verkaufszeile anpassen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verknüpfung nicht durch manuelles Löschen umgehen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montage durchführen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Montage durchführen",
+      "description": "Komponenten bereitstellen und konfigurierte Mengen montieren.",
+      "actor": "Vertrieb / Montage",
+      "bcPage": "Montageauftrag",
+      "document": "Montagezeilen",
+      "effects": [
+        {
+          "text": "Montagebereit zur Lieferung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Komponenten bereitstellen und konfigurierte Mengen montieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Komponenten verfügbar und Auftrag bereit"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Material anhand des verbundenen Montageauftrags bereitstellen"
+                  },
+                  {
+                    "text": "erforderliche Lageraktivität nach Lagerort einrichten"
+                  },
+                  {
+                    "text": "tatsächlichen Verbrauch und Tracking prüfen"
+                  },
+                  {
+                    "text": "physisch montieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kundenware fertig vorbereitet; Buchung im gekoppelten Lieferprozess"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Komponenten fehlen trotz Fertigware",
+                    "cause": "Menge zu montieren übersteigt verfügbare Komponenten",
+                    "solution": "Montage- und Lagermenge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Liefermenge ggf. reduzieren und Rest terminieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkauf liefern",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Verkauf liefern",
+      "description": "Verkaufslieferung buchen; gekoppelte Auftragsmontage wird im vorgesehenen Buchungsprozess mitgebucht.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Montageposten / Verkaufslieferung",
+      "effects": [
+        {
+          "text": "Komponentenverbrauch, Montageausbringung und Verkaufsabgang"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verkaufslieferung buchen; gekoppelte Auftragsmontage wird im vorgesehenen Buchungsprozess mitgebucht.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montage ausgeführt",
+                  "Versandmenge bestätigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu liefern im Verkaufsauftrag bzw. Lagerausgang prüfen"
+                  },
+                  {
+                    "text": "benötigte Auftragsmontage und Verbrauchsmengen abgleichen"
+                  },
+                  {
+                    "text": "Lieferung buchen über vorgesehenen Lagerprozess"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Gekoppelter Buchungsfluss",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Komponentenabgang",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Montagezugang",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Verkaufslieferung",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Beispiel: 3 Sets werden für einen Kunden montiert und direkt geliefert. Bei ausschließlich auftragsbezogener Lieferung von 3 Sets steigt der Fertigartikelbestand durch die Montage um 3 und sinkt durch die Lieferung um 3."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gekoppelte Montageausbringung und Verbrauch sowie Verkaufsabgang; noch keine Forderung bei reiner Lieferung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Montage bereits separat gebucht oder Menge inkonsistent",
+                    "cause": "Kopplung und Versandprozess nicht eingehalten",
+                    "solution": "Verknüpften Montageauftrag und gebuchte Posten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rücknahme der gebuchten Lieferung gemäß unterstützt gekoppeltem Ablauf prüfen, nicht separat Gegenposten erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsrechnung buchen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Verkaufsrechnung buchen",
+      "description": "Gelieferte Menge abrechnen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Forderung entsteht"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gelieferte Menge abrechnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Verkaufslieferung",
+                  "Rechnungsdaten geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu fakturieren für gelieferte Menge setzen"
+                  },
+                  {
+                    "text": "Buchungsvorschau ausführen"
+                  },
+                  {
+                    "text": "Fakturieren"
+                  },
+                  {
+                    "text": "gebuchte Verkaufsrechnung und Debitorenposten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forderung und Erlös sowie ggf. Umsatzsteuer; keine zusätzliche Montage"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnungsmenge überschreitet Lieferung",
+                    "cause": "Offene Montagemenge noch nicht versandt",
+                    "solution": "Gebuchte Lieferung und fakturierbare Menge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gutschrift/Korrektur je Belegstatus; Warenrückgabe separat berücksichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb / Montage",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkauf geliefert und fakturiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Montage- und Verkaufsbelegkette kontrollieren"
+                  },
+                  {
+                    "text": "Artikel-/Wertposten und offene Forderung prüfen"
+                  },
+                  {
+                    "text": "Restmengen nachverfolgen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kundenbezogene Montage abgeschlossen, Zahlung ggf. offen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Montageauftrag bleibt offen",
+                    "cause": "Teilmenge noch nicht geliefert",
+                    "solution": "Restmengen in Verkaufs- und Montageauftrag abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zweite Montage allein zur Fakturierung erzeugen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montage und Versand",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits"
+          },
+          {
+            "title": "Kombinierte Auftrags- und Lagermontage",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

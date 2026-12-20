@@ -7,7 +7,7 @@ import type { StepTransition, WorkflowView } from '../workflows/types.ts';
  * sondern meldet Nutzerabsichten über `RendererCallbacks`.
  */
 export interface RendererCallbacks {
-  /** Nutzer aktiviert einen Knoten (z. B. Sprung zu einem bereits begangenen Schritt). */
+  /** Nutzer wählt einen beliebigen Schritt aus (jederzeit möglich, unabhängig vom Wiedergabefortschritt). */
   onNodeActivate?(nodeId: string): void;
   /** Nutzer wählt an einer Abzweigung eine Kante. */
   onEdgeChoose?(edgeId: string): void;
@@ -19,9 +19,19 @@ export interface RendererOptions {
   callbacks: RendererCallbacks;
 }
 
+/**
+ * Wiedergabefortschritt, getrennt vom ausgewählten Schritt (`view.currentNode`).
+ * Ohne Angabe gelten alle Knoten des begangenen Pfades vor dem aktuellen als abgespielt.
+ */
+export interface RenderProgress {
+  readonly played: ReadonlySet<string>;
+  /** Vom Benutzer gezielt angeklickter Schritt (blaue Markierung); null bei automatischer Wiedergabe. */
+  readonly selected?: string | null;
+}
+
 export interface RendererHandle {
   /** Neue Sicht rendern. `transition` ist gesetzt, wenn sie aus einem Zustandswechsel stammt. */
-  update(view: WorkflowView, transition?: StepTransition): void;
+  update(view: WorkflowView, transition?: StepTransition, progress?: RenderProgress): void;
   /** Container-Größe hat sich geändert (Host-Resize). */
   resize(width: number, height: number): void;
   setReducedMotion(reduced: boolean): void;

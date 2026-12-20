@@ -1,0 +1,785 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-vendor",
+  "version": "1.0.0",
+  "title": "Kreditor anlegen",
+  "summary": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Lieferantenstammdaten für Einkaufsprozesse vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lieferantenanlage freigegeben",
+                  "Dublettenprüfung und Nummernserie vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vorhandene Kreditoren und Kontakte nach Name, Adresse und Identifikationsmerkmalen suchen"
+                  },
+                  {
+                    "text": "Lieferantenrolle und Rechnungsempfänger klären"
+                  },
+                  {
+                    "text": "passende Vorlage bestimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditorenanlage vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelter Kreditor",
+                    "cause": "Bereits bestehender Datensatz übersehen",
+                    "solution": "Dubletten und bestehende Belege vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Neuanlage zur Umgehung eines gesperrten Kreditors"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Lieferantenkarte erstellen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Lieferantenkarte erstellen",
+      "description": "Kreditor ggf. über Vorlage anlegen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditoren",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Kreditorennummer vergeben"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kreditor ggf. über Vorlage anlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditorennummernserie und Vorlage verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditoren (Vendors) öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Vorlage auswählen"
+                  },
+                  {
+                    "text": "Nummer, Name, Suchname und Kontaktbezug prüfen"
+                  },
+                  {
+                    "text": "ggf. vorhandenen Firmenkontakt verknüpfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditorenstamm ohne Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nummernvergabe scheitert",
+                    "cause": "Nummernserie nicht eingerichtet oder erschöpft",
+                    "solution": "Einkaufseinrichtung und Nummernserienzeile prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhafte Dublette nur nach Abhängigkeitsprüfung bereinigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Geschäfts- und Zahlungsdaten pflegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäfts- und Zahlungsdaten pflegen",
+      "description": "Adresse, Zahlungsbedingungen, Währung und verifizierte Bankdaten erfassen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditorenkarte",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Vorgaben für Einkauf und Zahlung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Adresse, Zahlungsbedingungen, Währung und verifizierte Bankdaten erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor vorhanden",
+                  "bestätigte Vertrags- und Zahlungsdaten vorliegend"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Adresse, Land, Kontakt, USt.-Identifikation soweit erforderlich, Zahlungsbedingungen, Zahlungsform und Währung pflegen"
+                  },
+                  {
+                    "text": "Kreditorenbankkonten öffnen"
+                  },
+                  {
+                    "text": "IBAN und gegebenenfalls BIC anhand unabhängig bestätigter Unterlagen prüfen"
+                  },
+                  {
+                    "text": "bevorzugtes Bankkonto korrekt auswählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Zahlungsinformationen",
+                "columns": [
+                  "Feld",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Zahlungsbedingungen",
+                    "Fälligkeit und ggf. Skontobedingung"
+                  ],
+                  [
+                    "Zahlungsform",
+                    "Vorgeschlagene Zahlungsart"
+                  ],
+                  [
+                    "Währung",
+                    "Vorgabe für Einkaufsbelege"
+                  ],
+                  [
+                    "Bankkonto",
+                    "Empfängerbankverbindung; separat prüfen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlungs- und Belegvorschläge vorbereitet; keine Zahlung erzeugt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Unbekannte oder geänderte Bankverbindung",
+                    "cause": "Ungeprüfte Stammdatenänderung oder Betrugsversuch",
+                    "solution": "Änderung über bekannten unabhängigen Kontakt bestätigen und Freigabe dokumentieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlung bis Verifizierung sperren statt ungeprüfte Kontodaten verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchungsgruppen und Dimensionen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Buchungsgruppen und Dimensionen",
+      "description": "Passende Gruppen, Steuermerkmale und Dimensionen hinterlegen.",
+      "actor": "Einkauf",
+      "bcPage": "Kreditorenkarte",
+      "document": "Kreditor",
+      "effects": [
+        {
+          "text": "Kontierungsvorgaben verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Passende Gruppen, Steuermerkmale und Dimensionen hinterlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontierungsregeln und Dimensionskonzept vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditorenbuchungsgruppe für Verbindlichkeiten, Geschäftsbuchungsgruppe und MwSt.-Geschäftsbuchungsgruppe setzen"
+                  },
+                  {
+                    "text": "Standarddimensionen und Wertbuchungsregeln prüfen"
+                  },
+                  {
+                    "text": "ggf. Einkaufspreise und Rabatte hinterlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditor liefert Buchungs- und Steuervorgaben"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Fehlende Geschäftsbuchungsgruppe oder falsche MwSt.-Berechnung",
+                    "cause": "Vorlage passt nicht zum Lieferantentyp",
+                    "solution": "Gruppen, Herkunfts-/Steuersachverhalt und Buchungsmatrix prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehler vor Buchung im Stamm und Beleg korrigieren; gebuchte Fehler via Belegkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Testbestellung prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Testbestellung prüfen",
+      "description": "Belegvorschläge prüfen, ohne produktiv zu buchen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Testbestellung",
+      "effects": [
+        {
+          "text": "Kreditor verwendbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Belegvorschläge prüfen, ohne produktiv zu buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor und Artikel/Sachkonto verfügbar",
+                  "Testmandant"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsbestellung erstellen"
+                  },
+                  {
+                    "text": "Kreditor wählen"
+                  },
+                  {
+                    "text": "Anschriften, Währung, Zahlungsbedingungen, Preise, Gruppen und Dimensionen prüfen"
+                  },
+                  {
+                    "text": "für Buchungstest Vorschau nutzen"
+                  },
+                  {
+                    "text": "keine produktive Bestellung versenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Übernommene Kreditorenvorgaben getestet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zahlungsziel oder Währung unerwartet",
+                    "cause": "Abweichende Belegdaten oder falsche Vorlage",
+                    "solution": "Kreditorenkarte, Belegkopf und Zahlungsbedingungen vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Belege einzeln korrigieren; Stammdatenänderung nicht als rückwirkend voraussetzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Stammprüfung und Freigabe dokumentiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditor für Einkauf freigeben"
+                  },
+                  {
+                    "text": "bei Migration offene Verbindlichkeiten über abgestimmten Eröffnungsprozess übernehmen"
+                  },
+                  {
+                    "text": "Bankdatenänderungen überwachen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditor einsatzbereit; Saldo nur aus Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kreditorensaldo stimmt nicht mit Altbestand überein",
+                    "cause": "Offene Posten nicht korrekt migriert",
+                    "solution": "Kreditorenposten und Sachkonto abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht direkt auf Sammelkonto korrigieren ohne Nebenbuchabstimmung"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einkaufsbestellung bis Zahlung",
+                    "process": "purchase-order-to-payment"
+                  },
+                  {
+                    "label": "Kreditorenzahlung",
+                    "process": "finance-vendor-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kreditoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -20,10 +20,15 @@ export interface Sequencer {
   subscribe(listener: (state: SequencerState) => void): () => void;
 }
 
+/** Grundtempo des Aufbaus (Faktor gegenüber der ursprünglichen Schreibanimation). */
+export const BUILD_SPEED = 3;
+
 export function createSequencer(units: readonly RevealUnit[], speed: () => number = () => 1): Sequencer {
   let state: SequencerState = 'idle';
   let index = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let destroyed = false;
+  const wait = (unit: RevealUnit) => unit.duration / (BUILD_SPEED * Math.max(0.25, speed()));
   const listeners = new Set<(s: SequencerState) => void>();
   const set = (next: SequencerState) => {
     if (state === next) return;
@@ -35,20 +40,21 @@ export function createSequencer(units: readonly RevealUnit[], speed: () => numbe
     set('done');
   };
   const step = () => {
-    if (state !== 'running') return;
+    if (destroyed || state !== 'running') return;
     const unit = units[index++];
     if (!unit) return finish();
     unit.show();
     if (index >= units.length) {
       // Letzte Einheit: Zustand erst nach ihrer Einblendung abschließen
-      timer = setTimeout(finish, unit.duration / Math.max(0.25, speed()));
+      timer = setTimeout(finish, wait(unit));
       return;
     }
-    timer = setTimeout(step, unit.duration / Math.max(0.25, speed()));
+    timer = setTimeout(step, wait(unit));
   };
   return {
     get state() { return state; },
     start(instant) {
+      if (destroyed) return;
       clearTimeout(timer);
       index = 0;
       if (instant || units.length === 0) {
@@ -60,22 +66,23 @@ export function createSequencer(units: readonly RevealUnit[], speed: () => numbe
       step();
     },
     pause() {
-      if (state !== 'running') return;
+      if (destroyed || state !== 'running') return;
       clearTimeout(timer);
       set('paused');
     },
     resume() {
-      if (state !== 'paused') return;
+      if (destroyed || state !== 'paused') return;
       set('running');
       step();
     },
     skip() {
-      if (state === 'done' || state === 'idle') return;
+      if (destroyed || state === 'done' || state === 'idle') return;
       clearTimeout(timer);
       while (index < units.length) units[index++]!.show();
       finish();
     },
     destroy() {
+      destroyed = true;
       clearTimeout(timer);
       listeners.clear();
     },

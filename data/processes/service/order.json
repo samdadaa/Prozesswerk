@@ -1,0 +1,1134 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "service-order",
+  "version": "1.0.0",
+  "title": "Serviceauftrag",
+  "summary": "Kundenservice von Erfassung bis Rechnungsstellung durchführen.",
+  "module": "service",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Kundenservice von Erfassung bis Rechnungsstellung durchführen.",
+      "actor": "Service",
+      "prerequisites": [
+        "Premium-Serviceverwaltung und geeignete Serviceeinrichtung."
+      ],
+      "notes": [
+        "Garantie, Vertrag und tatsächliche Buchungsart beeinflussen die Fakturierung."
+      ],
+      "knowledge": {
+        "lead": "Kundenservice von Erfassung bis Rechnungsstellung durchführen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Premium-Serviceverwaltung verfügbar",
+                  "Kunde und Servicegegenstand bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Service Einrichtung, Nummernserien, Serviceartikelgruppen und Reparaturstatuscodes prüfen"
+                  },
+                  {
+                    "text": "zwischen Serviceanfrage, Serviceangebot und Serviceauftrag unterscheiden"
+                  },
+                  {
+                    "text": "Vertrags- oder Garantiedeckung ermitteln"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Servicebelege und Stammdaten",
+                "columns": [
+                  "Objekt",
+                  "Verwendung"
+                ],
+                "rows": [
+                  [
+                    "Serviceartikel",
+                    "Gerät eines Kunden, z. B. Maschine mit Seriennummer"
+                  ],
+                  [
+                    "Artikel",
+                    "Ersatzteil aus dem Bestand"
+                  ],
+                  [
+                    "Ressource",
+                    "Techniker oder Arbeitszeit"
+                  ],
+                  [
+                    "Serviceangebot",
+                    "Unverbindliche Kalkulation"
+                  ],
+                  [
+                    "Serviceauftrag",
+                    "Konkreter Reparatur-/Wartungsvorgang"
+                  ],
+                  [
+                    "Servicevertrag",
+                    "Wiederkehrende Leistung und Deckung"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Servicebedarf erfasst; noch keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Servicebereiche fehlen",
+                    "cause": "Premium-Erfahrung oder Berechtigung nicht verfügbar",
+                    "solution": "Lizenz, Experience und Benutzerberechtigung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vereinbarung klären, bevor Ersatzteilbedarf ausgelöst wird"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceauftrag anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Servicevertrag und Deckung",
+                    "process": "service-contract"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Serviceauftrag anlegen",
+      "description": "Debitor, Serviceartikel, Fehlerbeschreibung und Termin erfassen.",
+      "actor": "Service",
+      "bcPage": "Serviceaufträge",
+      "document": "Serviceauftrag",
+      "effects": [
+        {
+          "text": "Servicebedarf dokumentiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Debitor, Serviceartikel, Fehlerbeschreibung und Termin erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor und Serviceartikel vorhanden bzw. anlegbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Serviceaufträge öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Debitor, Serviceadresse, Auftragsart und relevante Termine erfassen"
+                  },
+                  {
+                    "text": "Serviceartikelzeile mit Gerät/Seriennummer auswählen oder Serviceartikel anlegen"
+                  },
+                  {
+                    "text": "Fehlerbeschreibung, Symptomcode, Priorität und Vertrags-/Garantiebezug prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Serviceauftrag; Serviceartikel bezeichnet das zu wartende Gerät, nicht das Ersatzteil"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Serviceartikel nicht auswählbar",
+                    "cause": "Falscher Kunde, fehlendes Gerät oder Sperre",
+                    "solution": "Serviceartikelkarte und Kundenbezug prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Auftrag korrigieren; kein Gerät doppelt anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ressourcen zuordnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Ressourcen zuordnen",
+      "description": "Techniker, Aufwand und benötigte Ersatzteile planen.",
+      "actor": "Service",
+      "bcPage": "Serviceauftragszeilen / Ressourcenzuordnungen",
+      "document": "Serviceplanung",
+      "effects": [
+        {
+          "text": "Auftrag ausführbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Techniker, Aufwand und benötigte Ersatzteile planen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Serviceauftrag mit Serviceartikel",
+                  "Ressourcen und Kapazitäten eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ressourcenzuordnungen öffnen"
+                  },
+                  {
+                    "text": "Techniker nach Qualifikation, Verfügbarkeit und ggf. Servicezone auswählen"
+                  },
+                  {
+                    "text": "Datum und Aufwand zuordnen"
+                  },
+                  {
+                    "text": "in Servicezeilen erwartete Ersatzteile und Leistungen erfassen"
+                  },
+                  {
+                    "text": "Artikelverfügbarkeit und ggf. Reservierung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geplanter Einsatz und Materialbedarf, noch keine Istkosten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Techniker nicht verfügbar",
+                    "cause": "Terminüberschneidung oder fehlende Ressourcendaten",
+                    "solution": "Kapazitätskalender und Zuordnungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktive Zuordnung kontrolliert verschieben oder neu zuweisen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Service ausführen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Service ausführen",
+      "description": "Tatsächliche Arbeiten, Teile und Reparaturstatus erfassen.",
+      "actor": "Service",
+      "bcPage": "Serviceauftragszeilen",
+      "document": "Serviceleistungen",
+      "effects": [
+        {
+          "text": "Istleistung dokumentiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächliche Arbeiten, Teile und Reparaturstatus erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Servicearbeiten geplant",
+                  "Material und Gerät verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Serviceaufgaben bzw. Serviceartikel-Arbeitsblatt öffnen"
+                  },
+                  {
+                    "text": "tatsächlich verwendete Artikel, Ressourcenstunden und Servicekosten in Servicezeilen erfassen"
+                  },
+                  {
+                    "text": "Fehler-/Lösungscode, Garantie-/Vertragsrabatte und Reparaturstatus prüfen"
+                  },
+                  {
+                    "text": "nicht fakturierbare Mengen separieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Reparatur",
+                "columns": [
+                  "Position",
+                  "Menge",
+                  "Preis netto"
+                ],
+                "rows": [
+                  [
+                    "Techniker",
+                    "2 Stunden",
+                    "180 €"
+                  ],
+                  [
+                    "Ersatzteil",
+                    "1 Stück",
+                    "70 €"
+                  ],
+                  [
+                    "Anfahrt",
+                    "1 Pauschale",
+                    "30 €"
+                  ],
+                  [
+                    "Gesamt ohne Rabatt",
+                    "–",
+                    "280 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Bei Garantie oder Vertragsdeckung muss vor Fakturierung geklärt werden, welcher Anteil dem Kunden tatsächlich berechnet wird."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Dokumentierte Istleistung; Buchung folgt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Teile oder Arbeitszeit werden unberechtigt verrechnet",
+                    "cause": "Garantie/Vertragsdeckung nicht geprüft",
+                    "solution": "Servicevertrag, Garantie und Rechnungsmengen kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen und Status auf tatsächliche Leistung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Lieferung und Rechnung buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Lieferung und Rechnung buchen",
+      "description": "Verbrauch bzw. Lieferung und abrechenbare Leistung entsprechend dem Vorgang buchen.",
+      "actor": "Business Central",
+      "bcPage": "Serviceauftrag",
+      "document": "Gebuchte Servicebelege",
+      "effects": [
+        {
+          "text": "Forderung und ggf. Artikelbewegungen entstehen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verbrauch bzw. Lieferung und abrechenbare Leistung entsprechend dem Vorgang buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Servicezeilen geprüft",
+                  "Lieferung, Fakturierung bzw. nicht berechneter Verbrauch abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu liefern setzen"
+                  },
+                  {
+                    "text": "bei fakturierbarer Leistung Liefern und Fakturieren bzw. getrennte Buchung wählen"
+                  },
+                  {
+                    "text": "nicht berechnete gelieferte Menge über Menge zu verbrauchen und zulässige Verbrauchsoption buchen"
+                  },
+                  {
+                    "text": "Servicebelege, Posten und Rechnung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Servicebuchungen unterscheiden",
+                "columns": [
+                  "Option",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Liefern",
+                    "Gebuchte Servicelieferung, ggf. Artikelabgang"
+                  ],
+                  [
+                    "Fakturieren",
+                    "Abrechenbare gelieferte Leistung wird zur Kundenforderung"
+                  ],
+                  [
+                    "Verbrauchen",
+                    "Nicht berechnete gelieferte Mengen als Serviceverbrauch erfassen"
+                  ],
+                  [
+                    "Liefern und fakturieren",
+                    "Kombinierte Liefer- und Rechnungsbuchung"
+                  ],
+                  [
+                    "Liefern und verbrauchen",
+                    "Kombinierte Lieferung und nicht berechneter Verbrauch, soweit zulässig"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Bereits fakturierte oder verbrauchte Mengen dürfen nicht nochmals verarbeitet werden."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Servicelieferung, ggf. Artikelabgang und Serviceposten; bei Rechnung Forderung und Steuer; nicht berechneter Verbrauch ohne Kundenforderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge zu verbrauchen nicht zulässig",
+                    "cause": "Menge nicht geliefert oder bereits fakturiert/verbraucht",
+                    "solution": "Gelieferte, fakturierte und verbrauchte Mengen vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Fehler über unterstützte Rücknahme oder Servicegutschrift nach Belegstatus korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftrag nachverfolgen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Auftrag nachverfolgen",
+      "description": "Servicehistorie und Abschlussstatus prüfen.",
+      "actor": "Service",
+      "bcPage": "Serviceartikel / Gebuchte Servicebelege",
+      "document": "Servicehistorie",
+      "effects": [
+        {
+          "text": "Servicefall nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Servicehistorie und Abschlussstatus prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Servicebelege gebucht",
+                  "Reparaturstatus aktualisiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Serviceartikel, Serviceposten und gebuchte Servicebelege öffnen"
+                  },
+                  {
+                    "text": "verwendete Ersatzteile, Stunden, Rechnung und Reparaturstatus überprüfen"
+                  },
+                  {
+                    "text": "offene Zuordnungen und Restmengen klären"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Servicehistorie und verbleibende Tätigkeiten nachvollziehbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag bleibt aktiv",
+                    "cause": "Teilreparatur oder ungelieferte/unberechnete Restmenge",
+                    "solution": "Reparaturstatus und Zuordnungsstatus sowie Zeilenmengen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Restarbeiten neu zuordnen statt abgeschlossene Arbeit doppelt erfassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Service",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Leistung und Abrechnung vollständig oder Restarbeiten geklärt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Serviceauftrag und Historie überprüfen"
+                  },
+                  {
+                    "text": "Abschluss beim Kunden dokumentieren"
+                  },
+                  {
+                    "text": "gegebenenfalls offene Forderung überwachen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Servicevorgang abgeschlossen; Zahlung ggf. offen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abgeschlossenes Gerät ohne Leistungshistorie",
+                    "cause": "Buchung oder Serviceartikelzuordnung fehlt",
+                    "solution": "Gebuchte Belege und Serviceposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Historie durch fiktive Buchung ergänzen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitorenzahlung ausgleichen",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverwaltung einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service"
+          },
+          {
+            "title": "Serviceaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+          },
+          {
+            "title": "Serviceartikel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          },
+          {
+            "title": "Ressourcenzuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation"
+          },
+          {
+            "title": "Serviceaufgaben bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks"
+          },
+          {
+            "title": "Serviceaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders"
+          },
+          {
+            "title": "Reparaturstatus und Zuordnung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

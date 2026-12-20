@@ -1,0 +1,862 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-financial-report",
+  "version": "1.0.0",
+  "title": "Finanzbericht erstellen",
+  "summary": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Bilanz- oder GuV-Struktur aus Sachposten auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenplan, gebuchte Sachposten und Berichtsanforderung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ziel festlegen: Bilanz zum Stichtag, GuV für Zeitraum oder interner Managementbericht"
+                  },
+                  {
+                    "text": "Berichtsstruktur und gewünschte Vergleichswerte abstimmen"
+                  },
+                  {
+                    "text": "Buchungsperioden prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Bilanz und GuV unterscheiden",
+                "columns": [
+                  "Bericht",
+                  "Zeitbezug",
+                  "Beispiele"
+                ],
+                "rows": [
+                  [
+                    "Bilanz",
+                    "Stichtag",
+                    "Vermögen, Verbindlichkeiten, Eigenkapital"
+                  ],
+                  [
+                    "GuV",
+                    "Zeitraum",
+                    "Erträge, Aufwendungen, Ergebnis"
+                  ],
+                  [
+                    "Managementbericht",
+                    "Definierter Zeitraum",
+                    "Budgetvergleich, Marge, Kennzahlen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auswertung vorbereitet; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bericht stimmt nicht mit Abschluss überein",
+                    "cause": "Unterschiedliche Perioden oder Berichtsgrundlage",
+                    "solution": "Stichtag, Mandant und Datenstand abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bericht korrigieren, nicht Sachposten manipulieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Berichtsdefinition wählen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "FiBu-Budget anlegen",
+                    "process": "controlling-budget"
+                  },
+                  {
+                    "label": "Analyse nach Dimensionen",
+                    "process": "controlling-analysis-view"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Berichtsdefinition wählen",
+      "description": "Finanzbericht mit Zeilen- und Spaltendefinition konfigurieren.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichte",
+      "document": "Zeilen-/Spaltendefinition",
+      "effects": [
+        {
+          "text": "Auswertungsstruktur festgelegt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Finanzbericht mit Zeilen- und Spaltendefinition konfigurieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Berichtsname und Zeilen-/Spaltenstruktur festgelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Finanzberichte öffnen und vorhandenen Bericht auswählen oder Neu wählen"
+                  },
+                  {
+                    "text": "Zeilendefinition und Spaltendefinition zuordnen"
+                  },
+                  {
+                    "text": "neue Definition bei Bedarf erstellen bzw. kopieren statt gemeinsam genutzte Definition unbemerkt zu ändern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wiederverwendbare Berichtsdefinition; keine Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Andere Berichte ändern sich mit",
+                    "cause": "Gemeinsam genutzte Zeilen-/Spaltendefinition bearbeitet",
+                    "solution": "Verwendung prüfen und eigene Definition kopieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Änderungen an zentralen Berichten versionieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Konten zuordnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Konten zuordnen",
+      "description": "Sachkonten bzw. Summenbereiche in Berichtszeilen festlegen.",
+      "actor": "Controller",
+      "bcPage": "Finanzberichtszeilen",
+      "document": "Kontenzuordnung",
+      "effects": [
+        {
+          "text": "Finanzpositionen definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Sachkonten bzw. Summenbereiche in Berichtszeilen festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenplan und gewünschte Berichtspositionen bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zeilendefinition öffnen"
+                  },
+                  {
+                    "text": "Zeilennummern, Beschreibung, Summierungsart und Kontenfilter oder Formel erfassen"
+                  },
+                  {
+                    "text": "Sachkontengruppen und Summenkonten auf Doppelzählung prüfen"
+                  },
+                  {
+                    "text": "Vorzeichenanzeige und Formeln testen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: GuV mit normalisierter Erlösanzeige",
+                "columns": [
+                  "Berichtszeile",
+                  "Datenquelle",
+                  "Beispielbetrag"
+                ],
+                "rows": [
+                  [
+                    "Umsatz",
+                    "Erlöskonten",
+                    "100.000 €"
+                  ],
+                  [
+                    "Materialaufwand",
+                    "Aufwandskonten",
+                    "40.000 €"
+                  ],
+                  [
+                    "Personalaufwand",
+                    "Aufwandskonten",
+                    "35.000 €"
+                  ],
+                  [
+                    "Sonstiger Aufwand",
+                    "Aufwandskonten",
+                    "10.000 €"
+                  ],
+                  [
+                    "Ergebnis",
+                    "Umsatz minus Aufwendungen",
+                    "15.000 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Fiktive Kontenzuordnung ohne konkrete Kontonummern; Vorzeichen im Sachkonto und die gewählte Anzeige-/Summenkonvention müssen zusammenpassen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Konten werden Berichtspositionen zugeordnet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Erlös doppelt oder fehlt",
+                    "cause": "Überlappende Kontenfilter oder falsche Formel",
+                    "solution": "Zeilenzuordnung gegen Kontenplan und Saldenliste prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Formeln und Summenbereiche berichtigen statt Konten umzubuchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Filter setzen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Filter setzen",
+      "description": "Zeitraum, Dimensionen und ggf. Budgets auswählen.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Filter",
+      "effects": [
+        {
+          "text": "Vergleichsgrundlage festgelegt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zeitraum, Dimensionen und ggf. Budgets auswählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zeilen- und Spaltendefinition vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bericht öffnen"
+                  },
+                  {
+                    "text": "Datumsfilter, Dimensionen, ggf. Geschäftsbereich und Budgetname wählen"
+                  },
+                  {
+                    "text": "passende Spaltentypen für Bewegung (Net Change), Saldo zum Datum oder Vergleichsperiode prüfen"
+                  },
+                  {
+                    "text": "ggf. Analyseansicht aktualisieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Spaltendefinition",
+                "columns": [
+                  "Spalte",
+                  "Zweck"
+                ],
+                "rows": [
+                  [
+                    "Net Change",
+                    "Bewegung im Zeitraum"
+                  ],
+                  [
+                    "Balance at Date",
+                    "Saldo zum Stichtag"
+                  ],
+                  [
+                    "Budget",
+                    "Planwerte des ausgewählten Budgets"
+                  ],
+                  [
+                    "Formel",
+                    "Abweichung oder Kennzahl"
+                  ],
+                  [
+                    "Vergleichsperiode",
+                    "Vorjahr oder Vormonat"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gefilterte Berichtssicht; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bilanz/GuV-Werte unerwartet",
+                    "cause": "Falscher Spaltentyp, Datum oder Dimensionsfilter",
+                    "solution": "Bilanz als Stichtagsbestand und GuV als Periodenbewegung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Filter und Spaltendefinition korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis analysieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ergebnis analysieren",
+      "description": "Beträge berechnen, auf zugrundeliegende Posten zurückverfolgen und auswerten.",
+      "actor": "Controller",
+      "bcPage": "Finanzbericht",
+      "document": "Bilanz / GuV",
+      "effects": [
+        {
+          "text": "Finanzsicht auf gebuchte Daten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beträge berechnen, auf zugrundeliegende Posten zurückverfolgen und auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bericht berechnet",
+                  "Vergleichsgrundlage identisch"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beträge je Zeile prüfen"
+                  },
+                  {
+                    "text": "Drilldown auf zugrunde liegende Sach- bzw. Analyseposten verwenden soweit möglich"
+                  },
+                  {
+                    "text": "Summen mit Kontenplan und Saldenliste abstimmen"
+                  },
+                  {
+                    "text": "Kennzahlen und Abweichungen analysieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nachvollziehbarer Finanzbericht"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Drilldown liefert andere Summe als erwartet",
+                    "cause": "Formelzeile, Dimension oder Datenkomprimierung",
+                    "solution": "Quellzeilen und identische Filter nachvollziehen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sachposten nur bei nachgewiesenem Buchungsfehler über Standardkorrektur berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bericht fachlich abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bericht exportieren oder speichern"
+                  },
+                  {
+                    "text": "Filter, Stichtag, Definition und Budgetversion dokumentieren"
+                  },
+                  {
+                    "text": "Kontrollsummen festhalten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reproduzierbare Auswertung; keine Änderung an Buchungen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Späterer Bericht zeigt andere Werte",
+                    "cause": "Nachbuchungen oder Definition geändert",
+                    "solution": "Datenstand und Berichtsparameter vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Version bzw. Stichtag dokumentieren; Berichte bei Bedarf neu abstimmen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzberichte gestalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports"
+          },
+          {
+            "title": "Zeilendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions"
+          },
+          {
+            "title": "Spaltendefinitionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

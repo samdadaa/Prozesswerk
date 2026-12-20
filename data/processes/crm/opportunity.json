@@ -1,0 +1,988 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "crm-opportunity",
+  "version": "1.0.0",
+  "title": "Verkaufschance",
+  "summary": "Interessenten über Verkaufszyklus bis zum Abschluss begleiten.",
+  "module": "crm",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Interessenten über Verkaufszyklus bis zum Abschluss begleiten.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Verkaufszyklen und Phasen eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Interessenten über Verkaufszyklus bis zum Abschluss begleiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontakte und Verkäufer angelegt",
+                  "Verkaufszyklen und Phasen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vertriebsfall und potenziellen Bedarf definieren"
+                  },
+                  {
+                    "text": "geeigneten Verkaufszyklus wählen"
+                  },
+                  {
+                    "text": "Abschlussgründe für gewonnen und verloren vorbereiten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Chance vorbereitet, noch kein Umsatz"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Verkaufsphase auswählbar",
+                    "cause": "Verkaufszyklus oder Phasen fehlen",
+                    "solution": "Verkaufszyklen, Stufen und Anforderungen einrichten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zyklus vor Nutzung testen; laufende Chancen nicht ungeprüft umstellen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Chance erfassen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Chance erfassen",
+      "description": "Kontakt, Beschreibung und Verkaufszyklus auswählen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufschancen",
+      "document": "Verkaufschance",
+      "effects": [
+        {
+          "text": "Vertriebspotenzial sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kontakt, Beschreibung und Verkaufszyklus auswählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontakt, Verkäufer und Verkaufszyklus vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontakte öffnen und Create Opportunity wählen oder Verkaufschancen öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Beschreibung, Kontakt, Verkäufer, Verkaufszyklus und geplanten Abschluss erfassen"
+                  },
+                  {
+                    "text": "erwarteten Wert und ggf. Anfangsphase pflegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Verkaufschance; keine gebuchte Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Verkäufer oder Kontakt fehlt",
+                    "cause": "Pflichtzuordnung nicht gepflegt",
+                    "solution": "Kontakt- und Verkäuferstammdaten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Chance vor Beginn der Bearbeitung berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Phase aktualisieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Phase aktualisieren",
+      "description": "Wahrscheinlichkeit, erwarteten Wert und nächste Aktivität pflegen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufschance",
+      "document": "Verkaufsphasen",
+      "effects": [
+        {
+          "text": "Pipeline aktualisiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Wahrscheinlichkeit, erwarteten Wert und nächste Aktivität pflegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Verkaufschance mit Verkaufszyklus"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufschance öffnen"
+                  },
+                  {
+                    "text": "Aktualisieren (Update) wählen"
+                  },
+                  {
+                    "text": "je Bedarf Next, Previous, Skip, Jump oder Update verwenden"
+                  },
+                  {
+                    "text": "Phase, erwarteten Wert, Wahrscheinlichkeit und Abschlussdatum aktualisieren"
+                  },
+                  {
+                    "text": "erforderliches Angebot oder Aufgabe ergänzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: vereinfachte gewichtete Pipeline",
+                "columns": [
+                  "Chance",
+                  "Geschätzter Wert",
+                  "Wahrscheinlichkeit",
+                  "Gewichteter Wert"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "20.000 €",
+                    "25 %",
+                    "5.000 €"
+                  ],
+                  [
+                    "B",
+                    "40.000 €",
+                    "50 %",
+                    "20.000 €"
+                  ],
+                  [
+                    "C",
+                    "10.000 €",
+                    "80 %",
+                    "8.000 €"
+                  ],
+                  [
+                    "Gesamt",
+                    "70.000 €",
+                    "—",
+                    "33.000 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Illustrative Erwartungswertrechnung, keine Umsatzbuchung. Die tatsächliche Berechnung in BC hängt von Verkaufszyklus, Phase und Wahrscheinlichkeitsberechnung ab."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fortgeschriebene Pipeline und Verkaufsphasenhistorie"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Phase kann nicht übersprungen werden",
+                    "cause": "Verkaufszyklus erlaubt Überspringen nicht oder Anforderung fehlt",
+                    "solution": "Phasenregeln und benötigtes Angebot prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vorherige Phase oder Update gemäß Standard nutzen statt Historie manuell zu überschreiben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Entscheidung des Kunden",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Entscheidung des Kunden",
+      "description": "Angebot erfolgreich oder Chance verloren?",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufschance",
+      "knowledge": {
+        "lead": "Angebot erfolgreich oder Chance verloren?",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Aktueller Verhandlungsstand und Kundenentscheidung dokumentiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen, ob ein verbindlicher Erfolg oder eine endgültige Absage vorliegt"
+                  },
+                  {
+                    "text": "offene Verhandlung nicht vorzeitig schließen"
+                  },
+                  {
+                    "text": "geeigneten Abschlussgrund und Abschlussdatum vorbereiten"
+                  },
+                  {
+                    "text": "ggf. zugehöriges Angebot oder Auftrag prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Verkaufschance entscheiden",
+                "columns": [
+                  "Situation",
+                  "Nächste Aktion"
+                ],
+                "rows": [
+                  [
+                    "Kunde entscheidet noch",
+                    "Phase und nächste Aktivität aktualisieren"
+                  ],
+                  [
+                    "Auftrag gewonnen",
+                    "Chance mit zutreffendem Abschlusscode schließen; Belegprozess fortführen"
+                  ],
+                  [
+                    "Auftrag verloren",
+                    "Verlustgrund dokumentieren und Chance schließen"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Eine gewonnene Verkaufschance erzeugt nicht automatisch eine gebuchte Rechnung."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entscheidung zwischen gewonnen, verloren oder weiterhin offen; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Chance als gewonnen markiert, obwohl Kunde nicht zugesagt hat",
+                    "cause": "Verkaufsforecast mit verbindlichem Abschluss verwechselt",
+                    "solution": "Kundenzusage und internen Vertriebsstatus abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Abschluss tatsächliches Ergebnis verifizieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Gewonnene Chance abschließen",
+                    "step": "n4"
+                  },
+                  {
+                    "label": "Verlorene Chance abschließen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Gewonnene Chance abschließen",
+      "description": "Bei Bedarf Verkaufsangebot zuordnen und Verkaufschance als gewonnen schließen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufschancen / Verkaufsangebot",
+      "document": "Gewonnene Verkaufschance",
+      "effects": [
+        {
+          "text": "Vertriebsabschluss dokumentiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei Bedarf Verkaufsangebot zuordnen und Verkaufschance als gewonnen schließen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kundenzusage vorhanden",
+                  "Abschlussgrund für gewonnen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufsofferte bzw. Angebotsbezug und Kundendaten kontrollieren"
+                  },
+                  {
+                    "text": "bei Bedarf Verkaufsangebot für Chance erstellen oder Auftrag gemäß Vertriebsprozess erzeugen"
+                  },
+                  {
+                    "text": "auf Verkaufschancen Schließen (Close) wählen"
+                  },
+                  {
+                    "text": "gewonnenen Abschlusscode und Abschlussdatum erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gewonnene Chance geschlossen; Auftrag oder Angebot nur bei entsprechender Aktion, keine Finanzbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abschlusscode fehlt oder Angebot erforderlich",
+                    "cause": "Verkaufszyklus/Abschlussgründe nicht vollständig",
+                    "solution": "Abschlusscode und Phasenanforderungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geschlossene Chance nicht durch erneute aktive Dublette für denselben Abschluss ersetzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Verlorene Chance abschließen",
+      "description": "Verlustgrund erfassen und Verkaufschance schließen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufschance",
+      "document": "Verlorene Verkaufschance",
+      "effects": [
+        {
+          "text": "Pipeline bereinigt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verlustgrund erfassen und Verkaufschance schließen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Endgültige Absage",
+                  "Abschlussgrund für verloren eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufschance auswählen"
+                  },
+                  {
+                    "text": "Schließen (Close) wählen"
+                  },
+                  {
+                    "text": "verlorenen Abschlusscode und Datum erfassen"
+                  },
+                  {
+                    "text": "sachlichen Verlustgrund und ggf. spätere Kontaktmöglichkeit dokumentieren"
+                  },
+                  {
+                    "text": "offene Angebote gemäß Prozess behandeln"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verlorene Chance aus aktiver Pipeline entfernt; keine Storno- oder Finanzbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Offenes Angebot trotz Absage",
+                    "cause": "Separater Verkaufsbeleg nicht überarbeitet",
+                    "solution": "Angebotsstatus und Folgeaufgaben prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verlorene Chancen für Analyse erhalten statt ohne Grund zu löschen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gewonnene oder verlorene Chance geschlossen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Abschlussdatum, Grund und Verkäufer kontrollieren"
+                  },
+                  {
+                    "text": "gewonnene Fälle an Verkaufsabwicklung übergeben"
+                  },
+                  {
+                    "text": "verlorene Fälle für Auswertung der Abschlussquote berücksichtigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verkaufszyklus abgeschlossen; Umsatz entsteht erst bei Rechnungsbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Pipeline und Umsatz stimmen nicht überein",
+                    "cause": "Geschätzter Verkaufswert ist keine gebuchte Rechnung",
+                    "solution": "Pipeline separat von Umsatz und Auftragseingang auswerten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forecast nicht als Ist-Umsatz buchen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vom Verkaufsangebot zur Zahlung",
+                    "process": "sales-quote-to-cash"
+                  },
+                  {
+                    "label": "Interaktionen dokumentieren",
+                    "process": "crm-interaction"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufschancen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities"
+          },
+          {
+            "title": "Verkaufschancen bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities"
+          },
+          {
+            "title": "Verkaufszyklen und Phasen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Gewonnen",
+      "condition": "Gewonnen"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n5",
+      "label": "Verloren",
+      "condition": "Verloren"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "end"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Gewonnen",
+      "description": "Beispielpfad: Gewonnen",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Verloren",
+      "description": "Beispielpfad: Verloren",
+      "decisions": {
+        "n3": "e5"
+      }
+    }
+  ]
+}

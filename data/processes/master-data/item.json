@@ -1,0 +1,888 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-item",
+  "version": "1.0.0",
+  "title": "Artikel anlegen",
+  "summary": "Artikel für Beschaffung, Verkauf und Bestand vorbereiten.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Artikel für Beschaffung, Verkauf und Bestand vorbereiten.",
+      "actor": "Stammdatenpflege",
+      "prerequisites": [
+        "Artikelart und Bewertungsmethode fachlich festlegen; nicht jeder Artikel führt Lagerbestand."
+      ],
+      "knowledge": {
+        "lead": "Artikel für Beschaffung, Verkauf und Bestand vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelklassifikation und Nummernserie vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen, ob Artikel, Ressource oder Sachkonto für den Geschäftsvorfall geeignet ist"
+                  },
+                  {
+                    "text": "vorhandene Artikel nach Beschreibung und Herstellerreferenz suchen"
+                  },
+                  {
+                    "text": "Lagerführung und Beschaffungsart klären"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelanlage vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel bereits vorhanden",
+                    "cause": "Alternative Bezeichnung oder Artikelreferenz übersehen",
+                    "solution": "Artikelliste und Referenzen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestehende Artikel weiterverwenden statt Dubletten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikelkarte erstellen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Artikelkarte erstellen",
+      "description": "Beschreibung, Typ und Basiseinheit festlegen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikel",
+      "document": "Artikel",
+      "effects": [
+        {
+          "text": "Artikelnummer erzeugt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beschreibung, Typ und Basiseinheit festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelvorlagen und Einheiten verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel öffnen"
+                  },
+                  {
+                    "text": "Neu wählen und ggf. Vorlage auswählen"
+                  },
+                  {
+                    "text": "Nummer, Beschreibung, Typ und Basiseinheit festlegen"
+                  },
+                  {
+                    "text": "Kategorie, Suchbeschreibung und ggf. Varianten ergänzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Artikeltypen",
+                "columns": [
+                  "Typ",
+                  "Einsatz"
+                ],
+                "rows": [
+                  [
+                    "Lager (Inventory)",
+                    "Mengen- und wertgeführte Waren"
+                  ],
+                  [
+                    "Nicht-Lager (Non-Inventory)",
+                    "Handelsartikel ohne reguläre Bestandsführung"
+                  ],
+                  [
+                    "Service",
+                    "Dienstleistungen ohne physische Bestandsführung"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Ressourcen sind eine separate Entität und eignen sich beispielsweise für Arbeitszeit. Serviceartikel im Servicemanagement sind ebenfalls nicht identisch mit Artikeln vom Typ Service."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelstammsatz ohne Bestand"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falscher Artikeltyp gewählt",
+                    "cause": "Lagerpflicht nicht vor Anlage geklärt",
+                    "solution": "Typ anhand tatsächlicher Bestandsanforderung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei vorhandenen Posten keinen Typwechsel erzwingen; ggf. neuen Artikel mit geprüftem Übergang anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Lager- und Kostenregeln",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Lager- und Kostenregeln",
+      "description": "Für Lagerartikel Lagerabgangsmethode, Buchungsgruppen und ggf. Artikelverfolgung pflegen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikelkarte",
+      "document": "Artikel",
+      "effects": [
+        {
+          "text": "Bestands- und Bewertungsregeln definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Für Lagerartikel Lagerabgangsmethode, Buchungsgruppen und ggf. Artikelverfolgung pflegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikeltyp und Lager-/Kontierungskonzept geklärt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bei Lagerartikel Lagerabgangsmethode (Costing Method), Lagerbuchungsgruppe, Produkt- und MwSt.-Produktbuchungsgruppe pflegen"
+                  },
+                  {
+                    "text": "Kosten und ggf. Standardkosten prüfen"
+                  },
+                  {
+                    "text": "Artikelverfolgungscode für Charge oder Serie zuordnen"
+                  },
+                  {
+                    "text": "Lagerorte und Lagerhaltungsdaten berücksichtigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Kostenmethoden",
+                "columns": [
+                  "Methode",
+                  "Bewertungsprinzip"
+                ],
+                "rows": [
+                  [
+                    "FIFO",
+                    "Ältere Zugänge zuerst"
+                  ],
+                  [
+                    "LIFO",
+                    "Jüngere Zugänge zuerst; fachliche Zulässigkeit prüfen"
+                  ],
+                  [
+                    "Average",
+                    "Gewichteter Durchschnitt nach eingerichteter Periode und Berechnungsart"
+                  ],
+                  [
+                    "Specific",
+                    "Kosten der konkret zugeordneten Einheit"
+                  ],
+                  [
+                    "Standard",
+                    "Vorgegebener Standardwert, Abweichungen separat"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die gewählte Methode ist eine Kostenflussannahme und nicht zwingend die physische Entnahmereihenfolge. Bei vorhandenen Artikelposten ist die Methode nicht einfach änderbar."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lager- und Kostenregeln vorbereitet; keine Bestandsbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikelverfolgung fehlt oder Kostenmethode nicht änderbar",
+                    "cause": "Verfolgungseinrichtung unvollständig oder vorhandene Posten",
+                    "solution": "Artikelverfolgung und Kostenmethodenbeschränkung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kostenmethode bei bebuchtem Artikel nicht direkt überschreiben; geplanten Artikelwechsel prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufs- und Einkaufsdaten",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Verkaufs- und Einkaufsdaten",
+      "description": "Preise, Lieferanten, Einheiten und bei Bedarf Planungsparameter hinterlegen.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikelkarte",
+      "document": "Artikel",
+      "effects": [
+        {
+          "text": "Vorgaben für Belege und Planung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Preise, Lieferanten, Einheiten und bei Bedarf Planungsparameter hinterlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelkarte vorhanden",
+                  "Lieferanten, Einheiten und Konditionen geklärt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufs- und Einkaufseinheit sowie Artikel-Einheiten mit Umrechnungsfaktoren pflegen"
+                  },
+                  {
+                    "text": "Preise bzw. Preislisten, Rabatte und Kreditorenartikelreferenzen hinterlegen"
+                  },
+                  {
+                    "text": "Wiederbeschaffungsverfahren, Lieferzeit und ggf. Planungsparameter konfigurieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Einheitenumrechnung",
+                "columns": [
+                  "Einheit",
+                  "Menge je Einheit (in STK)",
+                  "Beispiel"
+                ],
+                "rows": [
+                  [
+                    "STK",
+                    "1",
+                    "1 Stück"
+                  ],
+                  [
+                    "KARTON",
+                    "12",
+                    "2 Kartons = 24 Stück"
+                  ],
+                  [
+                    "PALETTE",
+                    "120",
+                    "1 Palette = 120 Stück"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Gemeint ist der Umrechnungsfaktor Menge je Einheit relativ zur Basiseinheit. Preise und Rundung müssen zur ausgewählten Belegeinheit passen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikel für Belegvorschläge und ggf. Planung bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Menge oder Preis in Beleg",
+                    "cause": "Einheitenumrechnung, Preisgültigkeit oder Währung falsch",
+                    "solution": "Einheit, Menge pro Einheit, Preislisten und Datum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche Umrechnung bei bestehenden Posten nicht rückwirkend ändern; Korrekturprozess prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Testbeleg validieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Testbeleg validieren",
+      "description": "Artikel in Testauftrag übernehmen und relevante Vorgaben kontrollieren.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Testbeleg",
+      "effects": [
+        {
+          "text": "Artikel operativ verwendbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel in Testauftrag übernehmen und relevante Vorgaben kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Testmandant",
+                  "Artikel und Partner eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel in Verkaufs- und Einkaufsbeleg auswählen"
+                  },
+                  {
+                    "text": "Menge, Einheit, Preis, Gruppen und Dimensionen prüfen"
+                  },
+                  {
+                    "text": "bei Lagerartikel Lagerort und Verfolgung prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau und Testbuchung mit erwarteten Artikel- und Wertposten auswerten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdatenwirkung im Beleg überprüft"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung scheitert wegen Kontierung oder Bestandsregeln",
+                    "cause": "Buchungsmatrix, Lagerort, Bestand oder Verfolgung fehlt",
+                    "solution": "Genauen Belegfehler und abhängige Konfiguration prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht durch Änderung des Artikeltyps oder Weglassen der Verfolgung umgehen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Stammdatenpflege",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelanlage und Test abgeschlossen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel freigeben gemäß internem Prozess"
+                  },
+                  {
+                    "text": "ggf. Anfangsbestand über vorgesehenen Migrations-/Artikelbuchblattprozess erfassen"
+                  },
+                  {
+                    "text": "Preise und Datenverantwortung dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikel für operative Prozesse verfügbar; Bestand erst nach Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand null trotz gepflegter Einstandskosten",
+                    "cause": "Artikelstamm erzeugt keine Menge",
+                    "solution": "Artikelposten und Eröffnungsbestand prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestände nur mit nachvollziehbarer Mengen- und Wertbuchung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestand regulieren",
+                    "process": "inventory-adjust"
+                  },
+                  {
+                    "label": "Artikelverfolgung",
+                    "process": "inventory-tracking"
+                  },
+                  {
+                    "label": "Materialbedarfsplanung",
+                    "process": "planning-mrp"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikel anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+          },
+          {
+            "title": "Artikeltypen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types"
+          },
+          {
+            "title": "Kostenmethoden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

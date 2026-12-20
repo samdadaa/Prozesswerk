@@ -1,0 +1,802 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-number-series",
+  "version": "1.0.0",
+  "title": "Nummernserien einrichten",
+  "summary": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+      "actor": "Administrator",
+      "knowledge": {
+        "lead": "Eindeutige Nummerierung für Stammdaten und Belege vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Benötigte Belegarten und Stammdatentypen identifiziert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Nummernkonzept für Debitor, Kreditor, Artikel und Belege einschließlich gebuchter Belege festlegen"
+                  },
+                  {
+                    "text": "Präfix, Länge, Jahreswechsel und Lückenregeln abstimmen"
+                  },
+                  {
+                    "text": "externe Belegnummern von BC-internen Nummern unterscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebenes Nummernkonzept"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Überschneidende Nummernkreise",
+                    "cause": "Gleiche Präfixe und Bereiche falsch wiederverwendet",
+                    "solution": "Nummernbereiche und Zuordnung kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Historische Nummern nicht wiederverwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serie anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Serie anlegen",
+      "description": "Code und Zweck der Serie festlegen.",
+      "actor": "Administrator",
+      "bcPage": "Nr.-Serie",
+      "document": "Nummernserie",
+      "effects": [
+        {
+          "text": "Nummernbereich definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Code und Zweck der Serie festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nummernkonzept vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Nr. Serie (No. Series) öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Code, Beschreibung, Standardnummern und Manuelle Nummern gemäß Zweck setzen"
+                  },
+                  {
+                    "text": "ggf. Serienbeziehungen für Auswahlalternativen pflegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Serienoptionen",
+                "columns": [
+                  "Option",
+                  "Einsatz"
+                ],
+                "rows": [
+                  [
+                    "Standardnummern",
+                    "Automatische Nummernvergabe"
+                  ],
+                  [
+                    "Manuelle Nummern",
+                    "Manuelle Eingabe zulässig, wenn aktiviert"
+                  ],
+                  [
+                    "Serienbeziehungen",
+                    "Alternative zugeordnete Nummernkreise auswählbar"
+                  ],
+                  [
+                    "Lücken zulassen",
+                    "Nur wenn für diese Serie fachlich zulässig"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nummernserie als Kopf verfügbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nummer muss manuell eingegeben werden",
+                    "cause": "Standardnummern nicht aktiviert oder Serie nicht zugewiesen",
+                    "solution": "Serienkopf und Moduleinrichtung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Manuelle Vergabe nur bei fachlich erlaubten Nummernkreisen zulassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serienzeilen definieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Serienzeilen definieren",
+      "description": "Startnummer, ggf. Endnummer, Startdatum und Regeln für Nummernvergabe setzen.",
+      "actor": "Administrator",
+      "bcPage": "Nr.-Serienzeilen",
+      "document": "Nummernserienzeilen",
+      "effects": [
+        {
+          "text": "Gültige Nummern verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Startnummer, ggf. Endnummer, Startdatum und Regeln für Nummernvergabe setzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nummernserienkopf angelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktion Zeilen öffnen"
+                  },
+                  {
+                    "text": "Startdatum, Startnummer, Endnummer, Warnnummer und Schrittweite festlegen"
+                  },
+                  {
+                    "text": "bei Bedarf neue datumsabhängige Zeile für Folgejahr anlegen"
+                  },
+                  {
+                    "text": "Lücken zulassen (Allow Gaps in Nos.) nur für geeignete nicht lückenpflichtige Vorgänge verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Fiktiver Nummernplan",
+                "columns": [
+                  "Serie",
+                  "Start",
+                  "Ende",
+                  "Zweck"
+                ],
+                "rows": [
+                  [
+                    "DEB",
+                    "D10000",
+                    "D99999",
+                    "Debitor"
+                  ],
+                  [
+                    "ART",
+                    "A10000",
+                    "A99999",
+                    "Artikel"
+                  ],
+                  [
+                    "VK-ANG",
+                    "ANG-00001",
+                    "ANG-99999",
+                    "Verkaufsangebot"
+                  ],
+                  [
+                    "VK-RG",
+                    "RE-27-00001",
+                    "RE-27-99999",
+                    "Gebuchte Rechnung"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Nummern und Jahrespräfix sind nur Beispiele. Datumsbezug, chronologische Vergabe, Warnnummern und Anforderungen an finanzrelevante Nummern sind bei der Einrichtung zu prüfen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vergabelogik und Gültigkeit eingerichtet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nummernserie erschöpft oder keine gültige Zeile",
+                    "cause": "Endnummer erreicht oder Startdatum passt nicht zum Vergabedatum",
+                    "solution": "Serienzeilen, letzte verwendete Nummer und Datum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Neuen überschneidungsfreien Bereich einrichten; letzte Nummer nicht unkontrolliert zurücksetzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serie zuweisen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Serie zuweisen",
+      "description": "Serie in der passenden Moduleinrichtung auswählen.",
+      "actor": "Administrator",
+      "bcPage": "Verkauf & Debitoren Einrichtung",
+      "document": "Nummernserienzuordnung",
+      "effects": [
+        {
+          "text": "Dokumentart nutzt zugewiesene Serie"
+        }
+      ],
+      "knowledge": {
+        "lead": "Serie in der passenden Moduleinrichtung auswählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Serienkopf und gültige Zeilen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkauf & Debitoren Einrichtung, Einkauf & Kreditoren Einrichtung oder Lager Einrichtung öffnen"
+                  },
+                  {
+                    "text": "passende Felder wie Debitorennummern, Artikelnummern, Auftrags- und gebuchte Rechnungsnummern zuordnen"
+                  },
+                  {
+                    "text": "ungebuchte und gebuchte Belege getrennt betrachten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "BC kennt die Serie für den jeweiligen Vorgang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Nummernserie zugewiesen",
+                    "cause": "Entsprechendes Feld der Moduleinrichtung leer",
+                    "solution": "Belegart und richtige Einrichtung kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Serienwechsel nur mit Prüfung bereits verwendeter Nummern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Nummerierung testen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Nummerierung testen",
+      "description": "Neuen Testbeleg anlegen und Vergabe kontrollieren.",
+      "actor": "Administrator",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Testbeleg",
+      "effects": [
+        {
+          "text": "Eindeutige Belegnummer vergeben"
+        }
+      ],
+      "knowledge": {
+        "lead": "Neuen Testbeleg anlegen und Vergabe kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Serien zugeordnet",
+                  "Testmandant vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zwei Stammsätze oder Belege anlegen"
+                  },
+                  {
+                    "text": "Nummernfolge, Präfix und ggf. manuelle Eingabe prüfen"
+                  },
+                  {
+                    "text": "Buchung im Testmandant ausführen und gebuchte Rechnungsnummer kontrollieren"
+                  },
+                  {
+                    "text": "Test zum Jahreswechsel durchführen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eindeutige Nummernvergabe nach Konfiguration"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelte Nummer oder unerwartetes Präfix",
+                    "cause": "Serienbereiche überschneiden sich oder falsche Beziehung gewählt",
+                    "solution": "Letzte Nummer, Serienbeziehung und Belegzuordnung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Belegnummer nicht nachträglich umnummerieren oder Lücken künstlich füllen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Administrator",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Stammdaten- und Belegnummern geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bereiche, Serienverwendungen und Warnnummern dokumentieren"
+                  },
+                  {
+                    "text": "Verantwortliche für Jahreswechsel und Erweiterung festlegen"
+                  },
+                  {
+                    "text": "Nummernserien regelmäßig prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nummernvergabe einsatzbereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Serienende wird im Tagesgeschäft erreicht",
+                    "cause": "Kapazität oder Warnnummer nicht überwacht",
+                    "solution": "Nächsten Bereich vor Erschöpfung einrichten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abstimmung mit Rechnungswesen bei finanzrelevanten Serien"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  },
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

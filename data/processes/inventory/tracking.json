@@ -1,0 +1,891 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-tracking",
+  "version": "1.0.0",
+  "title": "Chargen- und Serienverfolgung",
+  "summary": "Verfolgungsnummern vom Eingang bis zum Ausgang nachvollziehen.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Verfolgungsnummern vom Eingang bis zum Ausgang nachvollziehen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Verfolgungsnummern vom Eingang bis zum Ausgang nachvollziehen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikel mit Nachverfolgungsbedarf",
+                  "Verantwortlichkeiten definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Festlegen, ob Einzelstück, Charge oder Paket verfolgt werden soll"
+                  },
+                  {
+                    "text": "Regeln für Ablaufdatum und Lagerhandling abstimmen"
+                  },
+                  {
+                    "text": "Artikelverfolgungscode vor ersten Bewegungen einrichten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Verfolgungsmethode",
+                "columns": [
+                  "Methode",
+                  "Beispiel",
+                  "Granularität"
+                ],
+                "rows": [
+                  [
+                    "Seriennummer",
+                    "Maschine SN-001",
+                    "Einzelstück"
+                  ],
+                  [
+                    "Charge",
+                    "Lebensmittel LOT-26",
+                    "Mehrere gleichartige Einheiten"
+                  ],
+                  [
+                    "Paketnummer",
+                    "Palette P-01",
+                    "Paket oder Transporteinheit"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verfolgungskonzept festgelegt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel hat schon Bestand ohne Tracking",
+                    "cause": "Tracking nachträglich eingeführt",
+                    "solution": "Migrations-/Umklassifizierungsverfahren in Testmandant prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Nummernpflicht ungeprüft bei vorhandenen Posten ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verfolgung einrichten",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Verfolgung einrichten",
+      "description": "Artikelverfolgungscode mit erforderlichen Chargen- oder Serienregeln zuordnen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikelkarte",
+      "document": "Artikelverfolgungscode",
+      "effects": [
+        {
+          "text": "Verfolgungsregeln aktiv"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikelverfolgungscode mit erforderlichen Chargen- oder Serienregeln zuordnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelverfolgungscodes und ggf. Nummernserien definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelverfolgungscodes öffnen"
+                  },
+                  {
+                    "text": "Erforderliche Serien-/Chargenverfolgung einstellen"
+                  },
+                  {
+                    "text": "Bei Bedarf Verfolgung im Lager und Ablaufdatum konfigurieren"
+                  },
+                  {
+                    "text": "Code auf Artikelkarte zuordnen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Trackingpflicht je Vorgang entsprechend Code"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Code lässt sich nicht ändern",
+                    "cause": "Bestehende Artikelposten oder offene Vorgänge",
+                    "solution": "Vor Änderung Bestand und offene Belege analysieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Trackingänderung nur über unterstützte Einrichtung/Migration"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Eingangsnummern erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Eingangsnummern erfassen",
+      "description": "Beim Wareneingang Chargen-/Seriennummern und Mengen zuordnen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikelverfolgungszeilen",
+      "document": "Verfolgungszeilen",
+      "effects": [
+        {
+          "text": "Eingangsmenge identifizierbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beim Wareneingang Chargen-/Seriennummern und Mengen zuordnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Einkaufszeile vorhanden",
+                  "Lieferantenetiketten und Menge bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelverfolgungszeilen öffnen"
+                  },
+                  {
+                    "text": "Lieferanten-Charge oder Seriennummer eintragen bzw. Nummer zuweisen"
+                  },
+                  {
+                    "text": "Menge je Nummer und ggf. Ablaufdatum erfassen"
+                  },
+                  {
+                    "text": "Nicht definierte Menge auf 0 prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Einkauf von 10 Stück",
+                "columns": [
+                  "Charge",
+                  "Menge"
+                ],
+                "rows": [
+                  [
+                    "CH-001",
+                    "6"
+                  ],
+                  [
+                    "CH-002",
+                    "4"
+                  ],
+                  [
+                    "Summe",
+                    "10"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zuordnung für geplanten Zugang; noch keine gebuchten Artikelposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nicht definierte Menge verbleibt",
+                    "cause": "Trackingmenge entspricht nicht Belegmenge",
+                    "solution": "Menge (Basis) und Einheiten je Verfolgungsnummer abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Nummern korrigieren; Seriennummer je Einzelstück"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Eingang buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Eingang buchen",
+      "description": "Wareneingang mit zugeordneten Nummern buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Verfolgte Bestände verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Wareneingang mit zugeordneten Nummern buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Tracking vollständig",
+                  "Ware eingetroffen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wareneingang gemäß Lagerortprozess buchen"
+                  },
+                  {
+                    "text": "Gebuchte Eingangszeilen und Artikelposten nach Nummer prüfen"
+                  },
+                  {
+                    "text": "Bei ablaufpflichtigen Artikeln Datum kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Positiver Artikelposten je Trackingzuordnung; Nummer wird historisch nachvollziehbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nummer schon vorhanden oder Ablaufdatum fehlt",
+                    "cause": "Seriennummer bereits im Bestand bzw. Pflichtdatum nicht gefüllt",
+                    "solution": "Originaletikett, vorhandene Posten und Verfolgungscode prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unfakturierten Eingang bei zulässiger Rücknahme korrigieren; sonst fachlichen Rückgabe-/Umklassifizierungsprozess verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ausgang zuordnen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ausgang zuordnen",
+      "description": "Für Lieferung passende Bestandsnummern auswählen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikelverfolgungszeilen",
+      "document": "Verfolgungszeilen",
+      "effects": [
+        {
+          "text": "Ausgang referenziert Bestand"
+        }
+      ],
+      "knowledge": {
+        "lead": "Für Lieferung passende Bestandsnummern auswählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufsauftrag mit Bestand",
+                  "Artikelverfolgungscode fordert Ausgangszuordnung"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelverfolgungszeilen öffnen"
+                  },
+                  {
+                    "text": "Vorhandene Nummern auswählen"
+                  },
+                  {
+                    "text": "Chargenverfügbarkeit, Ablaufdatum und Reservierung kontrollieren"
+                  },
+                  {
+                    "text": "Bei Lagerhandling tatsächliche Entnahmenummer abgleichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgangszuordnung reserviert bzw. vorbereitet; keine Lieferung gebucht"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Charge nicht verfügbar",
+                    "cause": "Falscher Lagerort, Variante, Reservierung oder Nummer",
+                    "solution": "Verfügbare Trackingmengen am Ausgangsort prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zuordnung ändern, physische Ware entsprechend umkommissionieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ausgang buchen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Ausgang buchen",
+      "description": "Lieferung mit Verfolgungsinformationen buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Verfolgung über Bewegungen nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferung mit Verfolgungsinformationen buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware versandbereit",
+                  "Tracking passt zur Menge"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lieferung über Verkaufsauftrag bzw. Lagerausgang buchen"
+                  },
+                  {
+                    "text": "Gebuchte Verkaufslieferung und Artikelposten prüfen"
+                  },
+                  {
+                    "text": "Bei Teillieferung nur tatsächliche Nummern/Mengen buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Negativer Artikelposten mit Verfolgungsnummer; Rückverfolgung möglich"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Trackingmenge passt nicht zur Lieferung",
+                    "cause": "Teilmenge oder Einheit nachträglich geändert",
+                    "solution": "Verfolgungszeilen auf tatsächliche Versandmenge abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unfakturierte Lieferung ggf. rückgängig machen, sonst Retoure gemäß Belegstatus"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zugang und Abgang gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelverfolgung (Item Tracing) öffnen"
+                  },
+                  {
+                    "text": "Artikel und Charge/Serie filtern"
+                  },
+                  {
+                    "text": "Richtung Ursprung zu Verwendung bzw. umgekehrt wählen"
+                  },
+                  {
+                    "text": "Mit Posten suchen (Find Entries) weitere Belege prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nachweis zu Herkunft, Bewegungen und Empfängern; keine neue Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nicht alle Vorkommen sichtbar",
+                    "cause": "Filter oder nicht verknüpfte Artikelposten",
+                    "solution": "Auch Postensuche nach Artikelreferenz einsetzen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Historische Nummern nicht überschreiben; Umklassifizierung nur für zulässigen Bestand"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Artikelverfolgungsnummern bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+          },
+          {
+            "title": "Artikel zurückverfolgen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

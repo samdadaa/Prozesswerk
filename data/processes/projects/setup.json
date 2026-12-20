@@ -1,0 +1,957 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-setup",
+  "version": "1.0.0",
+  "title": "Projekt planen",
+  "summary": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+      "actor": "Projektleiter",
+      "knowledge": {
+        "lead": "Ein Kundenprojekt mit Aufgaben, Budget und abrechenbaren Leistungen aufsetzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projektumfang, Kunde und Abrechnungsmodell vereinbart",
+                  "Projekteinrichtung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektziele, Meilensteine, Verantwortliche und Kostenstruktur festlegen"
+                  },
+                  {
+                    "text": "Zeit- und Materialabrechnung von Festpreis unterscheiden"
+                  },
+                  {
+                    "text": "Projektbuchungsgruppen und Ressourcenstamm prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Welches Abrechnungsmodell?",
+                "columns": [
+                  "Vertrag",
+                  "Planung",
+                  "Fakturierung"
+                ],
+                "rows": [
+                  [
+                    "Zeit und Material",
+                    "Erwartete Stunden, Teile und Kosten",
+                    "Freigegebene Istleistungen gemäß Vertrag"
+                  ],
+                  [
+                    "Festpreis",
+                    "Kostenbudget getrennt vom Vertragswert",
+                    "Vereinbarte Beträge oder Meilensteine"
+                  ],
+                  [
+                    "Internes Projekt",
+                    "Kostenbudget ohne Kundenumsatz",
+                    "Keine Kundenrechnung"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Projektlebenszyklus",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Projektkopf",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Aufgaben",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Planungszeilen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Verbrauch",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Fakturierung",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s5",
+                    "label": "Abschluss",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  },
+                  {
+                    "from": "s4",
+                    "to": "s5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektkonzept bereit; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Projekterfassung ohne gültige Kontierung",
+                    "cause": "Projektbuchungsgruppe oder Ressourcenpreise fehlen",
+                    "solution": "Projekteinrichtung und Buchungsgruppen mit FiBu prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vereinbarung und Kalkulation vor Ausführung anpassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projekt anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Projekt anlegen",
+      "description": "Kundenbezug, Beschreibung, Projektbuchungsgruppe und Status definieren.",
+      "actor": "Projektleiter",
+      "bcPage": "Projekte",
+      "document": "Projektkarte",
+      "effects": [
+        {
+          "text": "Projektstamm vorhanden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kundenbezug, Beschreibung, Projektbuchungsgruppe und Status definieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Projektnummernserie und Projektbuchungsgruppe eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projekte öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Beschreibung, Debitor/Rechnungsempfänger, Verantwortlichen und relevante Termine erfassen"
+                  },
+                  {
+                    "text": "Projektbuchungsgruppe, Dimensionen und bei Bedarf WIP-Methode prüfen"
+                  },
+                  {
+                    "text": "Status Planung bis zur operativen Freigabe"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektkopf ungebucht; Grundlage für Kosten- und Erlöszuordnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Projektbuchungsgruppe fehlt",
+                    "cause": "Stammdaten bzw. Projekteinrichtung unvollständig",
+                    "solution": "Projektbuchungsgruppe mit erforderlichen Konten einrichten und zuordnen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektgruppe vor ersten Buchungen sorgfältig prüfen; spätere Änderung nur fachlich abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Aufgaben strukturieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Aufgaben strukturieren",
+      "description": "Projektaufgaben und relevante Buchungsaufgaben einrichten.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektaufgaben",
+      "document": "Aufgabenstruktur",
+      "effects": [
+        {
+          "text": "Arbeitspakete festgelegt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Projektaufgaben und relevante Buchungsaufgaben einrichten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projektkopf vorhanden",
+                  "Arbeitspakete definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektaufgaben öffnen"
+                  },
+                  {
+                    "text": "Aufgabennummern und Beschreibungen anlegen"
+                  },
+                  {
+                    "text": "Aufgabentyp Buchung (Posting) für operative Zeilen wählen"
+                  },
+                  {
+                    "text": "Überschriften und Summenstruktur bei Bedarf ergänzen"
+                  },
+                  {
+                    "text": "Dimensionen und ggf. abweichende Buchungsgruppe prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: BC-Einführung",
+                "columns": [
+                  "Aufgabe",
+                  "Typ",
+                  "Inhalt"
+                ],
+                "rows": [
+                  [
+                    "1000",
+                    "Überschrift",
+                    "Analyse"
+                  ],
+                  [
+                    "1100",
+                    "Buchung",
+                    "Workshops"
+                  ],
+                  [
+                    "1200",
+                    "Buchung",
+                    "Konzept"
+                  ],
+                  [
+                    "1900",
+                    "Summe",
+                    "Analyse gesamt"
+                  ],
+                  [
+                    "2000",
+                    "Buchung",
+                    "Implementierung"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aufgabenhierarchie; Projektposten können Buchungsaufgaben zugeordnet werden"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Aufgabe für Buchung nicht auswählbar",
+                    "cause": "Aufgabentyp ist Überschrift oder Summe",
+                    "solution": "Buchungsaufgabe anlegen bzw. richtige Nummer wählen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bereits bebuchte Aufgaben nicht löschen oder zweckentfremden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Planungszeilen erfassen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Planungszeilen erfassen",
+      "description": "Budgetierte und fakturierbare Mengen, Ressourcen, Artikel und Beträge planen.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Projektbudget / Abrechnungsplan",
+      "effects": [
+        {
+          "text": "Sollkosten und Erlöse planbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Budgetierte und fakturierbare Mengen, Ressourcen, Artikel und Beträge planen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Buchungsaufgaben, Ressourcen, Artikel und ggf. Sachkonten verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektplanungszeilen öffnen"
+                  },
+                  {
+                    "text": "je Aufgabe Zeilentyp Budget, Fakturierbar oder Budget und fakturierbar festlegen"
+                  },
+                  {
+                    "text": "Planungsdatum, Typ, Nummer, Einheit, Menge, Einstandspreis und Verkaufspreis pflegen"
+                  },
+                  {
+                    "text": "bei Bedarf Verbrauchsverknüpfung (Apply Usage Link) prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Planungszeilentypen",
+                "columns": [
+                  "Zeilentyp",
+                  "Kostenbudget",
+                  "Abrechenbar"
+                ],
+                "rows": [
+                  [
+                    "Budget",
+                    "Ja",
+                    "Nein"
+                  ],
+                  [
+                    "Fakturierbar",
+                    "Nein",
+                    "Ja"
+                  ],
+                  [
+                    "Budget und fakturierbar",
+                    "Ja",
+                    "Ja"
+                  ]
+                ]
+              },
+              {
+                "type": "table",
+                "title": "Kalkulation eines Workshops",
+                "columns": [
+                  "Position",
+                  "Menge",
+                  "Kosten",
+                  "Verkauf"
+                ],
+                "rows": [
+                  [
+                    "Berater",
+                    "10 Std.",
+                    "600 €",
+                    "1.200 €"
+                  ],
+                  [
+                    "Material",
+                    "1 Stück",
+                    "100 €",
+                    "150 €"
+                  ],
+                  [
+                    "Summe",
+                    "–",
+                    "700 €",
+                    "1.350 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Geplante Marge: 650 € bzw. 48,1 % vom geplanten Umsatz. Beispiel ohne Steuer und weitere Kosten."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kostenbudget und fakturierbare Planung; keine Istposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Geplanter Umsatz fehlt",
+                    "cause": "Zeilen nur als Budget angelegt",
+                    "solution": "Zeilentyp passend zum Vertrag prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kosten- und Erlösplanung nicht doppelt erfassen; Änderungen transparent dokumentieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projekt freigeben",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Projekt freigeben",
+      "description": "Projektplanung prüfen und Status für operative Erfassung setzen.",
+      "actor": "Projektleiter",
+      "bcPage": "Projektkarte",
+      "document": "Projektstatus",
+      "effects": [
+        {
+          "text": "Projektbearbeitung möglich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Projektplanung prüfen und Status für operative Erfassung setzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projektplanung und Vertrag geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektkarte öffnen"
+                  },
+                  {
+                    "text": "Aufgaben und Planungswerte prüfen"
+                  },
+                  {
+                    "text": "Status auf Offen (Open) setzen"
+                  },
+                  {
+                    "text": "operative Verantwortliche informieren"
+                  },
+                  {
+                    "text": "Buchblatt und ggf. Arbeitszeittabellen bereitstellen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projekt für laufende Erfassung bereit; keine automatische Fakturierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung wegen Status blockiert",
+                    "cause": "Projekt nicht in zulässigem Status oder abgeschlossen",
+                    "solution": "Projektstatus und Buchungsaufgabe prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Status nur nach Freigabe ändern; abgeschlossenes Projekt nicht ungeprüft wieder öffnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektleiter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projekt und Aufgaben einsatzbereit"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Budget, geplanten Umsatz und erwartete Marge dokumentieren"
+                  },
+                  {
+                    "text": "Zeiterfassung und Materialbereitstellung starten"
+                  },
+                  {
+                    "text": "Abrechnungsmeilensteine überwachen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektinitialisierung abgeschlossen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Budget entspricht nicht vereinbartem Preis",
+                    "cause": "Kostenbudget mit fakturierbarem Betrag verwechselt",
+                    "solution": "Planungszeilentypen und Summen getrennt auswerten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Änderungen an Budget und Vertragswert nachvollziehbar pflegen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Tatsächlichen Verbrauch erfassen",
+                    "process": "projects-usage"
+                  },
+                  {
+                    "label": "Projekt fakturieren",
+                    "process": "projects-invoice"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projekteinrichtung und Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,1144 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-company",
+  "version": "1.1.0",
+  "title": "Mandant einrichten",
+  "summary": "Eine neue Gesellschaft für operative Prozesse vorbereiten.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eine neue Gesellschaft für operative Prozesse vorbereiten.",
+      "actor": "Administrator",
+      "prerequisites": [
+        "Administrativer Zugriff; Entscheidung über Land, Währung und Einrichtungsvorlagen."
+      ],
+      "knowledge": {
+        "lead": "Ein Mandant ist eine eigene Gesellschaft mit getrenntem Datenbestand. Vor dem Anlegen klären Sie die Grundentscheidungen.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein **Mandant** (englisch: *Company*) bündelt Stammdaten, Belege und Buchungen einer Gesellschaft. Mehrere Mandanten in einer Umgebung bleiben fachlich getrennt. Land, Währung und Kontenrahmen legen Sie früh fest, weil spätere Änderungen aufwendig sind."
+              },
+              {
+                "type": "diagram",
+                "variant": "flow",
+                "nodes": [
+                  {
+                    "id": "a",
+                    "label": "Mandant anlegen"
+                  },
+                  {
+                    "id": "b",
+                    "label": "Unternehmensdaten"
+                  },
+                  {
+                    "id": "c",
+                    "label": "Finanzgrundlagen"
+                  },
+                  {
+                    "id": "d",
+                    "label": "Berechtigungen"
+                  },
+                  {
+                    "id": "e",
+                    "label": "Testbelege",
+                    "kind": "end"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "a",
+                    "to": "b"
+                  },
+                  {
+                    "from": "b",
+                    "to": "c"
+                  },
+                  {
+                    "from": "c",
+                    "to": "d"
+                  },
+                  {
+                    "from": "d",
+                    "to": "e"
+                  }
+                ],
+                "title": "Ablauf der Einrichtung"
+              }
+            ]
+          },
+          {
+            "id": "prereq",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Administrativer Zugriff auf die Umgebung",
+                  "Entscheidung über **Land/Region** und **Landeswährung**",
+                  "Entscheidung über Kontenrahmen oder Einrichtungsvorlage",
+                  "Geschäftsjahr und Buchungszeiträume sind geplant",
+                  "Welche Anwender brauchen welche Rollen und Berechtigungen?"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Datenoption beim Anlegen",
+                  "Geeignet für"
+                ],
+                "rows": [
+                  [
+                    "Beispieldaten für Evaluierung",
+                    "Ausprobieren und Schulung, nicht für Produktivbetrieb"
+                  ],
+                  [
+                    "Nur Einrichtungsdaten (Produktivbetrieb)",
+                    "Echte Gesellschaft mit Grundeinrichtung, ohne Beispieldaten"
+                  ],
+                  [
+                    "Leerer Mandant",
+                    "Vollständig eigene Einrichtung, z. B. per Konfigurationspaket"
+                  ]
+                ],
+                "caption": "Die Bezeichnungen variieren je Version."
+              },
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Evaluierungsmandanten enthalten Beispieldaten. Nutzen Sie für den Produktivbetrieb einen eigenen Mandanten mit passender Datenoption."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Mandant anlegen](step:n1)."
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gesellschaft, lokale Währung, Geschäftsjahr, Module und Verantwortliche definieren"
+                  },
+                  {
+                    "text": "Datenübernahme und Testumgebung planen"
+                  },
+                  {
+                    "text": "bestehende Mandanten und Apps prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Einrichtungsplan ohne produktive Buchungen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Lokalisierung oder Umgebung ausgewählt",
+                    "cause": "Mandant und Umgebung verwechselt",
+                    "solution": "Mandantenname, Umgebung und Lokalisierung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei grundlegend falscher Lokalisierung Zielumgebung vor Datenmigration neu planen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Business Central einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Mandant anlegen",
+      "description": "Neuen Mandanten erstellen und geeignete Vorlagen auswählen.",
+      "actor": "Administrator",
+      "bcPage": "Mandanten",
+      "document": "Mandant",
+      "effects": [
+        {
+          "text": "Eigener mandantenspezifischer Datenbestand"
+        }
+      ],
+      "knowledge": {
+        "lead": "Sie legen den Mandanten an und wählen die Datenoption. Danach arbeiten Sie im neuen Mandanten weiter.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie über die Suche die Seite **Mandanten** (englisch: *Companies*)."
+                  },
+                  {
+                    "text": "Wählen Sie **Neu** bzw. **Neuen Mandanten erstellen** und vergeben Sie einen eindeutigen **Namen**."
+                  },
+                  {
+                    "text": "Wählen Sie die **Datenoption** (siehe Startschritt)."
+                  },
+                  {
+                    "text": "Bestätigen Sie. Das Anlegen kann einige Minuten dauern."
+                  },
+                  {
+                    "text": "Wechseln Sie in den neuen Mandanten (**Mandant wechseln**)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Weg",
+                  "Ergebnis"
+                ],
+                "rows": [
+                  [
+                    "Neuer Mandant",
+                    "Frisch angelegt, je nach Datenoption mit oder ohne Daten"
+                  ],
+                  [
+                    "Mandant kopieren (*Copy Company*)",
+                    "Kopie eines vorhandenen Mandanten inklusive seiner Daten"
+                  ],
+                  [
+                    "Konfigurationspaket",
+                    "Einrichtungsdaten aus einem Paket einspielen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Es entsteht ein **eigener, mandantenspezifischer Datenbestand**. Es werden noch keine Geschäftsvorfälle gebucht."
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Das Löschen eines Mandanten entfernt alle seine Daten unwiderruflich. Legen Sie vorher eine Kopie oder Sicherung an, falls Daten benötigt werden."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Unternehmensdaten pflegen](step:n2)."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zielumgebung und Einrichtungskonzept freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Mandant nicht auswählbar",
+                    "cause": "Erstellung läuft noch oder Benutzerzugriff fehlt",
+                    "solution": "Einrichtungsstatus und Berechtigungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Business Central einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Unternehmensdaten pflegen",
+      "description": "Adresse, Kontaktdaten und relevante Stamminformationen hinterlegen.",
+      "actor": "Administrator",
+      "bcPage": "Unternehmensdaten",
+      "document": "Unternehmensdaten",
+      "effects": [
+        {
+          "text": "Belege erhalten Unternehmensinformationen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Unternehmensdaten erscheinen auf Belegen und Dokumenten: Name, Adresse, Bank und Steuerangaben.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie **Unternehmensdaten** (englisch: *Company Information*)."
+                  },
+                  {
+                    "text": "Tragen Sie **Name, Adresse und Kontaktdaten** ein."
+                  },
+                  {
+                    "text": "Ergänzen Sie **Steuer- und Registrierungsnummern**, zum Beispiel die USt-IdNr."
+                  },
+                  {
+                    "text": "Hinterlegen Sie **Bankverbindung** und, falls gewünscht, das **Logo**."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pages",
+            "kind": "pages",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Name und Adresse",
+                    "text": "Absender auf Rechnungen, Angeboten und anderen Belegen."
+                  },
+                  {
+                    "term": "USt-IdNr. / Registrierungsnr.",
+                    "text": "Steuerliche Identifikation; für Belege in vielen Ländern erforderlich."
+                  },
+                  {
+                    "term": "Bankverbindung",
+                    "text": "Wird in Zahlungsangaben auf Belegen verwendet."
+                  },
+                  {
+                    "term": "Logo",
+                    "text": "Erscheint auf Druck- und PDF-Belegen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Buchungen. Die Angaben fließen in Belege und Berichte ein."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Finanzgrundlagen](step:n3)."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Mandant angelegt",
+                  "freigegebene Unternehmensdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung zeigt alte Anschrift oder falsches Bankkonto",
+                    "cause": "Firmendaten, Beleglayout oder Berichtsauswahl falsch",
+                    "solution": "Firmendaten und tatsächliches Drucklayout prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdaten aktualisieren; bereits gebuchte oder versandte Belege nach vorgeschriebenem Verfahren behandeln"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Business Central einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Finanzen einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Finanzgrundlagen konfigurieren",
+      "description": "Kontenplan, Perioden, Buchungseinrichtungen, Währung und zulässige Buchungsdaten prüfen.",
+      "actor": "Administrator",
+      "bcPage": "Finanzbuchhaltung Einrichtung",
+      "document": "Kontenplan und Einrichtung",
+      "effects": [
+        {
+          "text": "Grundlage für Buchungen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kontenplan, Buchungszeiträume, Währung und Buchungsgruppen bilden die Grundlage für jede spätere Buchung.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Business Central ermittelt Sachkonten, Steuer und Dimensionen aus der Einrichtung. Fehlt hier etwas, scheitert später das Buchen von Belegen."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen oder passen Sie den **Kontenplan** an.",
+                    "detail": "Der Kontenrahmen richtet sich nach Land und gewählter Einrichtungsvorlage."
+                  },
+                  {
+                    "text": "Legen Sie **Geschäftsjahr und Buchhaltungsperioden** an."
+                  },
+                  {
+                    "text": "Prüfen Sie die **Finanzbuchhaltung Einrichtung**: erlaubter Buchungszeitraum, Landeswährung, globale Dimensionen."
+                  },
+                  {
+                    "text": "Richten Sie **Buchungsgruppen und Buchungsmatrizen** ein, damit Belege die richtigen Konten finden."
+                  },
+                  {
+                    "text": "Prüfen Sie die **Nummernserien** für Belege und Stammdaten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pages",
+            "kind": "pages",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Seite",
+                  "Zweck"
+                ],
+                "rows": [
+                  [
+                    "Kontenplan (*Chart of Accounts*)",
+                    "Sachkonten der Gesellschaft"
+                  ],
+                  [
+                    "Buchhaltungsperioden (*Accounting Periods*)",
+                    "Zeiträume und Geschäftsjahre"
+                  ],
+                  [
+                    "Finanzbuchhaltung Einrichtung (*General Ledger Setup*)",
+                    "Zulässiger Buchungszeitraum, Währung, globale Dimensionen"
+                  ],
+                  [
+                    "Buchungsmatrizen (*General/VAT Posting Setup*)",
+                    "Welche Konten für welche Kombination aus Geschäfts- und Produktbuchungsgruppe"
+                  ],
+                  [
+                    "Nummernserien (*No. Series*)",
+                    "Belegnummern und Nummernkreise"
+                  ]
+                ]
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchungsgruppen einrichten",
+                    "process": "setup-posting-groups"
+                  },
+                  {
+                    "label": "Dimensionen einrichten",
+                    "process": "setup-dimensions"
+                  },
+                  {
+                    "label": "Nummernserien einrichten",
+                    "process": "setup-number-series"
+                  }
+                ],
+                "title": "Vertiefende Prozesse"
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Einrichtung selbst erzeugt keine Buchungen. Sie bestimmt, **wohin** spätere Belege buchen: Debitoren- und Kreditorengruppen steuern Sammelkonten, die Buchungsmatrix Erlös- und Aufwandskonten, die MwSt.-Matrix die Steuerkonten."
+              },
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Änderungen an Buchungsgruppen und Kontenzuordnung wirken auf alle künftigen Buchungen. Prüfen Sie Änderungen nach den ersten Buchungen mit Testbelegen und der Buchungsvorschau."
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Der erlaubte Buchungszeitraum ist nicht oder zu eng eingestellt.",
+                    "solution": "Prüfen Sie *Buchen ab* und *Buchen bis* in der Finanzbuchhaltung Einrichtung sowie in der Benutzereinrichtung."
+                  },
+                  {
+                    "message": "… Posting Setup does not exist. Identification fields and values: …",
+                    "exact": false,
+                    "cause": "Für die Kombination aus Geschäfts- und Produktbuchungsgruppe fehlt eine Zeile in der Buchungsmatrix.",
+                    "solution": "Legen Sie die genannte Kombination in der Buchungsmatrix an und hinterlegen Sie die Konten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Module und Berechtigungen](step:n4)."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenrahmen und Währungskonzept abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lokale Währung nach produktiven Buchungen nicht einfach umstellen; fachlich geprüfte Migration verwenden"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchungsgruppen einrichten",
+                    "process": "setup-posting-groups"
+                  },
+                  {
+                    "label": "Dimensionen einrichten",
+                    "process": "setup-dimensions"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Finanzen einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Nummernserien erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Einrichtung im Überblick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Module und Berechtigungen prüfen",
+      "description": "Erforderliche Module, Rollen und Berechtigungssätze einrichten; mit Testbelegen prüfen.",
+      "actor": "Administrator",
+      "bcPage": "Benutzer / Einrichtung",
+      "document": "Berechtigungen und Einrichtung",
+      "effects": [
+        {
+          "text": "Mandant für kontrollierte Nutzung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zum Abschluss legen Sie fest, wer was darf, und prüfen die Einrichtung mit Testbelegen.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Legen Sie **Benutzer** an bzw. weisen Sie Lizenzen zu (in BC online über die Benutzerverwaltung des Mandantenverbunds)."
+                  },
+                  {
+                    "text": "Ordnen Sie **Berechtigungssätze** zu (englisch: *Permission Sets*), ggf. über Benutzergruppen."
+                  },
+                  {
+                    "text": "Prüfen Sie die **Funktionsverwaltung** und die Erfahrungsstufe (englisch: *Experience*, z. B. Essentials oder Premium, abhängig von der Lizenz)."
+                  },
+                  {
+                    "text": "Testen Sie mit einem Testbenutzer typische Abläufe und prüfen Sie Buchungen mit **Testbelegen** und der Buchungsvorschau."
+                  }
+                ]
+              },
+              {
+                "type": "checklist",
+                "items": [
+                  "Jede Rolle kann ihre Seiten öffnen und Belege anlegen.",
+                  "Ein Testverkauf lässt sich bis zur Buchungsvorschau führen.",
+                  "Der Buchungszeitraum ist korrekt."
+                ],
+                "title": "Abnahme der Einrichtung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Sorry, the current permissions prevented the action. (TableData … )",
+                    "exact": false,
+                    "cause": "Dem Benutzer fehlt ein Berechtigungssatz für die angegebene Tabelle oder Aktion.",
+                    "solution": "Weisen Sie dem Benutzer den passenden Berechtigungssatz zu oder erweitern Sie die Berechtigungen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Buchungen. Testbelege gehören nur in Test-Mandanten oder werden mit der Buchungsvorschau geprüft, nicht im Produktivmandanten gebucht."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit dem Abschluss: [Abgeschlossen](step:end)."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Grundlagen und Module eingerichtet",
+                  "Testbenutzer vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Zugangssteuerung",
+                "columns": [
+                  "Element",
+                  "Zweck"
+                ],
+                "rows": [
+                  [
+                    "Lizenz",
+                    "Gesteckter Funktionsumfang"
+                  ],
+                  [
+                    "Profil / Rollen-Center",
+                    "Navigation und Arbeitsoberfläche"
+                  ],
+                  [
+                    "Berechtigungssatz",
+                    "Zugriff auf Objekte und Daten"
+                  ],
+                  [
+                    "Mandantenzuordnung",
+                    "Gilt nur für bestimmtes Unternehmen, wenn gesetzt"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht pauschal SUPER vergeben; minimale notwendige Rechte nutzen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Nummernserien einrichten",
+                    "process": "setup-number-series"
+                  },
+                  {
+                    "label": "Genehmigungen einrichten",
+                    "process": "approval-configure"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Business Central einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Administrator",
+      "knowledge": {
+        "lead": "Der Mandant ist für kontrollierte Nutzung vorbereitet. Jetzt können Stammdaten und die ersten Geschäftsprozesse folgen.",
+        "scope": "Gilt sinngemäß für BC online und neuere Versionen. Seitennamen, Assistenten und verfügbare Datenoptionen unterscheiden sich je nach Version, Lokalisierung und Hosting (online oder lokal). Die englischen Bezeichnungen in Klammern helfen bei der Suche in der Oberfläche.",
+        "sections": [
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sinnvolle nächste Schritte:"
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  },
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  },
+                  {
+                    "label": "Angebot bis Zahlung",
+                    "process": "sales-quote-to-cash"
+                  },
+                  {
+                    "label": "Direkte Verkaufsrechnung",
+                    "process": "sales-direct-invoice"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Einrichtung, Migration und Tests dokumentiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einrichtungscheckliste abnehmen"
+                  },
+                  {
+                    "text": "Stammdaten, Eröffnungsbestände und offene Posten abstimmen"
+                  },
+                  {
+                    "text": "Schnittstellen, Berichte, Belegausgabe und Jobwarteschlange prüfen"
+                  },
+                  {
+                    "text": "Produktivfreigabe dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Mandant fachlich zur weiteren Nutzung vorbereitet; Go-live erfordert separat vollständige Abnahme"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Test erfolgreich, Eröffnungswerte dennoch falsch",
+                    "cause": "Migration nicht Ende-zu-Ende abgestimmt",
+                    "solution": "Nebenbücher, Sachkonten und Datenquelle vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Produktivstart bei kritischen Abweichungen verschieben"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  },
+                  {
+                    "label": "Kreditor anlegen",
+                    "process": "master-data-vendor"
+                  },
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Business Central einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup"
+          },
+          {
+            "title": "Unternehmen anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company"
+          },
+          {
+            "title": "Firmendaten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information"
+          },
+          {
+            "title": "Berechtigungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,892 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-acquire",
+  "version": "1.0.0",
+  "title": "Anlagenanschaffung",
+  "summary": "Anlage erfassen und Anschaffungskosten aktivieren.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Anlage erfassen und Anschaffungskosten aktivieren.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Anlage erfassen und Anschaffungskosten aktivieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anschaffungsvorgang und aktivierungsfähige Kosten fachlich geklärt",
+                  "Anlageneinrichtung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beleg und Herkunft prüfen"
+                  },
+                  {
+                    "text": "Anlagenklasse und Bewertungszweck festlegen"
+                  },
+                  {
+                    "text": "Anschaffung von laufendem Aufwand unterscheiden"
+                  },
+                  {
+                    "text": "Anlagenbuchungsgruppen, AfA-Bücher und Nummernserien prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Geschäftsvorfall unterscheiden",
+                "columns": [
+                  "Art",
+                  "Prozess"
+                ],
+                "rows": [
+                  [
+                    "Anschaffung eines aktivierungsfähigen Gegenstands",
+                    "Anlage anlegen und Anschaffung buchen"
+                  ],
+                  [
+                    "Laufende Wartung",
+                    "Aufwand bzw. Anlagenwartungsprozess"
+                  ],
+                  [
+                    "Zusätzliche aktivierungsfähige Kosten",
+                    "Anschaffungskosten bestehender Anlage erhöhen"
+                  ],
+                  [
+                    "Reiner Standortwechsel",
+                    "Stammdaten bzw. Anlagenumbuchung prüfen"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Anlagenlebenszyklus",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Anlage anlegen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "AfA-Buch zuordnen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Zugang buchen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Abschreiben",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Abgang buchen",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anlagenerfassung vorbereitet; keine Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anlagenbuchungsgruppe fehlt",
+                    "cause": "Anlagenmodul noch nicht kontiert",
+                    "solution": "Konten für Anschaffung, Abschreibung und Abgang einrichten und testen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktivierungsentscheidung vor Buchung fachlich bestätigen lassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlagenkarte anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anlagenkarte anlegen",
+      "description": "Anlagenklasse, Beschreibung, Buchungsgruppe und Nutzungsdaten erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagen",
+      "document": "Anlagenkarte",
+      "effects": [
+        {
+          "text": "Anlagenstammsatz erstellt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Anlagenklasse, Beschreibung, Buchungsgruppe und Nutzungsdaten erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anlagenklasse, Unterklasse und Nummernserie verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagen öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Beschreibung, Klasse, Unterklasse, Standort, Serien- bzw. Inventarnummer und verantwortliche Person nach Bedarf hinterlegen"
+                  },
+                  {
+                    "text": "Dimensionen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anlagenstammsatz ohne Anschaffungswert"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anlage bereits vorhanden",
+                    "cause": "Doppelte Inventarnummer oder wiederholter Import",
+                    "solution": "Anlagenliste und Inventarnachweis durchsuchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestehende Anlage verwenden, wenn Vorgang tatsächlich nachträgliche Anschaffungskosten betrifft"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "AfA-Buch zuordnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "AfA-Buch zuordnen",
+      "description": "Abschreibungsmethode, Beginn, Dauer und Integration prüfen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagen-AfA-Bücher",
+      "document": "AfA-Buch",
+      "effects": [
+        {
+          "text": "Bewertungsregeln zugeordnet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abschreibungsmethode, Beginn, Dauer und Integration prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "AfA-Buch und Anlagenbuchungsgruppe definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenkarte öffnen"
+                  },
+                  {
+                    "text": "Anlagen-AfA-Buchzeile mit Buchcode und Anlagenbuchungsgruppe zuordnen"
+                  },
+                  {
+                    "text": "AfA-Methode, AfA-Startdatum, Nutzungsdauer bzw. Prozentsatz und Endwert prüfen"
+                  },
+                  {
+                    "text": "FiBu-Integration je Buchungsart im AfA-Buch kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Bewertungsbücher",
+                "columns": [
+                  "AfA-Buch",
+                  "Typischer Zweck"
+                ],
+                "rows": [
+                  [
+                    "Handelsbewertung",
+                    "Integrierte Finanzbuchhaltung gemäß Einrichtung"
+                  ],
+                  [
+                    "Steuerliche Bewertung",
+                    "Separates Bewertungsbuch, falls erforderlich"
+                  ],
+                  [
+                    "Interne Bewertung",
+                    "Kalkulatorischer Vergleich ohne notwendige FiBu-Integration"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die Integration wird je AfA-Buch und Buchungsart eingerichtet. Nicht integrierte Bücher erzeugen entsprechende Anlagenposten ohne parallele Sachbuchung."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bewertungsregel je AfA-Buch; noch keine Abschreibung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "AfA-Parameter unvollständig",
+                    "cause": "Methode oder Start-/Enddatum fehlen",
+                    "solution": "AfA-Buchzeile und Einrichtung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Mehrere Bewertungsbücher nicht ungeprüft gleichzeitig in dieselben FiBu-Konten integrieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anschaffungsbeleg erfassen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Anschaffungsbeleg erfassen",
+      "description": "Einkaufsrechnung mit Anlage als Zeilentyp oder geeignetes Anlagenbuchblatt erfassen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Einkaufsrechnung / Anlagenbuchblatt",
+      "document": "Anschaffung",
+      "effects": [
+        {
+          "text": "Ungebuchte Anschaffung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Einkaufsrechnung mit Anlage als Zeilentyp oder geeignetes Anlagenbuchblatt erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anlage angelegt",
+                  "Lieferantenbeleg oder genehmigte Umbuchung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsrechnung mit Zeilentyp Anlage und Anlagen-Nr. erstellen"
+                  },
+                  {
+                    "text": "zutreffendes AfA-Buch, Anlagenbuchungsdatum und Anschaffungskosten prüfen"
+                  },
+                  {
+                    "text": "alternativ Anlage über Aktion Anschaffen (Acquire) oder Anlagen-FiBu-Buchblatt für integrierte Anschaffung erfassen"
+                  },
+                  {
+                    "text": "nicht integriertes Buch über Anlagen-Buchblatt bedienen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Zugangsvorgang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anschaffungskosten bereits verbucht",
+                    "cause": "Eingangsrechnung und Buchblatt doppelt vorbereitet",
+                    "solution": "Anlagenposten und offene Einkaufsbelege prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur einen primären Buchungsweg für denselben Zugang wählen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anschaffung buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Anschaffung buchen",
+      "description": "Erfasste Anschaffungskosten buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsrechnung / Anlagen-Fibu Buch.-Blatt",
+      "document": "Anlagenposten und ggf. Sachposten",
+      "effects": [
+        {
+          "text": "Anschaffungswert aktiviert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Erfasste Anschaffungskosten buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anschaffungsbeleg geprüft",
+                  "Kontierung und Buchungszeitraum zulässig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsvorschau sofern verfügbar prüfen"
+                  },
+                  {
+                    "text": "Einkaufsrechnung bzw. passendes Anlagenbuchblatt buchen"
+                  },
+                  {
+                    "text": "Anschaffungskosten und AfA-Buch in Anlagenposten prüfen"
+                  },
+                  {
+                    "text": "bei integriertem Buch Sachposten und ggf. Kreditorenposten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: Maschinenanschaffung 12.000 € netto",
+                "condition": "Vereinfachte integrierte Einkaufsrechnung mit 19 % Vorsteuer und vollständigem Vorsteuerabzug, ohne weitere Nebenkosten.",
+                "lines": [
+                  {
+                    "account": "Maschinen / Anlagenvermögen",
+                    "debit": "12.000 €"
+                  },
+                  {
+                    "account": "Vorsteuer",
+                    "debit": "2.280 €"
+                  },
+                  {
+                    "account": "Verbindlichkeiten",
+                    "credit": "14.280 €"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die Anlagenposten dokumentieren 12.000 € Anschaffungskosten im betroffenen AfA-Buch."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anlagenzugang im Nebenbuch; bei integrierter Rechnung Anlagevermögen, ggf. Vorsteuer und Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung scheitert",
+                    "cause": "AfA-Buch, Anschaffungskostenkonto oder Gegenkonto fehlt",
+                    "solution": "Anlagenbuchungsgruppe und Buchungsintegration prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhafte Anschaffung über zum Ursprungsbeleg passenden Korrekturprozess bzw. zulässige Funktion Anlagenposten stornieren berichtigen; keine doppelte Kreditorenkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zugang vollständig gebucht und geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenstatistik, Anschaffungskosten, Buchwert und Dimensionen abgleichen"
+                  },
+                  {
+                    "text": "Anlagenverzeichnis aktualisieren"
+                  },
+                  {
+                    "text": "AfA-Start und nächsten Berechnungstermin prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anlage für Abschreibung bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchwert null trotz Rechnung",
+                    "cause": "Falsches AfA-Buch oder ungeeigneter Rechnungszeilentyp",
+                    "solution": "Anlagenposten und Sachposten nach Belegnummer prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlbuchung nachvollziehbar korrigieren statt Zugang erneut blind buchen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abschreibung berechnen und buchen",
+                    "process": "fixed-assets-depreciation"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Anlagen anschaffen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire"
+          },
+          {
+            "title": "Anlagenverwaltung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage"
+          },
+          {
+            "title": "Anlagenbuchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

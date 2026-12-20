@@ -1,0 +1,737 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-count",
+  "version": "1.0.0",
+  "title": "Inventur",
+  "summary": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+      "actor": "Lagerverantwortlicher",
+      "prerequisites": [
+        "Beispiel für Lagerort ohne gesteuerte Einlagerung und Kommissionierung."
+      ],
+      "notes": [
+        "Erweiterte Lagerorte erfordern Lagerinventur und Synchronisation der Lager-/Artikelposten."
+      ],
+      "knowledge": {
+        "lead": "Physisch gezählte Bestände mit Systembestand abstimmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zählstichtag, Lagerbereiche und Verantwortliche festgelegt",
+                  "Buchblattname vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerortkonfiguration prüfen"
+                  },
+                  {
+                    "text": "Für einfaches Lager Inventur Buch.-Blatt wählen"
+                  },
+                  {
+                    "text": "Bei gesteuerter Einlagerung/Kommissionierung Lagerinventur und Bestandsabgleich einplanen"
+                  },
+                  {
+                    "text": "Bewegungen während Zählung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zählumfang definiert, keine Bestandskorrektur"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelt erfasste Zählbereiche",
+                    "cause": "Unklare Lagerort-/Lagerplatzabgrenzung",
+                    "solution": "Zähllisten nach Bereichen aufteilen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Buchung Zählumfang korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Sollbestand berechnen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Sollbestand berechnen",
+      "description": "Artikel und Lagerorte für Inventur auswählen und erwartete Mengen berechnen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Inventurzeilen",
+      "effects": [
+        {
+          "text": "Sollmengen erfasst"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel und Lagerorte für Inventur auswählen und erwartete Mengen berechnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Inventur Buch.-Blatt und zulässiges Datum",
+                  "Artikelbestand vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Inventur Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Lagerbestand berechnen (Calculate Inventory) ausführen"
+                  },
+                  {
+                    "text": "Artikel-, Lagerort- und ggf. Lagerplatzfilter prüfen"
+                  },
+                  {
+                    "text": "Berechnete Mengen als Ausgangsbasis sichern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sollmenge je Zeile ermittelt; keine Artikelbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel fehlt in Liste",
+                    "cause": "Filter oder Nullbestandseinstellung schließt Artikel aus",
+                    "solution": "Berechnung mit passenden Filtern und Nullbestandsoption wiederholen, bevor gezählt wird",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht nachträglich den Sollbestand überschreiben, um Differenzen zu verbergen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Istbestand zählen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Istbestand zählen",
+      "description": "Tatsächlich vorhandene Mengen erfassen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Zählmengen",
+      "effects": [
+        {
+          "text": "Abweichungen sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächlich vorhandene Mengen erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zähllisten mit Artikel, Einheit, Variante und Lagerplatz",
+                  "Bewegungen kontrolliert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ware tatsächlich zählen"
+                  },
+                  {
+                    "text": "Menge (Inventur) eintragen, auch 0 bei leerem Platz"
+                  },
+                  {
+                    "text": "Bei Tracking Nummern gemäß Zählung erfassen"
+                  },
+                  {
+                    "text": "Abweichende Einheiten in Basiseinheit umrechnen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Differenz aus Ist minus Soll berechnet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zahl ungewöhnlich hoch",
+                    "cause": "Verpackungseinheit oder Doppelzählung",
+                    "solution": "Zahl, Einheit und Zählbereich gegenprüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Istmenge anhand erneuter Zählung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Differenzen prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Differenzen prüfen",
+      "description": "Zählergebnis und Einheiten plausibilisieren, ggf. erneut zählen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Inventurdifferenzen",
+      "effects": [
+        {
+          "text": "Freigegebene Korrekturmengen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zählergebnis und Einheiten plausibilisieren, ggf. erneut zählen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vollständige Zählergebnisse",
+                  "Belege um Stichtag verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Soll und Ist vergleichen"
+                  },
+                  {
+                    "text": "Große Abweichungen nachzählen"
+                  },
+                  {
+                    "text": "Noch nicht gebuchte Lieferungen und Eingänge klären"
+                  },
+                  {
+                    "text": "Differenzgrund und Freigabe dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Differenz ermitteln",
+                "columns": [
+                  "Artikel",
+                  "Soll",
+                  "Ist",
+                  "Differenz"
+                ],
+                "rows": [
+                  [
+                    "A",
+                    "100",
+                    "96",
+                    "−4"
+                  ],
+                  [
+                    "B",
+                    "25",
+                    "28",
+                    "+3"
+                  ],
+                  [
+                    "C",
+                    "12",
+                    "12",
+                    "0"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die Inventur passt den Bestand um die Differenz an, nicht um die gesamte gezählte Menge."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur begründete Differenzen bleiben bestehen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Sollbestand hat sich seit Zählbeginn verändert",
+                    "cause": "Parallele Lagerbewegungen",
+                    "solution": "Belegstichtag und Bewegungen rekonstruieren; Zählung bei Bedarf kontrolliert neu durchführen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Differenzbuchung für noch zu buchenden Originalbeleg"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Inventur buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Inventur buchen",
+      "description": "Positive bzw. negative Differenzen buchen.",
+      "actor": "Business Central",
+      "bcPage": "Inventur Buch.-Blatt",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Systembestand angepasst"
+        }
+      ],
+      "knowledge": {
+        "lead": "Positive bzw. negative Differenzen buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zählung freigegeben",
+                  "Artikelverfolgung, Kosten und Kontierung geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsdatum und Belegnummer prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau sofern verfügbar"
+                  },
+                  {
+                    "text": "Inventur buchen"
+                  },
+                  {
+                    "text": "Artikelposten und Inventurposten kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Mehr- oder Minderbestand durch Artikelposten; Wertposten und ggf. Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Negative Bestandsbuchung nicht möglich",
+                    "cause": "Fehlender Bestand, falsche Charge oder Lageranforderung",
+                    "solution": "Bestand je Variante, Nummer und Ort sowie Lagerortkonfiguration prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei gebuchtem Fehler dokumentierte Gegenkorrektur; in erweitertem Lager auch Lagerposten abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Inventur gebucht und geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelbestand mit Zählprotokoll vergleichen"
+                  },
+                  {
+                    "text": "Inventurposten und Wertposten prüfen"
+                  },
+                  {
+                    "text": "Kostenregulierung und Lagerwertabstimmung mit FiBu vornehmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Inventur abgeschlossen; Differenzen nachvollziehbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerposten und Artikelposten weichen ab",
+                    "cause": "Lagerkorrektur noch nicht in Artikelbestand übernommen",
+                    "solution": "Bei erweitertem Lager Lagerausgleich berechnen und Artikelbuchblatt nach Prüfung buchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kein direkter Eingriff in gebuchte Posten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

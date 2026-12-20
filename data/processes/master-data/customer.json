@@ -1,0 +1,816 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-customer",
+  "version": "1.0.0",
+  "title": "Debitor anlegen",
+  "summary": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Kundenstammdaten für Verkaufsprozesse vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kundenanlage freigegeben",
+                  "Nummernserie und Dublettenprüfung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitoren- und Kontaktliste durchsuchen"
+                  },
+                  {
+                    "text": "Firma, Rechnungsempfänger und Lieferempfänger unterscheiden"
+                  },
+                  {
+                    "text": "Kundenklassifikation und geeignete Vorlage bestimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kundenanlage vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelter Debitor",
+                    "cause": "Kontakt und bestehender Debitor nicht abgeglichen",
+                    "solution": "Name, Adresse und vorhandene Geschäftsbeziehung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestehenden Debitor verknüpfen und ergänzen statt neu anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kundenkarte anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Kundenkarte anlegen",
+      "description": "Debitor ggf. anhand einer Vorlage erstellen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitoren",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Debitorennummer vergeben"
+        }
+      ],
+      "knowledge": {
+        "lead": "Debitor ggf. anhand einer Vorlage erstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitorennummernserie und Vorlagen verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitoren (Customers) öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "passende Vorlage verwenden"
+                  },
+                  {
+                    "text": "Nummer, Name und Suchname prüfen"
+                  },
+                  {
+                    "text": "ggf. Kontakt verknüpfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Debitorenstamm ohne Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Nummernserie gefunden",
+                    "cause": "Feld Debitorennummern in Verkaufseinrichtung fehlt",
+                    "solution": "Zugewiesene Serie und Gültigkeit prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Nummer aus bereits belegtem Nummernkreis wiederverwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Geschäftsdaten erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäftsdaten erfassen",
+      "description": "Name, Rechnungs- und Lieferadresse, Kontakte und ggf. USt-IdNr. erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitorenkarte",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Belegdaten verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Name, Rechnungs- und Lieferadresse, Kontakte und ggf. USt-IdNr. erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor und bestätigte Geschäftsdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Rechnungsanschrift, Land, Ansprechpartner, E-Mail und erforderliche steuerliche Identifikation pflegen"
+                  },
+                  {
+                    "text": "ggf. separate Lieferadressen (Ship-to Addresses) und Rechnung-an-Debitor hinterlegen"
+                  },
+                  {
+                    "text": "Belegversand und Sprache prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Adressen im Verkauf",
+                "columns": [
+                  "Bezug",
+                  "Verwendung"
+                ],
+                "rows": [
+                  [
+                    "Verkauf-an",
+                    "Geschäftspartner, der bestellt"
+                  ],
+                  [
+                    "Rechnung-an",
+                    "Debitor, der die Rechnung erhält"
+                  ],
+                  [
+                    "Lieferadresse",
+                    "Ort, an den geliefert wird"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geschäfts- und Adressvorgaben bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung geht an falschen Empfänger",
+                    "cause": "Rechnung-an-Debitor oder Belegversandprofil falsch",
+                    "solution": "Verkauf-an, Rechnung-an und Lieferadresse unterscheiden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Beleg berichtigen; versandte oder gebuchte Rechnung nach geltendem Korrekturverfahren behandeln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zahlung und Kontierung pflegen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Zahlung und Kontierung pflegen",
+      "description": "Zahlungsbedingungen, Währung, Preisregeln, Buchungsgruppen und Dimensionen setzen.",
+      "actor": "Vertrieb",
+      "bcPage": "Debitorenkarte",
+      "document": "Debitor",
+      "effects": [
+        {
+          "text": "Vorgaben für Verkauf und Buchung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zahlungsbedingungen, Währung, Preisregeln, Buchungsgruppen und Dimensionen setzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontierung und Vertriebsbedingungen freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsbedingungen, Zahlungsform, Währung, Kreditlimit und ggf. Preise/Rabatte pflegen"
+                  },
+                  {
+                    "text": "Debitorenbuchungsgruppe, Geschäftsbuchungsgruppe und MwSt.-Geschäftsbuchungsgruppe auswählen"
+                  },
+                  {
+                    "text": "Standarddimensionen und Wertbuchungsregeln setzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispielhafte Kundenkonditionen",
+                "columns": [
+                  "Merkmal",
+                  "Wert"
+                ],
+                "rows": [
+                  [
+                    "Zahlungsziel",
+                    "30 Tage netto"
+                  ],
+                  [
+                    "Kreditlimit",
+                    "10.000 €"
+                  ],
+                  [
+                    "Währung",
+                    "EUR (lokale Währung hier angenommen)"
+                  ],
+                  [
+                    "Debitorengruppe",
+                    "INLAND"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Ein Kreditlimit kann nach Einrichtung Warnungen beeinflussen, ist aber keine Garantie für einen automatischen Buchungsstopp. Zahlungsbedingungen werden auf den Beleg übernommen; das tatsächliche Fälligkeitsdatum hängt von den Belegdaten ab."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forderungs-, Preis-, Zahlungs- und Klassifikationsvorgaben für Belege"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falscher Preis oder fehlende MwSt.-Matrix",
+                    "cause": "Unpassende Preisgruppe, Gültigkeit oder Buchungsgruppen",
+                    "solution": "Preisfindung, Belegdatum, Währung und Gruppen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditlimitwarnung nicht unbegründet umgehen; gebuchte Abweichung über zulässige Korrektur behandeln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Testbeleg prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Testbeleg prüfen",
+      "description": "Angebot anlegen und übernommene Daten kontrollieren.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsangebote",
+      "document": "Testangebot",
+      "effects": [
+        {
+          "text": "Debitor für Verkauf vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Angebot anlegen und übernommene Daten kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Artikel und Testmandant vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufsangebot erstellen"
+                  },
+                  {
+                    "text": "Debitor wählen"
+                  },
+                  {
+                    "text": "Adressen, Währung, Zahlungsziel, Preis, Rabatt, Gruppen und Dimensionen kontrollieren"
+                  },
+                  {
+                    "text": "bei Bedarf Folgeauftrag in Testumgebung und Buchungsvorschau einer Rechnung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammwirkung im Verkauf geprüft; Angebot erzeugt keine Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Daten auf Angebot trotz geändertem Stammsatz",
+                    "cause": "Beleg enthält ältere übernommene Werte",
+                    "solution": "Belegkopf und Zeilen explizit prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offenen Beleg aktualisieren oder neu erstellen; vorhandene Konditionen und Zeilen beachten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Stammdaten und Tests freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitor für Verkauf nutzen"
+                  },
+                  {
+                    "text": "ggf. offene Forderungen aus Altsystem abgestimmt übernehmen"
+                  },
+                  {
+                    "text": "Kreditlimit, Sperren und Zahlungskonditionen laufend pflegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Debitor für Verkaufsprozesse bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Saldo oder Mahnstatus unerwartet",
+                    "cause": "Offene Posten oder Fälligkeiten fehlerhaft übernommen",
+                    "solution": "Debitorenposten, Fälligkeit und FiBu abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kein manuelles Nullstellen des Sammelkontos; Korrekturen im Debitorennebenbuch nachvollziehbar erfassen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vom Angebot zur Zahlung",
+                    "process": "sales-quote-to-cash"
+                  },
+                  {
+                    "label": "Debitorenzahlung",
+                    "process": "finance-customer-payment"
+                  },
+                  {
+                    "label": "Kontakt anlegen",
+                    "process": "crm-contact"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitoren anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Dimensionen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

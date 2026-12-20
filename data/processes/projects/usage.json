@@ -1,0 +1,880 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-usage",
+  "version": "1.0.0",
+  "title": "Projektverbrauch und Zeit",
+  "summary": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+      "actor": "Projektmitarbeiter",
+      "knowledge": {
+        "lead": "Tatsächliche Arbeitszeit und Materialverbrauch einem Projekt zuordnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offenes Projekt mit Buchungsaufgabe",
+                  "Ressourcen-/Artikelstamm und Buchblatt eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erfassungsweg festlegen: direkte Projektbuchblattzeile, Arbeitszeittabelle oder Übernahme aus Planungszeilen"
+                  },
+                  {
+                    "text": "bei projektspezifischem Einkauf bzw. Lagerhandling ursprünglichen Belegprozess beachten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Leistungserfassung vorbereitet; keine Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelte Erfassung droht",
+                    "cause": "Zeit oder Material bereits über anderen Beleg erfasst",
+                    "solution": "Projektposten und offene Zeilen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Tatsächlichen Verbrauch nicht zusätzlich aus Budget übernehmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Leistung erfassen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Leistung erfassen",
+      "description": "Projekt, Aufgabe, Ressource bzw. Artikel und Istmenge erfassen.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projekt Buch.-Blatt / Arbeitszeittabellen",
+      "document": "Verbrauchs- oder Zeitzeile",
+      "effects": [
+        {
+          "text": "Istleistung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Projekt, Aufgabe, Ressource bzw. Artikel und Istmenge erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projekt, Aufgabe und bestätigte Leistungsdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projekt Buch.-Blatt öffnen und passenden Buchblattnamen wählen"
+                  },
+                  {
+                    "text": "Projekt- und Aufgaben-Nr., Typ Ressource/Artikel/Sachkonto, Nummer, Menge, Datum und Belegnummer erfassen"
+                  },
+                  {
+                    "text": "bei Arbeitszeittabelle Projektaufgabe und Stunden je Tag erfassen und einreichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Erfassungswege",
+                "columns": [
+                  "Art",
+                  "Erfassungsweg"
+                ],
+                "rows": [
+                  [
+                    "Mitarbeiterstunden",
+                    "Arbeitszeittabelle oder Projektbuchblatt"
+                  ],
+                  [
+                    "Entnommene Artikel",
+                    "Projektbuchblatt bzw. passender Lagerbeleg"
+                  ],
+                  [
+                    "Projektbezogener Einkauf",
+                    "Einkaufsbeleg mit Projektbezug"
+                  ],
+                  [
+                    "Aufwandssachkonto",
+                    "Projektbuchblatt, wenn fachlich passend"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Istleistung bzw. eingereichte Zeitdaten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Projektaufgabe fehlt",
+                    "cause": "Falsches Projekt oder kein Aufgabentyp Buchung",
+                    "solution": "Aufgabenliste und Status prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen berichtigen; Zeitdaten vor Genehmigung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zeit und Verbrauch prüfen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zeit und Verbrauch prüfen",
+      "description": "Zeiten bestätigen und Buchblattzeilen ggf. aus genehmigten Zeitdaten übernehmen.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projekt Buch.-Blatt",
+      "document": "Buchblattzeilen",
+      "effects": [
+        {
+          "text": "Buchungsreife Leistungen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zeiten bestätigen und Buchblattzeilen ggf. aus genehmigten Zeitdaten übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Arbeitszeiten eingereicht oder direkter Verbrauch erfasst"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vorgesetzter prüft und genehmigt Zeitdaten"
+                  },
+                  {
+                    "text": "im Projektbuchblatt Zeilen aus Arbeitszeittabellen vorschlagen (Suggest Lines from Time Sheets) ausführen"
+                  },
+                  {
+                    "text": "Stunden, Arbeitsart, Kosten und ggf. fakturierbaren Anteil prüfen"
+                  },
+                  {
+                    "text": "Teilmengen und bereits übernommene Zeilen abgleichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Arbeitszeiterfassung",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Stunden erfassen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Einreichen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Genehmigen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Ins Projektbuchblatt übernehmen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Buchen",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchungsreife Zeilen; Genehmigung allein erzeugt keine Projektposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Genehmigte Stunden fehlen im Buchblatt",
+                    "cause": "Filter, Ressource oder schon gebuchte Stunden",
+                    "solution": "Arbeitszeittabelle, Datum und verbleibende Stunden kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur tatsächlich bestätigte Mengen buchen; nicht genehmigte Zeit zurückgeben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projektverbrauch buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Projektverbrauch buchen",
+      "description": "Geprüfte Leistungen und Artikelverbrauch buchen.",
+      "actor": "Business Central",
+      "bcPage": "Projekt Buch.-Blatt",
+      "document": "Projektposten / ggf. Artikelposten",
+      "effects": [
+        {
+          "text": "Istkosten und Projektverbrauch aktualisiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Geprüfte Leistungen und Artikelverbrauch buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte Istmengen",
+                  "zulässiges Datum und Kontierung",
+                  "Tracking falls erforderlich"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektbuchblatt mit Projektaufgabe, Zeilentyp und Kosten prüfen"
+                  },
+                  {
+                    "text": "Artikel-Lagerort, verfügbare Menge und Verfolgungsnummern kontrollieren"
+                  },
+                  {
+                    "text": "ggf. erforderlichen Lagerbelegprozess verwenden"
+                  },
+                  {
+                    "text": "Buchen"
+                  },
+                  {
+                    "text": "Projektposten kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektverbrauchsposten; Ressourcenposten bei Ressourcen und Artikel-/Wertposten bei Artikeln; FiBu-Wirkung abhängig von Typ, Einrichtung und Kostenbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nicht genügend Artikelbestand oder Buchungsgruppe fehlt",
+                    "cause": "Falscher Lagerort/Tracking oder unvollständige Kontierung",
+                    "solution": "Bestand, Lagerhandling und Buchungsgruppen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhaften gebuchten Verbrauch mit dokumentierter projektbezogener Gegenbuchung bzw. zulässigem Korrekturverfahren berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Budget vergleichen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Budget vergleichen",
+      "description": "Gebuchte Projektposten gegen Planungszeilen auswerten.",
+      "actor": "Projektmitarbeiter",
+      "bcPage": "Projektstatistik",
+      "document": "Soll-Ist-Vergleich",
+      "effects": [
+        {
+          "text": "Budgetabweichungen sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gebuchte Projektposten gegen Planungszeilen auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Projektposten und Kostenbudget vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektstatistik und Aufgaben öffnen"
+                  },
+                  {
+                    "text": "gebuchten Verbrauch, Kostenbudget, fakturierbare Beträge und bereits fakturierten Umsatz separat vergleichen"
+                  },
+                  {
+                    "text": "verbleibende Kosten und erwartete Marge bewerten"
+                  },
+                  {
+                    "text": "bei Periodenabschluss WIP berechnen und separat in FiBu buchen, sofern vorgesehen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Budgetkontrolle",
+                "columns": [
+                  "Position",
+                  "Budget",
+                  "Ist",
+                  "Abweichung Ist − Budget"
+                ],
+                "rows": [
+                  [
+                    "Beraterstunden",
+                    "40 Std.",
+                    "45 Std.",
+                    "+5 Std."
+                  ],
+                  [
+                    "Personalkosten",
+                    "2.400 €",
+                    "2.700 €",
+                    "+300 €"
+                  ],
+                  [
+                    "Materialkosten",
+                    "600 €",
+                    "500 €",
+                    "−100 €"
+                  ],
+                  [
+                    "Gesamtkosten",
+                    "3.000 €",
+                    "3.200 €",
+                    "+200 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Bei einem Festpreis von 5.000 € und keinen weiteren Kosten sinkt die erwartete Marge bei vollständiger Leistung von 2.000 € auf 1.800 €. Für laufende Projekte zusätzlich Restkosten schätzen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Soll-Ist-Analyse; WIP-Berechnung allein erzeugt keine Sachposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Marge scheinbar zu niedrig",
+                    "cause": "Umsatz noch nicht fakturiert oder Kosten doppelt erfasst",
+                    "solution": "Plan, Istkosten und Fakturierung getrennt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Budget nicht nachträglich ohne Änderungsnachweis an Istkosten angleichen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektmitarbeiter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Leistungen und Materialverbrauch gebucht und geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektposten je Aufgabe kontrollieren"
+                  },
+                  {
+                    "text": "Zeitdaten nach vollständiger Buchung ggf. archivieren"
+                  },
+                  {
+                    "text": "offene Leistungen zur Fakturierung übergeben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verbrauchserfassung abgeschlossen; Projekt kann weiter offen sein"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Reststunden erneut vorgeschlagen",
+                    "cause": "Nur Teilmenge gebucht",
+                    "solution": "Gebuchte und verbleibende Zeitmenge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zweite Buchung für bereits verbuchte Stunden"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projekt fakturieren",
+                    "process": "projects-invoice"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektverbrauch erfassen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage"
+          },
+          {
+            "title": "Arbeitszeittabellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets"
+          },
+          {
+            "title": "Projektfortschritt und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

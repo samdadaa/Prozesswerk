@@ -1,0 +1,609 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-order-planning",
+  "version": "1.0.0",
+  "title": "Auftragsbezogene Planung",
+  "summary": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+      "actor": "Produktionsplaner",
+      "knowledge": {
+        "lead": "Fehlende Versorgung für konkrete Aufträge ermitteln.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Konkrete Verkaufs- oder Fertigungsbedarfe vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auftragsplanung (Order Planning) öffnen"
+                  },
+                  {
+                    "text": "auftragsbezogene statt umfassende Lagerplanung wählen"
+                  },
+                  {
+                    "text": "aktuelle Bedarfe sicherstellen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftragsbezogene Beschaffung vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kein offener Bedarf",
+                    "cause": "Alles bereits gedeckt oder falscher Filter",
+                    "solution": "Quellbelege und Planansicht prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für übergreifende Prognosebedarfe MRP nutzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftragsbedarf anzeigen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Auftragsbezogene Planung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
+          },
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Auftragsbedarf anzeigen",
+      "description": "Bedarfe aus Verkäufen oder Komponenten im Auftragsplan anzeigen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Bedarfszeilen",
+      "effects": [
+        {
+          "text": "Ungedeckte Mengen sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bedarfe aus Verkäufen oder Komponenten im Auftragsplan anzeigen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Aufträge und Bestandsinformationen aktuell"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Plan berechnen (Calculate Plan) ausführen"
+                  },
+                  {
+                    "text": "Bedarfstyp und Auftragszeilen anzeigen"
+                  },
+                  {
+                    "text": "Fehlmengen und Bedarfsdatum prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unterdeckungen je Auftrag sichtbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zeile fehlt",
+                    "cause": "Geplanter Zugang oder Bestand deckt Bedarf",
+                    "solution": "Bestand, Bedarf und Versorgung nach Ereignis prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine künstliche Unterdeckung erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Versorgung bestimmen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Auftragsbezogene Planung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
+          },
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Versorgung bestimmen",
+      "description": "Beschaffungsmethode, Lagerort, verfügbare Menge und Termin prüfen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Planungszeilen",
+      "effects": [
+        {
+          "text": "Konkrete Versorgung vorgeschlagen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beschaffungsmethode, Lagerort, verfügbare Menge und Termin prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Unterdeckungszeilen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vorgeschlagene Beschaffungsmethode und Versorgungsdatum überprüfen"
+                  },
+                  {
+                    "text": "Kreditor oder Lieferlagerort je Methode wählen"
+                  },
+                  {
+                    "text": "bei Fertigung/Montage Stücklisten und Kapazitäten beachten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Verkaufsauftrag",
+                "columns": [
+                  "Position",
+                  "Stück"
+                ],
+                "rows": [
+                  [
+                    "Kundenbedarf",
+                    "12"
+                  ],
+                  [
+                    "Verfügbar zum Liefertermin",
+                    "5"
+                  ],
+                  [
+                    "Noch zu versorgen",
+                    "7"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die tatsächliche Planung berücksichtigt weitere Bedarfe, Zugänge und terminierten Bestand."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Konkrete Versorgung je Auftragsbedarf bestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Termin nicht erreichbar",
+                    "cause": "Vorlaufzeit oder Bestand unzureichend",
+                    "solution": "Liefertermin mit Vertrieb und Beschaffung abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftragsbedarf und Versorgung konsistent ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Versorgungsauftrag erstellen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Auftragsbezogene Planung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
+          },
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Versorgungsauftrag erstellen",
+      "description": "Passende Beschaffung aus ausgewählten Vorschlagszeilen erzeugen.",
+      "actor": "Produktionsplaner",
+      "bcPage": "Auftragsplanung",
+      "document": "Einkaufs- / Fertigungs- / Montage- / Umlagerungsauftrag",
+      "effects": [
+        {
+          "text": "Bedarf kann durch neuen Auftrag gedeckt werden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Passende Beschaffung aus ausgewählten Vorschlagszeilen erzeugen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte Planungslinien",
+                  "Nummernserien und Stammdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aufträge erstellen (Make Orders) wählen"
+                  },
+                  {
+                    "text": "gewünschte Zeilen in Versorgung übernehmen"
+                  },
+                  {
+                    "text": "erzeugte Einkaufs-, Fertigungs-, Montage- oder Umlagerungsaufträge prüfen, soweit die Methode unterstützt wird"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Versorgungsbeleg erzeugt, normalerweise noch keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag fehlt",
+                    "cause": "Selektions- oder Einrichtungsfehler",
+                    "solution": "Auswahl und erzeugte Belege kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bereits erzeugte Versorgung nicht doppelt anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Auftragsbezogene Planung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
+          },
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktionsplaner",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Versorgungsbeleg vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Termin und Bedarfskopplung prüfen"
+                  },
+                  {
+                    "text": "Aufgaben an Einkauf, Lager oder Produktion übergeben"
+                  },
+                  {
+                    "text": "Restbedarf kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Konkreter Auftrag versorgt oder geplant"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Versorgung nicht rechtzeitig",
+                    "cause": "Plantermin liegt nach Bedarfsdatum",
+                    "solution": "Terminabweichung klären und neu disponieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Versorgung kontrolliert umplanen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Auftragsbezogene Planung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
+          },
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

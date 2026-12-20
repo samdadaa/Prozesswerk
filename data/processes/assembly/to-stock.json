@@ -1,0 +1,805 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-to-stock",
+  "version": "1.0.0",
+  "title": "Montage für Lager",
+  "summary": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+      "actor": "Montage",
+      "knowledge": {
+        "lead": "Komponenten in ein auf Lager verfügbares Erzeugnis umwandeln.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montageartikel mit Stückliste",
+                  "Lagerbedarf bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerbestand und Bedarf prüfen"
+                  },
+                  {
+                    "text": "Lagermontage als unabhängige Versorgung vorbereiten"
+                  },
+                  {
+                    "text": "ggf. Planungsvorschlag übernehmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Montagebedarf festgelegt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel wird nur für Kundenauftrag montiert",
+                    "cause": "Montageart oder Bedarfskonzept anders",
+                    "solution": "Auftragsmontage prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine doppelte Versorgung durch manuelle und geplante Montage"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montageauftrag anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Montageauftrag anlegen",
+      "description": "Montageartikel, Menge und Lagerort erfassen; Komponenten übernehmen.",
+      "actor": "Montage",
+      "bcPage": "Montageaufträge",
+      "document": "Montageauftrag",
+      "effects": [
+        {
+          "text": "Komponentenbedarf erzeugt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Montageartikel, Menge und Lagerort erfassen; Komponenten übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montagestückliste und Nummernserie eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Montageaufträge öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Artikel, Menge, Fälligkeit und Lagerort erfassen"
+                  },
+                  {
+                    "text": "Komponenten- und Ressourcenzeilen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Montageauftrag"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Komponentenmengen",
+                    "cause": "Menge pro oder Einheit falsch",
+                    "solution": "Stückliste und Auftragsmenge kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Auftragszeilen korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Komponenten bereitstellen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Komponenten bereitstellen",
+      "description": "Bestand und ggf. Lagerhandling prüfen.",
+      "actor": "Montage",
+      "bcPage": "Montageauftrag",
+      "document": "Montagezeilen",
+      "effects": [
+        {
+          "text": "Material verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bestand und ggf. Lagerhandling prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montageauftrag vorhanden",
+                  "Komponenten physisch verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verfügbarkeit am Lagerort prüfen"
+                  },
+                  {
+                    "text": "ggf. zugelassene Ersatzkomponente wählen"
+                  },
+                  {
+                    "text": "erforderlichen Lager-/Bewegungsprozess ausführen"
+                  },
+                  {
+                    "text": "Tracking kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Material bereit, noch kein gebuchter Verbrauch"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Fehlbestand",
+                    "cause": "Reservierungen oder Bestand am falschen Ort",
+                    "solution": "Verfügbarkeit und offene Lageraktivitäten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlende Komponenten beschaffen, nicht fiktiv buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montage buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Montage buchen",
+      "description": "Verbrauch und Montageausbringung gemeinsam buchen.",
+      "actor": "Business Central",
+      "bcPage": "Montageauftrag",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Komponentenbestand sinkt; Montageartikelbestand steigt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verbrauch und Montageausbringung gemeinsam buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montage ausgeführt",
+                  "tatsächliche Menge bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu montieren (Quantity to Assemble) setzen"
+                  },
+                  {
+                    "text": "tatsächliche Menge zu verbrauchen für Artikel-/Ressourcenzeilen prüfen"
+                  },
+                  {
+                    "text": "Tracking ergänzen"
+                  },
+                  {
+                    "text": "Buchen wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Montage von 5 Geschenksets",
+                "columns": [
+                  "Artikel",
+                  "Vorher",
+                  "Bewegung",
+                  "Nachher"
+                ],
+                "rows": [
+                  [
+                    "Tasse",
+                    "20",
+                    "−5",
+                    "15"
+                  ],
+                  [
+                    "Kaffee",
+                    "40",
+                    "−10",
+                    "30"
+                  ],
+                  [
+                    "Karton",
+                    "20",
+                    "−5",
+                    "15"
+                  ],
+                  [
+                    "Geschenkset",
+                    "0",
+                    "+5",
+                    "5"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Montagebuchung",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Komponentenverbrauch",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Montageausbringung",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Fertigbestand",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Komponentenabgang, Montageausbringung und Wertposten; Ressourcenverbrauch soweit relevant"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Teilmenge stimmt nicht mit Verbrauch überein",
+                    "cause": "Automatisch vorgeschlagene Menge nicht angepasst",
+                    "solution": "Istverbrauch und Gutmenge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Montage über Undo Assembly Posting rückgängig machen, wenn Voraussetzungen erfüllt"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Ergebnis prüfen",
+      "description": "Artikel- und Wertposten kontrollieren.",
+      "actor": "Montage",
+      "bcPage": "Artikelposten",
+      "document": "Gebuchte Montage",
+      "effects": [
+        {
+          "text": "Montagekosten nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel- und Wertposten kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montage gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelposten nach Montagebeleg filtern"
+                  },
+                  {
+                    "text": "Montageverbrauch und Montageausbringung prüfen"
+                  },
+                  {
+                    "text": "Wertposten und ggf. Ressourcenposten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fertigartikelbestand verfügbar; Kosten übernommen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kosten unplausibel",
+                    "cause": "Einstandskosten oder Ressourcenmengen fehlerhaft",
+                    "solution": "Wertposten und Kostenregulierung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei Mengenfehler zulässige Montage-Rücknahme statt unabhängiger Korrektur verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Montage",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montagebestand abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Restmontagemenge und offene Aufträge prüfen"
+                  },
+                  {
+                    "text": "Fertigartikel für Verkauf oder weitere Montage bereitstellen"
+                  },
+                  {
+                    "text": "Kostenabstimmung abschließen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lagerfertigartikel steht zur Verfügung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ausbringung bereits reserviert",
+                    "cause": "Andere Bedarfe haben Vorrang",
+                    "solution": "Reservierungen und freie Verfügbarkeit prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine erneute Montage für bereits vorhandenen Bestand"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Montagearten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock"
+          },
+          {
+            "title": "Montageaufträge buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items"
+          },
+          {
+            "title": "Montagebuchung rückgängig machen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

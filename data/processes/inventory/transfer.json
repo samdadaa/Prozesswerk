@@ -1,0 +1,789 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-transfer",
+  "version": "1.0.0",
+  "title": "Umlagerung",
+  "summary": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+      "actor": "Lagerverantwortlicher",
+      "prerequisites": [
+        "Lagerorte und Transitlager eingerichtet."
+      ],
+      "notes": [
+        "Direktumlagerung ist ein alternativer Ablauf ohne getrennten Transitschritt."
+      ],
+      "knowledge": {
+        "lead": "Artikel zwischen zwei Lagerorten mit Transitbestand transferieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Quell- und Ziellagerort eingerichtet",
+                  "Transitlagerort und Umlagerungsroute definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestand am Quellort und Bedarf am Ziel prüfen"
+                  },
+                  {
+                    "text": "Bei Transportdauer Umlagerungsauftrag mit Transit wählen"
+                  },
+                  {
+                    "text": "Bei sofortiger Umlagerung direkte Umlagerung oder Artikel-Umbuch.-Blatt abhängig von Lagerkonfiguration prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Welches Verfahren?",
+                "columns": [
+                  "Situation",
+                  "Verfahren"
+                ],
+                "rows": [
+                  [
+                    "Transport über mehrere Tage",
+                    "Umlagerungsauftrag mit Transit"
+                  ],
+                  [
+                    "Sofortiger Ortswechsel",
+                    "Direkte Umlagerung bzw. Umbuch.-Blatt, wenn zulässig"
+                  ],
+                  [
+                    "Anderer Platz im selben Lager",
+                    "Lagerbewegung bzw. Umbuchung nach Lagerkonfiguration"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Transportweg",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Quelllager",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Transitlager",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Ziellager",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Noch keine Bestandsbewegung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerort nicht auswählbar",
+                    "cause": "Lagerort oder Route fehlt",
+                    "solution": "Lagerortkarte und Umlagerungsroute prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Buchung die richtige Verfahrensart wählen; keine Zu- und Abgänge als Ersatz für Umlagerungsauftrag buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Umlagerungsauftrag anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Umlagerungsauftrag anlegen",
+      "description": "Quell-, Ziel- und Transitlagerort sowie Artikelmenge bestimmen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Umlagerungsaufträge",
+      "document": "Umlagerungsauftrag",
+      "effects": [
+        {
+          "text": "Offener Transferbedarf"
+        }
+      ],
+      "knowledge": {
+        "lead": "Quell-, Ziel- und Transitlagerort sowie Artikelmenge bestimmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nummernserie",
+                  "Umlagerungsroute, Lagerortbuchungsgruppen und Versanddaten"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Umlagerungsaufträge öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Umlag. von Code, Umlag. nach Code und Transitcode erfassen"
+                  },
+                  {
+                    "text": "Artikel, Variante, Einheit und Menge eintragen"
+                  },
+                  {
+                    "text": "Versand- und Empfangsdatum prüfen"
+                  },
+                  {
+                    "text": "Falls nötig freigeben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offener Umlagerungsauftrag; keine Artikelposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Transitcode fehlt",
+                    "cause": "Route ohne Transitlagerort oder manuell fehlende Angabe",
+                    "solution": "Transitlagerort zuordnen und Route kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen berichtigen; bereits gelieferte Mengen nicht einfach löschen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Lieferung buchen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Lieferung buchen",
+      "description": "Abgang am Quelllagerort buchen.",
+      "actor": "Business Central",
+      "bcPage": "Umlagerungsauftrag",
+      "document": "Gebuchte Umlagerungslieferung",
+      "effects": [
+        {
+          "text": "Bestand Quelle sinkt und Transitbestand steigt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abgang am Quelllagerort buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware verfügbar, Tracking zugeordnet",
+                  "ggf. Ausgangsbeleg erstellt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu liefern auf tatsächliche Menge setzen"
+                  },
+                  {
+                    "text": "Bei separatem Lagerhandling Warenausgang bzw. Kommissionierung nutzen"
+                  },
+                  {
+                    "text": "Andernfalls Buchen und Liefern wählen"
+                  },
+                  {
+                    "text": "Gebuchte Umlagerungslieferung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: 10 Stück versenden",
+                "columns": [
+                  "Zeitpunkt",
+                  "Quelle",
+                  "Transit",
+                  "Ziel"
+                ],
+                "rows": [
+                  [
+                    "Vor Versand",
+                    "20",
+                    "0",
+                    "5"
+                  ],
+                  [
+                    "Nach Versand",
+                    "10",
+                    "10",
+                    "5"
+                  ],
+                  [
+                    "Nach Eingang",
+                    "10",
+                    "0",
+                    "15"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Quellbestand sinkt, Transitbestand steigt; Artikel- und Wertposten; noch kein Zugang am Ziel"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nicht genügend verfügbare Menge",
+                    "cause": "Bestand reserviert, falsche Variante oder Lagerplatz",
+                    "solution": "Verfügbarkeit, Reservierung und Tracking am Quellort kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Empfang zulässige Rücknahme der Umlagerungslieferung prüfen; andernfalls dokumentierte Gegenumlagerung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Wareneingang buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Wareneingang buchen",
+      "description": "Ankunft am Ziellagerort bestätigen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Umlagerungsauftrag",
+      "document": "Gebuchter Umlagerungseingang",
+      "effects": [
+        {
+          "text": "Transitbestand sinkt, Zielbestand steigt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ankunft am Ziellagerort bestätigen und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Umlagerungslieferung",
+                  "Ware am Ziel physisch angekommen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu erhalten auf tatsächlich eingetroffene Menge setzen"
+                  },
+                  {
+                    "text": "Bei erforderlichem Wareneingang Lagerbeleg erstellen"
+                  },
+                  {
+                    "text": "Andernfalls Buchen und Erhalten wählen"
+                  },
+                  {
+                    "text": "Gebuchten Umlagerungseingang prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Transitbestand sinkt; Zielbestand steigt; keine Lieferantenverbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Empfangsmenge größer als gelieferte Menge",
+                    "cause": "Noch offene Transportmenge oder falsche Einheit",
+                    "solution": "Gelieferte und erhaltene Mengen je Zeile vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abweichungen im Transit klären; keine fiktive Empfangsbuchung durchführen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestände kontrollieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Bestände kontrollieren",
+      "description": "Artikelposten je Lagerort und vollständige Transfermenge kontrollieren.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikelposten",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Transfer nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikelposten je Lagerort und vollständige Transfermenge kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lieferung und Eingang gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelposten nach Artikel, Variante, Lagerort und Beleg filtern"
+                  },
+                  {
+                    "text": "Quell-, Transit- und Zielbestand abstimmen"
+                  },
+                  {
+                    "text": "Wertposten und bei Bedarf Kostenregulierung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gesamtmenge bleibt unverändert; Wertbewegungen können je Lagerortkontierung Sachposten auslösen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbestand im Transit",
+                    "cause": "Teileingang oder fehlender Eingang",
+                    "solution": "Offene Umlagerungsmengen mit Transportnachweis prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhafte Lagerortzuordnung über zulässige Gegenumlagerung berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Alle Transportmengen abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchte Umlagerungsbelege verknüpfen"
+                  },
+                  {
+                    "text": "Restmengen und Transitbestand prüfen"
+                  },
+                  {
+                    "text": "Zielverfügbarkeit nach Einlagerung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Transfer abgeschlossen; kein Umsatz"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zielbestand vorhanden, aber nicht kommissionierbar",
+                    "cause": "Einlagerung ausstehend oder gesperrter Lagerplatz",
+                    "solution": "Lageraktivitäten und Lagerplatzinhalt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zusätzliche Zugangsbuchung für bereits empfangene Ware"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Umlagerungen zwischen Lagerorten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

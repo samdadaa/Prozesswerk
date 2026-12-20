@@ -1,0 +1,946 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "warehouse-outbound",
+  "version": "1.0.0",
+  "title": "Kommissionierung und Warenausgang",
+  "summary": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+  "module": "warehouse",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+      "actor": "Lager",
+      "prerequisites": [
+        "Lagerort verlangt Warenausgang und Kommissionierung."
+      ],
+      "knowledge": {
+        "lead": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lagerort mit Warenausgang und Kommissionierung erforderlich",
+                  "Lagermitarbeiter eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerortkarte prüfen"
+                  },
+                  {
+                    "text": "Verkaufsauftrag als Quelle festlegen"
+                  },
+                  {
+                    "text": "Separaten Warenausgang und Lagerkommissionierung von einfachem Inventory Pick unterscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Ausgangsverfahren",
+                "columns": [
+                  "Warenausgang erforderlich",
+                  "Kommissionierung erforderlich",
+                  "Verfahren"
+                ],
+                "rows": [
+                  [
+                    "Nein",
+                    "Nein",
+                    "Quellbeleg"
+                  ],
+                  [
+                    "Nein",
+                    "Ja",
+                    "Inventory Pick"
+                  ],
+                  [
+                    "Ja",
+                    "Nein",
+                    "Warenausgang"
+                  ],
+                  [
+                    "Ja",
+                    "Ja",
+                    "Warehouse Pick + Warenausgang"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Warenausgangsfluss",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Auftrag freigeben",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Warenausgang anlegen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Pick registrieren",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Warenausgang buchen",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgangsverfahren festgelegt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Lageraktivität",
+                    "cause": "Konfiguration für einfachen statt erweiterten Lagerprozess",
+                    "solution": "Require Shipment und Require Pick prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keinen zweiten Lieferbeleg durch direkte Auftragsbuchung erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftrag freigeben",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Auftrag freigeben",
+      "description": "Verkaufsauftrag zur Auslieferung bereitstellen.",
+      "actor": "Lager",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Ausgangsbedarf verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verkaufsauftrag zur Auslieferung bereitstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufsauftrag mit lieferbarer Menge",
+                  "Lagerort stimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Auftrag mit Lieferdatum, Artikel und Mengen prüfen"
+                  },
+                  {
+                    "text": "Genehmigung sofern benötigt"
+                  },
+                  {
+                    "text": "Freigeben (Release) wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lageranforderung bereit, kein Artikelabgang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag nicht auswählbar",
+                    "cause": "Status offen oder Restmenge fehlt",
+                    "solution": "Freigabestatus und noch zu liefernde Menge prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Lagerbearbeitung ggf. wieder öffnen und korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Warenausgang anlegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Warenausgang anlegen",
+      "description": "Freigegebene Aufträge in Warenausgang übernehmen.",
+      "actor": "Lager",
+      "bcPage": "Warenausgänge",
+      "document": "Warenausgang",
+      "effects": [
+        {
+          "text": "Versandbeleg erstellt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Freigegebene Aufträge in Warenausgang übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebener Quellbeleg",
+                  "Lagerortberechtigung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Warenausgänge öffnen"
+                  },
+                  {
+                    "text": "Neu und Lagerort wählen"
+                  },
+                  {
+                    "text": "Herkunftsbelege holen (Get Source Documents)"
+                  },
+                  {
+                    "text": "Auftragszeilen übernehmen und Versandplatz kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Warenausgang, ggf. mehrere Aufträge"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zeile bereits zugeordnet",
+                    "cause": "Bestehender Warenausgang für gleiche Menge",
+                    "solution": "Offene Lagerbelege nach Ursprungsnummer durchsuchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Doppelte ungebuchte Zuordnung entfernen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kommissionierung erstellen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Kommissionierung erstellen",
+      "description": "Ausgangsmengen und Entnahmeplätze ermitteln.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierungen",
+      "document": "Lagerkommissionierung",
+      "effects": [
+        {
+          "text": "Entnahme vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ausgangsmengen und Entnahmeplätze ermitteln.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offener Warenausgang",
+                  "kommissionierbarer Bestand vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kommissionierung erstellen (Create Pick) aus Warenausgang oder Kommissionierarbeitsblatt"
+                  },
+                  {
+                    "text": "Lagerplatzvorschläge prüfen"
+                  },
+                  {
+                    "text": "Mitarbeiter zuweisen und Entnahme-/Ablagezeilen kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Aktivität; keine Lieferbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Kommissionierzeilen erzeugt",
+                    "cause": "Bestand reserviert, auf Eingangsplatz oder schon in Aktivität",
+                    "solution": "Kommissionierverfügbarkeit und offene Lageraktivitäten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unregistrierte Aktivität anpassen oder neu erstellen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kommissionierung registrieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Kommissionierung registrieren",
+      "description": "Ware entnehmen, ggf. Verfolgung prüfen und auf Versandplatz bringen.",
+      "actor": "Lager",
+      "bcPage": "Lagerkommissionierung",
+      "document": "Registrierte Kommissionierung",
+      "effects": [
+        {
+          "text": "Lagerplatzbestand verschoben"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ware entnehmen, ggf. Verfolgung prüfen und auf Versandplatz bringen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware physisch entnommen und am Versandplatz",
+                  "Tracking abgeglichen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerkommissionierung öffnen"
+                  },
+                  {
+                    "text": "Menge zu bearbeiten auf Entnahme- und Ablagezeilen prüfen"
+                  },
+                  {
+                    "text": "Registrieren (Register Pick)"
+                  },
+                  {
+                    "text": "registrierte Aktivität und kommissionierte Menge im Warenausgang prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: 5 von 12 Stück",
+                "columns": [
+                  "Zeitpunkt",
+                  "Entnahmeplatz",
+                  "Versandplatz",
+                  "Artikelbestand"
+                ],
+                "rows": [
+                  [
+                    "Vor Pick",
+                    "12",
+                    "0",
+                    "12"
+                  ],
+                  [
+                    "Nach Registrierung",
+                    "7",
+                    "5",
+                    "12"
+                  ],
+                  [
+                    "Nach Versand",
+                    "7",
+                    "0",
+                    "7"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lagerplatzbewegung zum Versandbereich; kein Artikelabgang und keine Rechnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Mengen oder Nummern nicht konsistent",
+                    "cause": "Entnahme stimmt nicht mit Ablage überein",
+                    "solution": "Istmenge, Tracking und Einheiten beidseitig prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bereits registrierte falsche Platzbewegung mit geeignetem Lagerprozess rückführen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Warenausgang buchen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Warenausgang buchen",
+      "description": "Tatsächlich versandte Mengen buchen.",
+      "actor": "Business Central",
+      "bcPage": "Warenausgang",
+      "document": "Gebuchte Verkaufslieferung / Warenausgang",
+      "effects": [
+        {
+          "text": "Artikelbestand sinkt; Rechnung separat"
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächlich versandte Mengen buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kommissionierte Menge versandbereit",
+                  "Versand bestätigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Warenausgang öffnen"
+                  },
+                  {
+                    "text": "Menge zu liefern gegen registrierte Menge prüfen"
+                  },
+                  {
+                    "text": "Warenausgang buchen"
+                  },
+                  {
+                    "text": "Gebuchte Verkaufslieferung und Artikelposten kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelabgang und Wertposten; Auftragsliefermenge aktualisiert; Rechnung separat"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zu liefernde Menge überschreitet kommissionierte Menge",
+                    "cause": "Aktivität nicht fertig oder Teilmenge",
+                    "solution": "Nur tatsächlich registrierte und versandte Menge buchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht fakturierte Lieferung nur bei zulässiger Rücknahme korrigieren; sonst Retoure"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lager",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Warenausgang gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchten Warenausgang und gebuchte Verkaufslieferung prüfen"
+                  },
+                  {
+                    "text": "Restmengen und offene Lageraktivitäten kontrollieren"
+                  },
+                  {
+                    "text": "Fakturierung übergeben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Logistik abgeschlossen, Forderung entsteht erst mit Fakturierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ware weiter auf Versandplatz angezeigt",
+                    "cause": "Teilversand oder nicht gebuchte Bewegung",
+                    "solution": "Lagerposten mit Versandbelegen vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zusätzliche negative Artikelausgleichsbuchung für bereits geliefertes Material"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Kommissionierung für Warenausgang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

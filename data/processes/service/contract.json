@@ -1,0 +1,1069 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "service-contract",
+  "version": "1.0.0",
+  "title": "Servicevertrag",
+  "summary": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+  "module": "service",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+      "actor": "Servicemanager",
+      "prerequisites": [
+        "Premium; Servicevertrags- und Buchungseinrichtung."
+      ],
+      "knowledge": {
+        "lead": "Wiederkehrende Serviceleistungen und Vertragsdeckung vorbereiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Premium-Serviceverwaltung",
+                  "Vertragsangebot und Servicegegenstände definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vertragsart, Laufzeit, Deckung, Abrechnungsrhythmus und Vorauszahlung vereinbaren"
+                  },
+                  {
+                    "text": "Servicevertragsgruppen und Servicevertragskontengruppen prüfen"
+                  },
+                  {
+                    "text": "ggf. Vertragsvorlage verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Serviceauftrag oder Vertrag?",
+                "columns": [
+                  "Serviceauftrag",
+                  "Servicevertrag"
+                ],
+                "rows": [
+                  [
+                    "Einzelner konkreter Einsatz",
+                    "Wiederkehrende Vereinbarung"
+                  ],
+                  [
+                    "Tatsächliche Arbeiten und Teile",
+                    "Deckung, Laufzeit und Abrechnungsperiode"
+                  ],
+                  [
+                    "Einmalige Leistungsabrechnung",
+                    "Regelmäßige Vertragsrechnungen"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Vertragslebenszyklus",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Entwurf",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Deckung und Preis prüfen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Unterzeichnen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Rechnungen erzeugen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Buchen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s5",
+                    "label": "Nächste Periode",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  },
+                  {
+                    "from": "s4",
+                    "to": "s5"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vertragskonzept ohne Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vertragskontengruppe fehlt",
+                    "cause": "Servicevertragseinrichtung unvollständig",
+                    "solution": "Vertragsgruppen, Kontengruppen und Nummernserien einrichten",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vertrag vor Signierung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vertrag erfassen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Vertrag erfassen",
+      "description": "Kunde, Serviceartikel, Vertragszeilen, Start und Konditionen anlegen.",
+      "actor": "Servicemanager",
+      "bcPage": "Serviceverträge",
+      "document": "Servicevertrag",
+      "effects": [
+        {
+          "text": "Vertragsgrundlage"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kunde, Serviceartikel, Vertragszeilen, Start und Konditionen anlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Serviceartikel, Nummernserie und Vertragskontengruppe vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Serviceverträge öffnen"
+                  },
+                  {
+                    "text": "Neu wählen und ggf. Vorlage übernehmen"
+                  },
+                  {
+                    "text": "Kundennr., Startdatum, Vertragsgruppe und Abrechnungsperiode erfassen"
+                  },
+                  {
+                    "text": "Serviceartikelzeilen mit Werten, Gültigkeit und vereinbarter Leistung ergänzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unterschriftsreifer Entwurf; keine gebuchte Rechnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Serviceartikel fehlt oder falsch zugeordnet",
+                    "cause": "Kundenzuordnung, Sperre oder nicht vorhandene Serviceartikelkarte",
+                    "solution": "Serviceartikel und Vertragszeile prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entwurf berichtigen; bei bestehendem Vertrag Änderungsprozess verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Deckung prüfen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Deckung prüfen",
+      "description": "Vertragsleistungen, Rechnungsperiode und Beträge festlegen.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertrag",
+      "document": "Vertragszeilen",
+      "effects": [
+        {
+          "text": "Serviceumfang definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vertragsleistungen, Rechnungsperiode und Beträge festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vertragszeilen und vereinbarte Preise vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Jahresbetrag, berechneten Jahresbetrag, Zeilenwerte, Rabatte und Rechnungsperiode prüfen"
+                  },
+                  {
+                    "text": "vorausbezahlte oder nachträgliche Abrechnung festlegen"
+                  },
+                  {
+                    "text": "Vertragsdeckung für Teile und Ressourcen fachlich kontrollieren"
+                  },
+                  {
+                    "text": "nächste Rechnungs- und Servicetermine prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Jahresvertrag 1.200 € netto",
+                "columns": [
+                  "Rhythmus",
+                  "Voller Zeitraum",
+                  "Netto je Rechnung"
+                ],
+                "rows": [
+                  [
+                    "Monatlich",
+                    "12 Monate",
+                    "100 €"
+                  ],
+                  [
+                    "Quartalsweise",
+                    "4 Quartale",
+                    "300 €"
+                  ],
+                  [
+                    "Jährlich",
+                    "1 Jahr",
+                    "1.200 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Vereinfachtes Beispiel mit vollem gleichmäßigem Vertragsjahr ohne Teilperioden, Rabatte oder Steuer. BC kann erste oder letzte Teilperioden anteilig berechnen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abrechnungs- und Deckungsgrundlage festgelegt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Jahresbetrag stimmt nicht mit Zeilensumme überein",
+                    "cause": "Rabatt, Zeilenwert oder ungleichgewichtige Beträge",
+                    "solution": "Beträge und Vertragseinstellungen fachlich abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine willkürliche Betragsänderung allein zur Beseitigung der Differenz"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vertrag aktivieren",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vertrag aktivieren",
+      "description": "Vertrag gemäß Einrichtung unterschreiben bzw. aktivieren.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertrag",
+      "document": "Aktiver Servicevertrag",
+      "effects": [
+        {
+          "text": "Vertragsbezug verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vertrag gemäß Einrichtung unterschreiben bzw. aktivieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kunde hat Vertrag bestätigt",
+                  "Konditionen vollständig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Servicevertrag öffnen"
+                  },
+                  {
+                    "text": "Vertrag sperren (Lock Contract) soweit erforderlich"
+                  },
+                  {
+                    "text": "Vertrag unterschreiben (Sign Contract) ausführen und Bestätigung prüfen"
+                  },
+                  {
+                    "text": "ggf. angebotene erste Vertragsrechnung kontrolliert erstellen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unterzeichneter Vertrag; je Ablauf kann erster ungebuchter Rechnungsbeleg erzeugt werden"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Signierung oder Fakturierung nicht möglich",
+                    "cause": "Fehlende Werte, gesperrter Serviceartikel oder Änderungsstatus offen",
+                    "solution": "Vertragskopf, Zeilen und Status prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unterzeichneten Vertrag über vorgesehene Öffnen-/Sperren-/Änderungsfunktionen bearbeiten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vertragsrechnung erzeugen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Vertragsrechnung erzeugen",
+      "description": "Fällige Servicevertragsrechnungen entsprechend dem Vertrag erstellen.",
+      "actor": "Servicemanager",
+      "bcPage": "Servicevertragsrechnungen erstellen",
+      "document": "Servicerechnung",
+      "effects": [
+        {
+          "text": "Fällige Rechnung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Fällige Servicevertragsrechnungen entsprechend dem Vertrag erstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Unterzeichneter, fakturierbarer Vertrag",
+                  "nächste Rechnungsperiode fällig und Änderungsstatus gesperrt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Servicevertragsrechnungen erstellen (Create Contract Invoices) öffnen"
+                  },
+                  {
+                    "text": "Vertragsfilter und Rechnungsstichtag setzen"
+                  },
+                  {
+                    "text": "Lauf zur Erstellung ausführen"
+                  },
+                  {
+                    "text": "erzeugte Servicerechnungen sowie nächsten Abrechnungstermin prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Servicerechnung; vertragsbezogene Serviceposten können bereits bei Erstellung entstehen; keine gebuchte Debitorenforderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Rechnung erzeugt",
+                    "cause": "Zeitraum noch nicht fällig, Vertrag offen oder bereits abgerechnet",
+                    "solution": "Nächstes Rechnungsdatum, Änderungsstatus und vorhandene Belege prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Rechnung nicht ungeprüft löschen/duplizieren; Vertrag und Serviceposten abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Rechnung buchen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Vertragsrechnung kontrollieren und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Servicerechnung",
+      "document": "Gebuchte Servicerechnung",
+      "effects": [
+        {
+          "text": "Forderung entsprechend Vertragsabrechnung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vertragsrechnung kontrollieren und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Erzeugte Servicerechnung geprüft",
+                  "Vertragskonten korrekt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Servicerechnung öffnen"
+                  },
+                  {
+                    "text": "Vertragsperiode, Betrag, Steuer, Buchungsdatum und Kontierung prüfen"
+                  },
+                  {
+                    "text": "Buchen"
+                  },
+                  {
+                    "text": "gebuchte Servicerechnung und Debitorenposten kontrollieren"
+                  },
+                  {
+                    "text": "bei Vorauszahlung vorgesehene periodische Auflösung über Post Prepaid Contract Entries prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Vertragsabrechnung",
+                "columns": [
+                  "Variante",
+                  "Worauf achten?"
+                ],
+                "rows": [
+                  [
+                    "Nicht vorausbezahlt",
+                    "Abrechnung und Erlös nach Vertragsperiode und Kontierung"
+                  ],
+                  [
+                    "Vorausbezahlt",
+                    "Rechnungsbetrag und periodische Erlösauflösung separat abstimmen"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die Vertragskontengruppe steuert die Konten. Bei Vorauszahlung den vorgesehenen Lauf für vorausbezahlte Vertragsposten nutzen; nicht pauschal den Jahresbetrag als sofortigen Erlös annehmen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kundenforderung; je Vertragsart Erlös oder vorausbezahlter Betrag, periodische Erlöszuordnung abhängig von Kontierung und Zeitraum"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Erlös erscheint in falscher Periode",
+                    "cause": "Vorauszahlungsoption oder Rechnungs-/Leistungszeitraum unpassend",
+                    "solution": "Vertragsdaten, Serviceposten und Sachposten abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vertragsgutschrift bzw. zulässigen Vertragsänderungsprozess verwenden; vorausbezahlte Beträge separat abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Servicemanager",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vertragsrechnung gebucht",
+                  "Serviceplanung und Abrechnung abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Nächsten Rechnungs- und Servicetermin prüfen"
+                  },
+                  {
+                    "text": "periodische Auflösung vorausbezahlter Beträge überwachen"
+                  },
+                  {
+                    "text": "bei Bedarf Serviceaufträge aus Vertrag erzeugen"
+                  },
+                  {
+                    "text": "Debitorenposten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktuelle Vertragsperiode bearbeitet; Vertrag läuft weiter bis Ablauf oder Kündigung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vertrag fakturiert nach Kündigung",
+                    "cause": "Ablaufdatum oder Vertragsstatus nicht korrekt",
+                    "solution": "Vertragslaufzeit, Kündigung und nächste Rechnung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kündigung über Standardfunktion und erforderliche anteilige Gutschrift fachlich abstimmen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceauftrag ausführen",
+                    "process": "service-order"
+                  },
+                  {
+                    "label": "Debitorenzahlung ausgleichen",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Serviceverträge einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts"
+          },
+          {
+            "title": "Serviceverträge bearbeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes"
+          },
+          {
+            "title": "Vertragsrechnung erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices"
+          },
+          {
+            "title": "Servicevertragsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

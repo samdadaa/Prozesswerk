@@ -1,0 +1,803 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-requisition",
+  "version": "1.0.0",
+  "title": "Bestellvorschläge",
+  "summary": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+      "actor": "Einkauf",
+      "prerequisites": [
+        "Beispiel mit Einkauf als Beschaffungsmethode."
+      ],
+      "knowledge": {
+        "lead": "Externen Beschaffungsbedarf in Bestellungen überführen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelbedarf und Beschaffungsparameter vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestellvorschläge (Requisition Worksheets) öffnen"
+                  },
+                  {
+                    "text": "Buchblattname wählen"
+                  },
+                  {
+                    "text": "Planungszeitraum und Zuständigkeit festlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Planung vorbereitet, keine Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falscher Vorschlagsbestand",
+                    "cause": "Falscher Buchblattname",
+                    "solution": "Eigenen Planungsbatch wählen und bestehende Zeilen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht versehentlich Vorschläge anderer Einkäufer überschreiben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikelparameter prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Artikelparameter prüfen",
+      "description": "Lieferanten, Wiederbeschaffungszeit, Meldebestand und ggf. Lagerhaltungsdaten prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Artikelkarte",
+      "document": "Planungsparameter",
+      "effects": [
+        {
+          "text": "Berechnung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferanten, Wiederbeschaffungszeit, Meldebestand und ggf. Lagerhaltungsdaten prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelkarte und ggf. Lagerhaltungsdaten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beschaffungsmethode Einkauf prüfen"
+                  },
+                  {
+                    "text": "Kreditor, Wiederbeschaffungszeit, Wiederbeschaffungsverfahren und Sicherheitsbestand prüfen"
+                  },
+                  {
+                    "text": "Mindestmenge, Losgrößen und Bestellvielfache abstimmen"
+                  },
+                  {
+                    "text": "Lagerhaltungsdaten je Ort berücksichtigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Wiederbeschaffungsverfahren (vereinfacht)",
+                "columns": [
+                  "Verfahren",
+                  "Prinzip"
+                ],
+                "rows": [
+                  [
+                    "Feste Bestellmenge",
+                    "Bestellmenge gemäß Parametern"
+                  ],
+                  [
+                    "Maximalmenge",
+                    "Bestand bis zur Zielmenge auffüllen"
+                  ],
+                  [
+                    "Auftrag",
+                    "Versorgung für konkreten Bedarf"
+                  ],
+                  [
+                    "Los-für-Los",
+                    "Bedarfe innerhalb Loskumulierungsperiode zusammenfassen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Parameter bestimmen Zeitpunkt und Menge der Versorgung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vorschlag fehlt oder ist zu groß",
+                    "cause": "Falsches Verfahren oder abweichende Lagerhaltungsdaten",
+                    "solution": "Parameter je Artikel, Variante und Lagerort prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Parameteränderungen dokumentieren und Plan neu berechnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Plan berechnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Plan berechnen",
+      "description": "Bedarf und vorhandene Versorgung im Bestellvorschlag berechnen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Vorschlagszeilen",
+      "effects": [
+        {
+          "text": "Beschaffungsbedarf vorgeschlagen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bedarf und vorhandene Versorgung im Bestellvorschlag berechnen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Relevante Bedarfe und Zugänge aktuell"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Plan berechnen (Calculate Plan) wählen"
+                  },
+                  {
+                    "text": "Start- und Enddatum sowie Artikelfilter setzen"
+                  },
+                  {
+                    "text": "Lauf durchführen"
+                  },
+                  {
+                    "text": "Bestellvorschlagszeilen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Vereinfachte Nettobedarfsrechnung",
+                "columns": [
+                  "Position",
+                  "Stück"
+                ],
+                "rows": [
+                  [
+                    "Bedarf",
+                    "100"
+                  ],
+                  [
+                    "Freier Bestand",
+                    "30"
+                  ],
+                  [
+                    "Rechtzeitige offene Zugänge",
+                    "20"
+                  ],
+                  [
+                    "Ungedeckter Bedarf",
+                    "50"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Ohne Sicherheitsbestand, Beschaffungsrestriktionen und andere Bedarfe. Bestellvielfache und Termine können den tatsächlichen Vorschlag verändern."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Netto-Beschaffungsbedarf und Aktionsmeldungen, keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vorschläge fehlen",
+                    "cause": "Bedarf außerhalb des Zeitraums, bereits gedeckt oder Parameter ungeeignet",
+                    "solution": "Aufträge, Lagerbestand, Zugänge und Filter prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Neuberechnung nicht übernommene manuelle Zeilen sichern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vorschläge bewerten",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vorschläge bewerten",
+      "description": "Mengen, Termine, Lieferanten und Ereignismeldungen prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Akzeptierte Vorschläge",
+      "effects": [
+        {
+          "text": "Ausführung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Mengen, Termine, Lieferanten und Ereignismeldungen prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vorschlagszeilen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktionsmeldung, Menge, Fälligkeit, Kreditor und Lagerort prüfen"
+                  },
+                  {
+                    "text": "bestehende Bestellungen bei Änderung oder Storno berücksichtigen"
+                  },
+                  {
+                    "text": "Warnungen untersuchen"
+                  },
+                  {
+                    "text": "nur geprüfte Zeilen zur Übernahme markieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebene Planungsvorschläge ohne Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelter Bedarf",
+                    "cause": "Bedarf bereits durch andere Bestellung gedeckt",
+                    "solution": "Versorgung und Auftragsverfolgung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht benötigte Vorschläge verwerfen statt blind übernehmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellungen erzeugen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Bestellungen erzeugen",
+      "description": "Akzeptierte Einkaufsvorschläge übernehmen.",
+      "actor": "Einkauf",
+      "bcPage": "Bestellvorschläge",
+      "document": "Einkaufsbestellungen",
+      "effects": [
+        {
+          "text": "Beschaffungsaufträge erstellt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Akzeptierte Einkaufsvorschläge übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Akzeptierte Aktionsmeldungen",
+                  "Kreditor und Bestellnummernserie eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktionsmeldungen durchführen (Carry Out Action Message) wählen"
+                  },
+                  {
+                    "text": "Optionen und Filter kontrollieren"
+                  },
+                  {
+                    "text": "erstellte oder geänderte Einkaufsbestellungen öffnen"
+                  },
+                  {
+                    "text": "Genehmigung und Versand separat abwickeln"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellungen entstehen oder werden geändert; keine Kreditorenposten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung kann nicht erzeugt werden",
+                    "cause": "Kreditor, Nummernserie oder Stammdaten fehlen",
+                    "solution": "Fehler beheben und nur offene Vorschläge erneut übernehmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bereits erzeugte Bestellungen prüfen; Wiederholung kann Duplikate verursachen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Beschaffungsaufträge geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestellnummern und Termine kontrollieren"
+                  },
+                  {
+                    "text": "offene Bedarfe erneut prüfen"
+                  },
+                  {
+                    "text": "Wareneingang organisieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschaffung geplant; Bestand erst nach Eingang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Trotz Bestellung Unterdeckung",
+                    "cause": "Versorgung verspätet oder am falschen Lagerort",
+                    "solution": "Termin und Lagerort prüfen und ggf. Bestellung abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellungen kontrolliert ändern oder stornieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Versorgungsplanung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+          },
+          {
+            "title": "Automatisches Planungsbeispiel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Bestellvorschlagsseite",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

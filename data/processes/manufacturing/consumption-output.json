@@ -1,0 +1,916 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-consumption-output",
+  "version": "1.0.0",
+  "title": "Verbrauch und Istmeldung",
+  "summary": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+      "actor": "Produktion",
+      "prerequisites": [
+        "Freigegebener Fertigungsauftrag; Beispiel mit manuellen Buchungen."
+      ],
+      "knowledge": {
+        "lead": "Materialverbrauch und Arbeitsgang-/Ausbringungsrückmeldung getrennt nachvollziehen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebener Fertigungsauftrag und gültige Arbeitsgänge"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsmethoden manuell, vorwärts oder rückwärts prüfen"
+                  },
+                  {
+                    "text": "tatsächliche Materialentnahme und Rückmeldungen organisieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Buchungsmethoden",
+                "columns": [
+                  "Methode",
+                  "Zeitpunkt"
+                ],
+                "rows": [
+                  [
+                    "Manuell",
+                    "Benutzer erfasst tatsächlichen Verbrauch"
+                  ],
+                  [
+                    "Vorwärts",
+                    "Automatisch bei vorgesehenem Start-/Freigabeereignis"
+                  ],
+                  [
+                    "Rückwärts",
+                    "Automatisch bei vorgesehenem Abschluss-/Ausbringungsereignis"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Arbeitsplanverbindungen und Lagerhandling beeinflussen den genauen Buchungszeitpunkt."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Doppelte Erfassung wird vermieden"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Verbrauch bereits vor Arbeitsbeginn gebucht",
+                    "cause": "Vorwärtsbuchung eingerichtet",
+                    "solution": "Gebuchte Auftragskomponenten kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht zusätzlich denselben Verbrauch manuell buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Komponentenbedarf prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Komponentenbedarf prüfen",
+      "description": "Geplante Komponenten und offene Mengen des freigegebenen Auftrags anzeigen.",
+      "actor": "Produktion",
+      "bcPage": "Fertigungsauftragskomponenten",
+      "document": "Komponentenbedarf",
+      "effects": [
+        {
+          "text": "Sollverbrauch sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Geplante Komponenten und offene Mengen des freigegebenen Auftrags anzeigen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Komponenten aus Fertigungsstückliste übernommen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fertigungsauftragskomponenten öffnen"
+                  },
+                  {
+                    "text": "erwartete, bereits verbrauchte und verbleibende Mengen prüfen"
+                  },
+                  {
+                    "text": "Lagerort, Lagerplatz und Arbeitsplanverbindung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offener Materialbedarf bekannt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Komponente nicht verfügbar",
+                    "cause": "Fehlbestand, Reservierung oder falscher Ort",
+                    "solution": "Verfügbarkeit prüfen und Versorgung/Kommissionierung auslösen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Komponentenersatz fachlich freigeben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verbrauch erfassen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Verbrauch erfassen",
+      "description": "Verbrauchte Mengen mit Lagerort und Verfolgungsnummern buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verbrauchs Buch.-Blatt",
+      "document": "Artikelposten",
+      "effects": [
+        {
+          "text": "Materialabgang und Istverbrauch"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verbrauchte Mengen mit Lagerort und Verfolgungsnummern buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Material entnommen",
+                  "Serien-/Chargeninformationen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verbrauchs Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Auftragsnr. und Komponentenbezug wählen"
+                  },
+                  {
+                    "text": "tatsächliche Menge und Tracking erfassen"
+                  },
+                  {
+                    "text": "Buchungsdatum und Lagerplatz prüfen"
+                  },
+                  {
+                    "text": "Buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Negativer Artikelposten und Materialkosten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge unerwartet hoch",
+                    "cause": "Einheit oder bereits gebuchter Verbrauch nicht beachtet",
+                    "solution": "Basis- und Belegmenge sowie Auftragsverbrauch abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftragsbezogene Verbrauchskorrektur verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Arbeitsgänge rückmelden",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Arbeitsgänge rückmelden",
+      "description": "Istzeiten, Gutmenge und ggf. Ausschuss dokumentieren.",
+      "actor": "Produktion",
+      "bcPage": "Istmeldungs Buch.-Blatt",
+      "document": "Istmeldungszeilen",
+      "effects": [
+        {
+          "text": "Ist-Daten vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Istzeiten, Gutmenge und ggf. Ausschuss dokumentieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Arbeitsgang durchgeführt",
+                  "Zeiten, Ausschuss und Gutmenge dokumentiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Istmeldungs Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Auftragsnr., Zeilennr. und Arbeitsgang wählen"
+                  },
+                  {
+                    "text": "Rüstzeit, Laufzeit, Ausschuss und Istmenge erfassen"
+                  },
+                  {
+                    "text": "Zeiteinheit kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Leistungsrückmeldung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zeitwert ungewöhnlich",
+                    "cause": "Stunden mit Minuten verwechselt",
+                    "solution": "Einheiten aus Arbeitsplan und Arbeitsplatz prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Istmeldung buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Istmeldung buchen",
+      "description": "Rückmeldung buchen; bei relevanter Endoperation Ausbringung des Fertigartikels erfassen.",
+      "actor": "Business Central",
+      "bcPage": "Istmeldungs Buch.-Blatt",
+      "document": "Kapazitäts- und Artikelposten",
+      "effects": [
+        {
+          "text": "Istzeiten und ggf. Fertigbestand erfasst"
+        }
+      ],
+      "knowledge": {
+        "lead": "Rückmeldung buchen; bei relevanter Endoperation Ausbringung des Fertigartikels erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rückmeldedaten vollständig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Istmeldung buchen"
+                  },
+                  {
+                    "text": "Kapazitätsposten prüfen"
+                  },
+                  {
+                    "text": "bei letztem Arbeitsgang Fertigartikelzugang und Tracking kontrollieren"
+                  },
+                  {
+                    "text": "ggf. automatische Komponentenbuchung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: zwei Arbeitsgänge",
+                "columns": [
+                  "Vorgang",
+                  "Gutmenge",
+                  "Bestand Fertigartikel"
+                ],
+                "rows": [
+                  [
+                    "Arbeitsgang 10",
+                    "10",
+                    "0"
+                  ],
+                  [
+                    "Arbeitsgang 20 (letzter)",
+                    "9",
+                    "+9"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Ein fehlerhaftes Stück wurde im Beispiel ausgesondert. Ausschuss und Kapazitätsverbrauch separat erfassen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kapazitäts-/Wertposten; Fertigartikelzugang beim letzten Arbeitsgang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ausbringung zu hoch oder fehlt",
+                    "cause": "Falscher Arbeitsgang oder eingegebene Gesamt- statt Teilmenge",
+                    "solution": "Gebuchte Istmengen und Restmengen vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Standardverfahren zur Ausbringungsumkehr prüfen, insbesondere bei bereits weiterverwendeter Ware"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Soll-Ist vergleichen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Soll-Ist vergleichen",
+      "description": "Geplante und gebuchte Mengen/Zeiten abgleichen.",
+      "actor": "Produktion",
+      "bcPage": "Fertigungsauftrag",
+      "document": "Auftragsstatistik",
+      "effects": [
+        {
+          "text": "Abweichungen sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Geplante und gebuchte Mengen/Zeiten abgleichen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verbrauchs- und Istmeldungsposten vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fertigungsauftrag und Komponenten öffnen"
+                  },
+                  {
+                    "text": "Soll-Ist für Material, Rüst-/Laufzeit und Gutmenge vergleichen"
+                  },
+                  {
+                    "text": "Ausschuss separat bewerten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abweichungsanalyse ohne neue Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Mehrverbrauch ohne Erklärung",
+                    "cause": "Buchungsfehler oder realer Ausschuss",
+                    "solution": "Materialnachweis und Rückmeldebelege abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nur tatsächliche Fehlbuchung korrigieren, realen Ausschuss dokumentieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktion",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Mengen und Zeiten abgeglichen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Restmengen, offene Arbeitsgänge und erforderliche Abschlussbuchungen prüfen"
+                  },
+                  {
+                    "text": "bei vollständiger Fertigung Abschlussprozess starten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rückmeldung abgeschlossen; Auftrag kann noch freigegeben sein"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Offene Zeiten oder Materialreste",
+                    "cause": "Teilfertigung oder fehlende Rückmeldung",
+                    "solution": "Mit Produktion klären und fehlende echte Vorgänge buchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht allein wegen einer Restmenge Auftrag voreilig beenden"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung und Zeiten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Fertigungsbuchungen korrigieren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

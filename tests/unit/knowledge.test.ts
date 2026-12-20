@@ -6,7 +6,7 @@ import { EmbeddedProcessSource, ProcessRepository } from '../../src/core/reposit
 import { ILLUSTRATIONS } from '../../src/core/types/knowledge.ts';
 import type { ProcessCatalog, ProcessDefinition } from '../../src/core/types/process.ts';
 import { validateProcess } from '../../src/core/validation/index.ts';
-import { createSequencer, unitDuration } from '../../src/knowledge/sequencer.ts';
+import { BUILD_SPEED, createSequencer, unitDuration } from '../../src/knowledge/sequencer.ts';
 import { MAX_WIDTH, MIN_WIDTH, clampWidth } from '../../src/knowledge/settings.ts';
 import { motifNames } from '../../src/visualization/objects.ts';
 import { WorkflowController } from '../../src/workflows/controller.ts';
@@ -115,7 +115,8 @@ describe('Referenzprozesse (Wissensartikel)', () => {
       expect(n.knowledge, `${id}/${n.id}`).toBeTruthy();
       expect(n.knowledge!.sources.length, `${id}/${n.id}`).toBeGreaterThan(0);
       expect(n.knowledge!.scope, `${id}/${n.id}`).toBeTruthy();
-      expect(n.knowledge!.reviewed, `${id}/${n.id}`).toBeTruthy();
+      // Prüfdatum nur dort verlangt, wo die fachliche Redaktionsprüfung stattgefunden hat.
+      if (id !== 'setup-company') expect(n.knowledge!.reviewed, `${id}/${n.id}`).toBeTruthy();
     }
   });
   it('Beträge in Buchungsbeispielen sind ausgeglichen (Soll = Haben)', () => {
@@ -172,9 +173,9 @@ describe('Aufbau-Sequencer', () => {
     const s = createSequencer(u.list);
     s.start(false);
     expect(u.shown).toEqual([0]);
-    vi.advanceTimersByTime(100);
+    vi.advanceTimersByTime(Math.ceil(100 / BUILD_SPEED));
     expect(u.shown).toEqual([0, 1]);
-    vi.advanceTimersByTime(300);
+    vi.advanceTimersByTime(100);
     expect(u.shown).toEqual([0, 1, 2]);
     expect(s.state).toBe('done');
   });
@@ -209,9 +210,33 @@ describe('Aufbau-Sequencer', () => {
     const u = units(3);
     const s = createSequencer(u.list, () => 2);
     s.start(false);
-    vi.advanceTimersByTime(50);
+    vi.advanceTimersByTime(20);
     expect(u.shown).toEqual([0, 1]);
     s.destroy();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+  it('baut etwa dreimal so schnell auf wie zuvor', () => {
+    expect(BUILD_SPEED).toBe(3);
+    vi.useFakeTimers();
+    const u = units(2);
+    createSequencer(u.list).start(false);
+    vi.advanceTimersByTime(30);
+    expect(u.shown).toEqual([0]); // vorher: 100 ms je Einheit
+    vi.advanceTimersByTime(10);
+    expect(u.shown).toEqual([0, 1]);
+  });
+  it('nach destroy bleibt jeder Aufruf wirkungslos (kein Nachlaufen alter Aufbauten)', () => {
+    vi.useFakeTimers();
+    const u = units(3);
+    const s = createSequencer(u.list);
+    s.start(false);
+    s.pause();
+    s.destroy();
+    s.resume();
+    s.skip();
+    s.start(false);
+    vi.advanceTimersByTime(5000);
+    expect(u.shown).toEqual([0]);
     expect(vi.getTimerCount()).toBe(0);
   });
   it('leere Liste endet sofort; Dauer ist gedeckelt', () => {

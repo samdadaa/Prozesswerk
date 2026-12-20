@@ -18,8 +18,12 @@
 .kw-resizer:hover::after, .kw-resizer.dragging::after, .kw-resizer:focus-visible::after { background:var(--accent); }
 .pw .kw-resizer:focus-visible { outline:none; }
 
-.kw-bar { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--rule); flex:none; }
-.kw-bar-title { font-size:14px; flex:1; min-width:0; }
+.kw-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--rule); flex:none; }
+.kw-bar-text { flex:1 1 11rem; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.kw-bar-eyebrow { font-size:11.5px; font-weight:650; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent); }
+.kw-bar-title { font-size:15px; line-height:1.25; overflow-wrap:break-word; hyphens:auto; }
+.kw-tools { flex:none; align-items:center; margin-left:auto; }
+.pw .kw-tools .kw-skip { padding:6px 10px; font-size:13px; gap:6px; border:1px solid var(--rule); }
 .kw-tools { display:flex; gap:2px; }
 .kw-tools button { min-width:34px; min-height:34px; padding:6px; }
 .kw-tools [aria-pressed=true] { color:var(--accent); }
@@ -30,7 +34,7 @@
 .pw .kw-toggle[aria-expanded=true] { color:var(--accent); background:var(--sea); }
 
 /* Artikel */
-.kw-article { max-width:68ch; font-size:14.5px; line-height:1.6; overflow-wrap:break-word; }
+.kw-article { max-width:68ch; font-size:14.5px; line-height:1.6; overflow-wrap:break-word; hyphens:auto; text-wrap:pretty; }
 .kw-table th:first-child { min-width:7.5em; }
 .kw-h2 { font-size:21px; line-height:1.2; letter-spacing:-.4px; margin:4px 0 8px !important; }
 .kw-h2:focus { outline:none; }
@@ -122,12 +126,12 @@
 @keyframes kw-rise { from { opacity:0; transform:translateY(8px); } }
 @keyframes kw-fade { from { opacity:0; } }
 @keyframes kw-draw { from { stroke-dashoffset:1; opacity:0; } 30% { opacity:1; } }
-.kw-in { animation:kw-rise .4s ease both; }
-.kw-in .kw-w { animation:kw-fade .35s ease both; animation-delay:calc(min(var(--i,0),60) * 22ms); }
-.kw-in .kw-part:not(svg *) { animation:kw-rise .4s ease both; animation-delay:calc(min(var(--p,0),10) * 90ms); }
-.kw-in .kw-node { animation:kw-fade .45s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms); }
-.kw-in .kw-edge { animation:kw-draw .7s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms); }
-.kw-in .kw-edge-label { animation:kw-fade .4s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms + .3s); }
+.kw-in { animation:kw-rise .14s ease both; }
+.kw-in .kw-w { animation:kw-fade .12s ease both; animation-delay:calc(min(var(--i,0),60) * 7ms); }
+.kw-in .kw-part:not(svg *) { animation:kw-rise .14s ease both; animation-delay:calc(min(var(--p,0),10) * 30ms); }
+.kw-in .kw-node { animation:kw-fade .15s ease both; animation-delay:calc(min(var(--p,0),14) * 40ms); }
+.kw-in .kw-edge { animation:kw-draw .25s ease both; animation-delay:calc(min(var(--p,0),14) * 40ms); }
+.kw-in .kw-edge-label { animation:kw-fade .14s ease both; animation-delay:calc(min(var(--p,0),14) * 40ms + .1s); }
 .kw-static, .kw-static * { animation:none !important; }
 @media (prefers-reduced-motion:reduce) { .kw-article, .kw-article * { animation:none !important; } }
 

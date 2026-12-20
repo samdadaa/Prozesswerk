@@ -1,0 +1,1079 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-posting-groups",
+  "version": "1.0.0",
+  "title": "Buchungsgruppen einrichten",
+  "summary": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+      "actor": "Finanzbuchhalter",
+      "prerequisites": [
+        "Kontenplan; fachliche Kontierungsregeln."
+      ],
+      "notes": [
+        "Kontierung und Steuer Behandlung hängen von Einrichtung, Land und Vorgang ab."
+      ],
+      "knowledge": {
+        "lead": "Geschäftsvorfälle auf die richtigen Sachkonten abbilden.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontierungs- und Steuerkonzept mit Finanzverantwortlichen abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsszenarien erfassen: Einkauf, Verkauf, Zahlung, Bestand, Gutschrift und Sonderfälle"
+                  },
+                  {
+                    "text": "Sachkontenziele je Szenario festlegen"
+                  },
+                  {
+                    "text": "Kontierung und Steuerlogik getrennt modellieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "flow",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Kontierungslogik",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Stammdaten",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Belegkopf und -zeilen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Buchungsgruppen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Buchungsmatrix",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Posten und Sachkonten",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchungsmatrix-Konzept vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung auf unerwartetes Konto",
+                    "cause": "Kontierungsregeln unklar oder Gruppen zu grob",
+                    "solution": "Belegtyp, Kontenplan und Gruppenkombination dokumentieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht durch spontane Buchungsgruppenänderung einen Einzelbeleg erzwingen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontenplan prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Kontenplan prüfen",
+      "description": "Benötigte Erlös-, Aufwands-, Bestands- und Personenkonten festlegen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Kontenplan",
+      "document": "Sachkonten",
+      "effects": [
+        {
+          "text": "Zielkonten vorhanden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Benötigte Erlös-, Aufwands-, Bestands- und Personenkonten festlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenrahmen und Geschäftsvorfälle festgelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontenplan öffnen"
+                  },
+                  {
+                    "text": "Sachkonten für Erlöse, Aufwand, Forderungen, Verbindlichkeiten, Bestand und weitere automatische Konten prüfen"
+                  },
+                  {
+                    "text": "Kontotyp Buchung und Sperre kontrollieren"
+                  },
+                  {
+                    "text": "direkte Buchung nur für vorgesehenen Einsatz erlauben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verwendbare Sachkonten der Buchungsmatrix vorhanden"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Sachkonto ist gesperrt oder kein Buchungskonto",
+                    "cause": "Falsches Konto oder Summenkonto zugeordnet",
+                    "solution": "Kontokarte und Kontotyp prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Automatische Sammelkonten vor manuellen Buchungen schützen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Geschäfts- und Produktbuchungsgruppen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäfts- und Produktbuchungsgruppen",
+      "description": "Gruppen definieren und Konten je relevanter Kombination in der Buchungsmatrix einrichten.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Buchungsmatrix Einrichtung",
+      "document": "Buchungsmatrix",
+      "effects": [
+        {
+          "text": "Zuordnung für Erlöse und Aufwände"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gruppen definieren und Konten je relevanter Kombination in der Buchungsmatrix einrichten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenplan vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Geschäftsbuchungsgruppen (Gen. Business Posting Groups) nach Geschäftspartnerklassifikation und Produktbuchungsgruppen nach Leistungsart erstellen"
+                  },
+                  {
+                    "text": "Buchungsmatrix Einrichtung (General Posting Setup) öffnen"
+                  },
+                  {
+                    "text": "alle benötigten Kombinationen mit Verkaufs-, Einkaufs-, Wareneinsatz- und weiteren erforderlichen Konten hinterlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: allgemeine Buchungsmatrix",
+                "columns": [
+                  "Geschäftsgruppe",
+                  "Produktgruppe",
+                  "Erlöskonto (symbolisch)"
+                ],
+                "rows": [
+                  [
+                    "INLAND",
+                    "WARE",
+                    "Erlöse Waren"
+                  ],
+                  [
+                    "INLAND",
+                    "SERVICE",
+                    "Erlöse Dienstleistungen"
+                  ],
+                  [
+                    "EU",
+                    "WARE",
+                    "Erlöse Waren EU"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die produktive Kontonummer und steuerliche Behandlung müssen zum freigegebenen Kontierungsplan passen. Allgemeine Buchungsmatrix und MwSt.-Buchungsmatrix sind getrennt."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Automatische Sachkontenermittlung für allgemeine Geschäftsvorfälle"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kombination der Geschäfts- und Produktbuchungsgruppe fehlt",
+                    "cause": "Stammdatenkombination nicht in Matrix eingerichtet",
+                    "solution": "Tatsächliche Beleggruppen ermitteln und freigegebene Matrixzeile ergänzen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine beliebige Kontierung kopieren; Auswirkungen aller betroffenen Vorgänge prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "MwSt.- und weitere Gruppen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "MwSt.- und weitere Gruppen",
+      "description": "MwSt.-Buchungsmatrix sowie Debitoren-, Kreditoren- und Lagerbuchungsgruppen einrichten.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "MwSt.-Buchungsmatrix Einrichtung",
+      "document": "Buchungsgruppen",
+      "effects": [
+        {
+          "text": "Steuer- und Nebenbuchkonten festgelegt"
+        }
+      ],
+      "knowledge": {
+        "lead": "MwSt.-Buchungsmatrix sowie Debitoren-, Kreditoren- und Lagerbuchungsgruppen einrichten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Konten für Steuer und Nebenbücher freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "MwSt.-Geschäfts- und MwSt.-Produktbuchungsgruppen und MwSt.-Buchungsmatrix einrichten"
+                  },
+                  {
+                    "text": "Berechnungsart, Satz und Konten gemäß fachlicher Vorgabe prüfen"
+                  },
+                  {
+                    "text": "Debitoren- und Kreditorenbuchungsgruppen mit Sammelkonten pflegen"
+                  },
+                  {
+                    "text": "Lagerbuchungsgruppen und Lagerbuchung Einrichtung je Lagerort kombinieren"
+                  },
+                  {
+                    "text": "ggf. Bankbuchungsgruppen einrichten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Welche Gruppe bestimmt was?",
+                "columns": [
+                  "Einrichtung",
+                  "Typische Funktion"
+                ],
+                "rows": [
+                  [
+                    "Geschäft + Produkt",
+                    "Erlös, Einkauf, Wareneinsatz und weitere Konten"
+                  ],
+                  [
+                    "MwSt.-Geschäft + MwSt.-Produkt",
+                    "Steuerberechnung und Steuerkonten"
+                  ],
+                  [
+                    "Debitorenbuchungsgruppe",
+                    "Forderungssammelkonto"
+                  ],
+                  [
+                    "Kreditorenbuchungsgruppe",
+                    "Verbindlichkeitssammelkonto"
+                  ],
+                  [
+                    "Lagerort + Lagerbuchungsgruppe",
+                    "Bestandskonten"
+                  ],
+                  [
+                    "Bankbuchungsgruppe",
+                    "Sachkonto des Bankkontos"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Steuer-, Forderungs-, Verbindlichkeits- und Bestandskonten ermittelbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "MwSt.-Kombination oder Lagerbuchungsmatrix fehlt",
+                    "cause": "Abweichende Gruppe bzw. Lagerort nicht eingerichtet",
+                    "solution": "Fehlende Kombination im tatsächlichen Beleg prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Steuerbefreiung oder falschen Lagerort als Umgehung verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Stammdaten zuordnen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Stammdaten zuordnen",
+      "description": "Passende Buchungsgruppen in Debitoren, Kreditoren und Artikeln pflegen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Debitoren / Kreditoren / Artikel",
+      "document": "Stammdaten",
+      "effects": [
+        {
+          "text": "Buchungslogik kann die Einrichtung verwenden"
+        }
+      ],
+      "knowledge": {
+        "lead": "Passende Buchungsgruppen in Debitoren, Kreditoren und Artikeln pflegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Alle erforderlichen Gruppen und Kombinationen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitoren, Kreditoren und Artikel öffnen"
+                  },
+                  {
+                    "text": "passende Geschäfts-, Produkt-, MwSt.- und spezifische Buchungsgruppen zuordnen"
+                  },
+                  {
+                    "text": "Vorlagen und ggf. Standard-MwSt.-Gruppen kontrollieren"
+                  },
+                  {
+                    "text": "Belegkopf und Zeilen auf übernommene Werte prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdaten liefern Kontierungsvorschläge an Belege"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsches Erlöskonto trotz korrekter Matrix",
+                    "cause": "Artikel oder Belegzeile besitzt andere Gruppe",
+                    "solution": "Werte auf Karte und ungebuchtem Beleg vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Stammdatenkorrektur wirkt nicht automatisch auf vorhandene Belege oder Posten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchungsvorschau prüfen",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Buchungsvorschau prüfen",
+      "description": "Repräsentative Belege in Testumgebung simulieren und erwartete Posten prüfen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Verkaufsauftrag / Einkaufsbestellung",
+      "document": "Buchungsvorschau",
+      "effects": [
+        {
+          "text": "Fehlkonfigurationen vor Produktivbuchung erkennbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Repräsentative Belege in Testumgebung simulieren und erwartete Posten prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Testmandant",
+                  "repräsentative Belege und Sollkontierung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufsrechnung, Einkaufsrechnung, Gutschrift und Lagerbewegung in Testumgebung vorbereiten"
+                  },
+                  {
+                    "text": "Buchungsvorschau (Preview Posting) soweit verfügbar verwenden"
+                  },
+                  {
+                    "text": "Sach-, MwSt.-, Debitoren-, Kreditoren-, Artikel- und Wertposten je Fall kontrollieren"
+                  },
+                  {
+                    "text": "Testbuchung und ggf. Lagerregulierung und Lagerkostenbuchung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: Verkaufsrechnung für 1.000 € netto",
+                "condition": "Vereinfachte Rechnung mit beispielhaft 19 % MwSt.; keine Rabatte, kein Skonto. Lagerkostenbuchung separat.",
+                "lines": [
+                  {
+                    "account": "Forderungen",
+                    "debit": "1.190 €"
+                  },
+                  {
+                    "account": "Erlöse",
+                    "credit": "1.000 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "190 €"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Forderungen kommen aus der Debitorenbuchungsgruppe, Erlöse aus der allgemeinen Buchungsmatrix und Steuer aus der MwSt.-Buchungsmatrix."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontierungslogik nachvollziehbar getestet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestandswert und Sachkonto stimmen nicht überein",
+                    "cause": "Kostenregulierung fehlt oder Lagerkosten noch nicht in FiBu gebucht",
+                    "solution": "Wertposten, Lager Einrichtung und Kostenbuchungsstatus prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Fehler mit geeigneten Korrekturbelegen und Nebenbuchabstimmung beheben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontierungstests fachlich abgenommen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Matrixstand und Gültigkeitsregeln dokumentieren"
+                  },
+                  {
+                    "text": "Änderungsrechte einschränken"
+                  },
+                  {
+                    "text": "neue Gruppenkombinationen vor Nutzung testen"
+                  },
+                  {
+                    "text": "Abstimmung der Nebenbücher einplanen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebene Buchungslogik"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Neue Gruppe führt nach Go-live zu Fehler",
+                    "cause": "Neue Kombination ohne Matrix eingerichtet",
+                    "solution": "Freigabeverfahren und Vollständigkeitsprüfung anwenden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Änderungen an aktiven Gruppen kontrollieren und historische Buchungen erhalten"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsauftrag",
+                    "process": "sales-order"
+                  },
+                  {
+                    "label": "Einkaufsrechnung",
+                    "process": "purchase-invoice"
+                  },
+                  {
+                    "label": "Finanzbuchblatt",
+                    "process": "finance-general-journal"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "MwSt. einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat"
+          },
+          {
+            "title": "Kontenplan",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
+          },
+          {
+            "title": "Lager Einrichtung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

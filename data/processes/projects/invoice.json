@@ -1,0 +1,842 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-invoice",
+  "version": "1.0.0",
+  "title": "Projektabrechnung",
+  "summary": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+      "actor": "Projektleiter / Vertrieb",
+      "knowledge": {
+        "lead": "Fakturierbare Projektleistungen in Verkaufsrechnung überführen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offenes Projekt, Vertrag und fakturierbare Planungszeilen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Abrechnungsmodell und Fälligkeit prüfen"
+                  },
+                  {
+                    "text": "bei Zeit und Material tatsächlichen abrechenbaren Verbrauch abstimmen"
+                  },
+                  {
+                    "text": "bei Festpreis vereinbarte Meilensteine prüfen"
+                  },
+                  {
+                    "text": "Kosten möglichst vollständig buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fakturierungsumfang bestimmt; noch keine Forderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Verbrauch vorhanden, aber nichts fakturierbar",
+                    "cause": "Nur Budgetzeilen oder fehlende Verbrauchsverknüpfung",
+                    "solution": "Fakturierbare Zeilen gemäß Vertrag und Istleistung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht jede gebuchte Stunde automatisch als abrechenbar behandeln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abrechenbare Leistungen prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Abrechenbare Leistungen prüfen",
+      "description": "Fakturierbare Projektplanungszeilen, bereits berechnete Beträge und Leistungsstand prüfen.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Abrechnungszeilen",
+      "effects": [
+        {
+          "text": "Fakturierungsmenge bestimmt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Fakturierbare Projektplanungszeilen, bereits berechnete Beträge und Leistungsstand prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fakturierbare Planungszeilen vorhanden",
+                  "Rechnungsempfänger und Preise geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektplanungszeilen öffnen"
+                  },
+                  {
+                    "text": "bisher fakturierte und zur Rechnung übertragene Mengen prüfen"
+                  },
+                  {
+                    "text": "zu übertragende Menge (Qty. to Transfer to Invoice) entsprechend freigegebenem Leistungsumfang setzen"
+                  },
+                  {
+                    "text": "Preise, Rabatte und Abrechnungsdatum kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Teilrechnung",
+                "columns": [
+                  "Position",
+                  "Betrag netto"
+                ],
+                "rows": [
+                  [
+                    "Vertragswert",
+                    "10.000 €"
+                  ],
+                  [
+                    "Bereits fakturiert",
+                    "3.000 €"
+                  ],
+                  [
+                    "Jetzt freigegebener Meilenstein",
+                    "4.000 €"
+                  ],
+                  [
+                    "Danach noch zu fakturieren",
+                    "3.000 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Der fakturierbare Betrag folgt dem Vertrag, nicht zwangsläufig dem aktuellen Istverbrauch."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgewählte Rechnungsmenge; keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge bereits übertragen, aber nicht fakturiert",
+                    "cause": "Offene ungebuchte Verkaufsrechnung existiert",
+                    "solution": "Zugehörigen Rechnungsbeleg suchen und prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht erneut übertragen; vorhandenen Entwurf korrigieren oder gemäß Standard zurücknehmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsrechnung erstellen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Verkaufsrechnung erstellen",
+      "description": "Aus ausgewählten Projektplanungszeilen eine Verkaufsrechnung erzeugen.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektplanungszeilen",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Rechnungsbeleg erstellt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Aus ausgewählten Projektplanungszeilen eine Verkaufsrechnung erzeugen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geprüfte fakturierbare Zeilen",
+                  "Verkaufsnummernserie und Buchungsgruppen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktion Verkaufsrechnung erstellen (Create Sales Invoice) aus Projektplanungszeilen ausführen"
+                  },
+                  {
+                    "text": "Belegdatum und Auswahl prüfen"
+                  },
+                  {
+                    "text": "erzeugte Verkaufsrechnung öffnen"
+                  },
+                  {
+                    "text": "alternativ geeignete Projektplanungszeilen aus Verkaufsrechnung abrufen (Get Project Planning Lines)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Verkaufsrechnung mit Projektbezug"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung enthält unerwartete Zeilen",
+                    "cause": "Falsche Auswahl oder Rechnungsempfänger",
+                    "solution": "Projektaufgabe, Planungszeilen und Rechnungskopf vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Beleg berichtigen; Projektverknüpfung nicht durch manuelles Kopieren verlieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Rechnung buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Beleg und Projektbezug kontrollieren, Rechnung buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Gebuchte Verkaufsrechnung / Projektposten",
+      "effects": [
+        {
+          "text": "Forderung und projektbezogener fakturierter Wert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beleg und Projektbezug kontrollieren, Rechnung buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufsrechnung vollständig geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitor, Projektbezug, Mengen, Preise, Steuer, Dimensionen und Buchungsdatum prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau ausführen und Buchen"
+                  },
+                  {
+                    "text": "gebuchte Verkaufsrechnung, Debitorenposten und Projektposten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: 4.000 € netto plus 19 % MwSt.",
+                "condition": "Vereinfachtes Beispiel bei steuerpflichtiger Inlandsleistung und üblicher Kontierung; weitere Projekt-/WIP-Buchungen nicht dargestellt.",
+                "lines": [
+                  {
+                    "account": "Forderungen",
+                    "debit": "4.760 €"
+                  },
+                  {
+                    "account": "Projekterlöse",
+                    "credit": "4.000 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "760 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forderung und Projektumsatz sowie ggf. Steuer; kein doppelter Materialverbrauch durch projektbezogene Fakturierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung blockiert",
+                    "cause": "Buchungsgruppen, Datum oder Dimensionen fehlen",
+                    "solution": "Einrichtung und Belegfelder prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Projektbezogene Gutschrift nach Standardprozess erstellen und Projektfakturierung abgleichen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projektstatus prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Projektstatus prüfen",
+      "description": "Restleistungen und Ist-/Planwerte auswerten.",
+      "actor": "Projektleiter / Vertrieb",
+      "bcPage": "Projektstatistik",
+      "document": "Projektabrechnung",
+      "effects": [
+        {
+          "text": "Abrechnungsfortschritt sichtbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Restleistungen und Ist-/Planwerte auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rechnung gebucht",
+                  "Projektstatistik verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Projektaufgaben und Statistik öffnen"
+                  },
+                  {
+                    "text": "bereits fakturierte Beträge, Istkosten und verbleibende abrechenbare Leistungen kontrollieren"
+                  },
+                  {
+                    "text": "bei Bedarf WIP für Stichtag berechnen und in FiBu buchen"
+                  },
+                  {
+                    "text": "bei vollständigem Abschluss Status Beendet (Completed) und Abschluss-WIP prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wip",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Projekt-WIP getrennt von Fakturierung",
+                "columns": [
+                  "Aktion",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Calculate WIP",
+                    "WIP-Werte nach Methode und Stichtag berechnen"
+                  ],
+                  [
+                    "Post WIP to G/L",
+                    "Berechnete WIP-Werte in die Finanzbuchhaltung übernehmen"
+                  ],
+                  [
+                    "Status Completed + Abschluss-WIP",
+                    "Nach vollständiger Leistung und Fakturierung Abschlusswerte berechnen und buchen"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die konkrete Bilanz-/GuV-Wirkung hängt von der WIP-Methode und den Projektbuchungsgruppen ab."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktualisierter Projektstatus; Abschluss-WIP korrigiert zuvor gebuchte WIP-Werte nach Berechnung und Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Projekt abgeschlossen, aber WIP bleibt",
+                    "cause": "Abschluss-WIP nicht berechnet oder gebucht",
+                    "solution": "Projektstatus, WIP-Cockpit und WIP-Sachposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine manuelle WIP-Ausbuchung ohne abgestimmten Abschlusslauf"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Projektleiter / Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Vertragsbedingungen, Projekt-/Serviceeinrichtung und Kostenverfahren beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rechnungs- und Projektposten abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Rechnung dem Kunden übermitteln"
+                  },
+                  {
+                    "text": "offenen Debitorenposten überwachen"
+                  },
+                  {
+                    "text": "verbleibende Meilensteine bzw. Projektabschluss dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktueller Abrechnungsabschnitt abgeschlossen; Zahlung ggf. offen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbetrag unerwartet",
+                    "cause": "Teilrechnung, Gutschrift oder Zahlung nicht zugeordnet",
+                    "solution": "Projektfakturierung und Debitorenposten getrennt prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falschen Zahlungsausgleich nach Standardverfahren berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitorenzahlung ausgleichen",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Projektfakturierung und Gutschriften",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs"
+          },
+          {
+            "title": "Projektabschluss und WIP",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "Projekte und Aufgaben anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

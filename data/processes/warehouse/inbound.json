@@ -1,0 +1,976 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "warehouse-inbound",
+  "version": "1.0.0",
+  "title": "Wareneingang und Einlagerung",
+  "summary": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+  "module": "warehouse",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+      "actor": "Lager",
+      "prerequisites": [
+        "Beispiel: Lagerort verlangt Wareneingang und Einlagerung."
+      ],
+      "notes": [
+        "Belegentstehung und Lagerplatzregeln hängen von der jeweiligen Lagerortkonfiguration ab."
+      ],
+      "knowledge": {
+        "lead": "Getrennte Lagerbelege für einen erweiterten Lagerort bearbeiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lagerort mit Wareneingang und Einlagerung erforderlich",
+                  "Lagermitarbeiter und ggf. Lagerplätze eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerortkarte prüfen"
+                  },
+                  {
+                    "text": "Einkaufsbestellung als Ursprung festlegen"
+                  },
+                  {
+                    "text": "Bei einfachem Lager statt getrennter Belege ggf. Lager-Einlagerung (Inventory Put-away) nutzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Lagerorteinrichtung",
+                "columns": [
+                  "Wareneingang erforderlich",
+                  "Einlagerung erforderlich",
+                  "Verfahren"
+                ],
+                "rows": [
+                  [
+                    "Nein",
+                    "Nein",
+                    "Quellbeleg"
+                  ],
+                  [
+                    "Nein",
+                    "Ja",
+                    "Inventory Put-away"
+                  ],
+                  [
+                    "Ja",
+                    "Nein",
+                    "Wareneingang"
+                  ],
+                  [
+                    "Ja",
+                    "Ja",
+                    "Wareneingang + Warehouse Put-away"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Wareneingangsfluss",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Bestellung",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Wareneingang buchen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Einlagerung registrieren",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Lagerplatz verfügbar",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zweistufiger Wareneingang vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerbelegart passt nicht",
+                    "cause": "Lagerort-Optionen unterscheiden sich",
+                    "solution": "Require Receive und Require Put-away prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine direkte Buchung am vorgeschriebenen Lagerhandling vorbei"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Quellbeleg freigeben",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Quellbeleg freigeben",
+      "description": "Einkaufsbestellung mit Lagerort und Mengen für Lagerhandling bereitstellen.",
+      "actor": "Lager",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Eingangsbedarf verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Einkaufsbestellung mit Lagerort und Mengen für Lagerhandling bereitstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Artikel, Lagerort, Menge und erwartetes Datum erfasst"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsbestellung prüfen"
+                  },
+                  {
+                    "text": "Freigeben (Release) ausführen"
+                  },
+                  {
+                    "text": "Bei Bedarf Genehmigung abwarten"
+                  },
+                  {
+                    "text": "Lageranforderung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebener Quellbeleg; noch kein Bestand"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Quellbeleg nicht auswählbar",
+                    "cause": "Nicht freigegeben, falscher Ort oder keine offene Eingangsmenge",
+                    "solution": "Status, Lagerort und Restmenge kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bestellung vor Lagerverarbeitung wieder öffnen und nach Änderung erneut freigeben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Wareneingang erstellen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Wareneingang erstellen",
+      "description": "Freigegebene Quellbelege in Wareneingang übernehmen.",
+      "actor": "Lager",
+      "bcPage": "Wareneingänge",
+      "document": "Wareneingang",
+      "effects": [
+        {
+          "text": "Lagerbeleg vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Freigegebene Quellbelege in Wareneingang übernehmen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebener Quellbeleg",
+                  "Benutzer für Lagerort berechtigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wareneingänge öffnen und Neu wählen"
+                  },
+                  {
+                    "text": "Lagerort auswählen"
+                  },
+                  {
+                    "text": "Herkunftsbelege holen (Get Source Documents) und Bestellung übernehmen"
+                  },
+                  {
+                    "text": "Eingangsplatz und tatsächliche Mengen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Lagerwareneingang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine Herkunftszeilen",
+                    "cause": "Menge bereits in anderem Lagerbeleg oder vollständig erhalten",
+                    "solution": "Offene Wareneingänge und Bestellmengen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Doppelbeleg löschen bzw. Zeile berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Wareneingang buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Wareneingang buchen",
+      "description": "Empfangene Mengen prüfen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Wareneingang",
+      "document": "Gebuchter Wareneingang / Einkaufslieferschein",
+      "effects": [
+        {
+          "text": "Bestand am Lagerort erhöht sich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Empfangene Mengen prüfen und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware angekommen",
+                  "Mengen und Tracking geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge zu erhalten und ggf. Eingangsplatz erfassen"
+                  },
+                  {
+                    "text": "Artikelverfolgung vollständig zuordnen"
+                  },
+                  {
+                    "text": "Wareneingang buchen"
+                  },
+                  {
+                    "text": "Gebuchten Wareneingang und Bestellfortschritt prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelzugang und gebuchte Eingangsdokumente; ggf. Wertposten; Ware noch nicht regulär eingelagert"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung blockiert",
+                    "cause": "Tracking oder Lagerplatz fehlt, Überlieferung nicht zulässig",
+                    "solution": "Istmenge und Pflichtfelder prüfen; nur zulässige Mengen buchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchten Eingang abhängig vom Status korrigieren, bei fakturierter Ware Rückgabeprozess prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einlagerung bearbeiten",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "document",
+      "title": "Einlagerung bearbeiten",
+      "description": "Erzeugten Einlagerungsbeleg mit Quell- und Zielplätzen bearbeiten.",
+      "actor": "Lager",
+      "bcPage": "Lagereinlagerungen",
+      "document": "Lagereinlagerung",
+      "effects": [
+        {
+          "text": "Interne Lagerplatzbewegung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Erzeugten Einlagerungsbeleg mit Quell- und Zielplätzen bearbeiten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchter Eingang",
+                  "Einlagerungsbeleg erzeugt oder über Arbeitsblatt bereitzustellen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagereinlagerungen öffnen"
+                  },
+                  {
+                    "text": "Beleg wählen bzw. aus gebuchtem Eingang erstellen, falls noch nicht angelegt"
+                  },
+                  {
+                    "text": "Entnahme vom Eingangsplatz und Zielplatz prüfen"
+                  },
+                  {
+                    "text": "Bearbeitungsmenge und Tracking festlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Lageraktivität ohne weiteren Artikelzugang"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine geeigneten Zielplätze",
+                    "cause": "Lagerplatztyp, Kapazität, Zone oder Einrichtung unpassend",
+                    "solution": "Lagerplatzvorschlag und Stammdaten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unregistrierte Einlagerungszeilen an tatsächliches Handling anpassen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einlagerung registrieren",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Einlagerung registrieren",
+      "description": "Ware auf vorgesehenen Lagerplatz bringen und Einlagerung registrieren.",
+      "actor": "Lager",
+      "bcPage": "Lagereinlagerung",
+      "document": "Registrierte Einlagerung / Lagerposten",
+      "effects": [
+        {
+          "text": "Ware auf Zielplatz; keine zweite Einkaufsbuchung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ware auf vorgesehenen Lagerplatz bringen und Einlagerung registrieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware physisch auf Zielplatz gebracht",
+                  "Entnahme und Ablage stimmen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagereinlagerung öffnen"
+                  },
+                  {
+                    "text": "Menge zu bearbeiten für Entnahme und Ablage prüfen"
+                  },
+                  {
+                    "text": "Registrieren (Register Put-away) wählen"
+                  },
+                  {
+                    "text": "Registrierte Einlagerung und Lagerplatzinhalt prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: 8 Stück eingelagert",
+                "columns": [
+                  "Zeitpunkt",
+                  "Eingangsplatz",
+                  "Ziellagerplatz",
+                  "Artikelbestand (gesamt)"
+                ],
+                "rows": [
+                  [
+                    "Nach Wareneingang",
+                    "8",
+                    "0",
+                    "8"
+                  ],
+                  [
+                    "Nach Registrierung",
+                    "0",
+                    "8",
+                    "8"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lagerposten dokumentieren Platzbewegung; kein zweiter Artikelzugang und keine neue Rechnung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Entnahme- und Ablagemenge nicht gleich",
+                    "cause": "Teilmenge nur auf einer Seite angepasst",
+                    "solution": "Beide Aktivitätszeilen konsistent erfassen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nach Registrierung falschen Platz über zulässige Lagerbewegung korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lager",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Wareneingang gebucht und Einlagerung registriert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerplatzinhalt und Artikelposten abstimmen"
+                  },
+                  {
+                    "text": "Offene Einlagerungsreste prüfen"
+                  },
+                  {
+                    "text": "Eingangsrechnung anhand erhaltenen Mengen bearbeiten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ware verfügbar entsprechend Lagerplatztyp und Reservierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand sichtbar, aber nicht entnehmbar",
+                    "cause": "Ware auf Eingangsplatz oder gesperrtem Platz",
+                    "solution": "Offene Einlagerung und Platztypen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht nochmals Wareneingang buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Wareneingang",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items"
+          },
+          {
+            "title": "Lagereinlagerungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+          },
+          {
+            "title": "Lagerkonfiguration",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

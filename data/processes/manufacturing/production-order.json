@@ -1,0 +1,1190 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-production-order",
+  "version": "1.0.0",
+  "title": "Fertigungsauftrag ausführen",
+  "summary": "Erzeugnis mit einem freigegebenen Fertigungsauftrag herstellen.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Erzeugnis mit einem freigegebenen Fertigungsauftrag herstellen.",
+      "actor": "Produktion",
+      "prerequisites": [
+        "Premium; zertifizierte Stückliste und Arbeitsplan; erforderliche Lager- und Buchungseinrichtungen."
+      ],
+      "notes": [
+        "Automatische Verbrauchs-/Istmeldemethoden können manuelle Buchungsschritte ersetzen; Kostenfluss hängt von Einrichtung ab."
+      ],
+      "knowledge": {
+        "lead": "Erzeugnis mit einem freigegebenen Fertigungsauftrag herstellen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fertigungsartikel mit gültigen Stammdaten",
+                  "Bedarf und Premium-Funktion vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fertigungsbedarf prüfen"
+                  },
+                  {
+                    "text": "Auftrag aus Planung oder manuell erstellen"
+                  },
+                  {
+                    "text": "Verantwortlichkeit und Fertigstellungstermin vereinbaren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "life",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Auftragslebenszyklus",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Fest geplant",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Freigegeben",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Verbrauch und Istmeldung",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Beendet",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Kosten reguliert",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fertigung vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikel nicht fertigbar",
+                    "cause": "Beschaffungsmethode oder Stammdaten fehlen",
+                    "solution": "Artikelkarte, Stückliste und Arbeitsplan prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehler vor Anlage/Freigabe berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsauftrag anlegen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Fertigungsauftrag anlegen",
+      "description": "Artikel, Auftragsmenge, Termin und Status festlegen; Auftrag berechnen/aktualisieren.",
+      "actor": "Produktion",
+      "bcPage": "Fert.-Aufträge",
+      "document": "Fertigungsauftrag",
+      "effects": [
+        {
+          "text": "Komponenten und Arbeitsgänge berechnet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel, Auftragsmenge, Termin und Status festlegen; Auftrag berechnen/aktualisieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fertigungsnummernserie und zertifizierte Stammdaten"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fest geplante Fertigungsaufträge öffnen"
+                  },
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Herkunftsart Artikel, Herkunftsnr., Menge und Fälligkeit erfassen"
+                  },
+                  {
+                    "text": "Fertigungsauftrag aktualisieren (Refresh Production Order)"
+                  },
+                  {
+                    "text": "Komponenten und Arbeitsgänge prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Auftrag mit berechnetem Material- und Kapazitätsbedarf"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Komponenten oder Termine fehlen",
+                    "cause": "Aktualisierung nicht ausgeführt oder Kalender ungültig",
+                    "solution": "Stammdaten und Aktualisierungsoptionen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor gebuchten Rückmeldungen ggf. neu berechnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftrag freigeben",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Auftrag freigeben",
+      "description": "Materialbedarf, Verfügbarkeit und Kapazität prüfen, Status auf freigegeben setzen.",
+      "actor": "Produktion",
+      "bcPage": "Freigegebene Fert.-Aufträge",
+      "document": "Freigegebener Fertigungsauftrag",
+      "effects": [
+        {
+          "text": "Ausführung möglich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Materialbedarf, Verfügbarkeit und Kapazität prüfen, Status auf freigegeben setzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Auftrag berechnet",
+                  "Material, Kapazität und Termine geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Komponentenverfügbarkeit und Lagerhandling prüfen"
+                  },
+                  {
+                    "text": "Kapazitätsbedarf mit Kalender abstimmen"
+                  },
+                  {
+                    "text": "Status ändern (Change Status) auf Freigegeben"
+                  },
+                  {
+                    "text": "automatische Vorwärtsbuchung beachten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausführbarer Fertigungsauftrag; abhängig von Buchungsmethode ggf. automatische Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Freigabe erzeugt unerwarteten Verbrauch",
+                    "cause": "Vorwärtsbuchung eingerichtet",
+                    "solution": "Buchungsmethode auf Komponenten/Arbeitsgängen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Automatisch gebuchte Mengen nicht nochmals manuell buchen; Korrekturprozess prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Materialverbrauch buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Materialverbrauch buchen",
+      "description": "Verwendete Komponenten über Verbrauchs- oder Produktionsbuchblatt erfassen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verbrauchs Buch.-Blatt / Produktions Buch.-Blatt",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Komponentenbestand sinkt; Kosten gehen in Fertigungsauftrag ein"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verwendete Komponenten über Verbrauchs- oder Produktionsbuchblatt erfassen und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebener Auftrag",
+                  "Material tatsächlich verbraucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verbrauchs Buch.-Blatt oder Produktions Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Auftragsnr., Komponente, Lagerort und tatsächliche Menge erfassen"
+                  },
+                  {
+                    "text": "Tracking und ggf. Lagerentnahme prüfen"
+                  },
+                  {
+                    "text": "Buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Materialverbrauch",
+                "columns": [
+                  "Komponente",
+                  "Soll",
+                  "Ist"
+                ],
+                "rows": [
+                  [
+                    "Rahmen",
+                    "10",
+                    "10"
+                  ],
+                  [
+                    "Räder",
+                    "20",
+                    "21"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Das zusätzliche Rad ist als tatsächlicher Mehrverbrauch oder Fehlbuchung zu klären."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Negative Artikelposten, Wertposten; Materialkosten fließen in Produktion/WIP"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nicht genug Bestand oder doppelte Verbrauchsbuchung",
+                    "cause": "Falscher Lagerplatz bzw. automatische Buchung schon erfolgt",
+                    "solution": "Verfügbarkeit und gebuchten Verbrauch je Komponente prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falschen Verbrauch über auftragsbezogene Gegenbuchung bzw. Standardkorrektur berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Istmeldungen und Zeiten buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Istmeldungen und Zeiten buchen",
+      "description": "Tatsächliche Arbeitsgänge, Zeiten und Gutmenge erfassen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Istmeldungs Buch.-Blatt / Produktions Buch.-Blatt",
+      "document": "Kapazitätsposten / Artikelposten",
+      "effects": [
+        {
+          "text": "Kapazitätsverbrauch und Ausbringung dokumentiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächliche Arbeitsgänge, Zeiten und Gutmenge erfassen und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebener Auftrag mit Arbeitsgängen",
+                  "Istzeiten und Gutmenge bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Istmeldungs Buch.-Blatt oder Produktions Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Arbeitsgang, Rüst- und Laufzeit, Ausschuss und Ausbringung erfassen"
+                  },
+                  {
+                    "text": "Auftragszeile und Einheit prüfen"
+                  },
+                  {
+                    "text": "Buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kapazitätsposten und Kosten; bei letzter Arbeitsgang-Ausbringung Zugang des Fertigartikels"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand erhöht sich nicht",
+                    "cause": "Nur Zwischenarbeitsgang rückgemeldet",
+                    "solution": "Arbeitsplan und letzte Operation prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche Istmeldung mit zugehöriger Standardkorrektur rückgängig machen, keine allgemeine Lagerkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsauftrag beenden",
+                    "step": "n5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Fertigungsauftrag beenden",
+      "description": "Vollständigkeit von Verbrauch und Ausbringung prüfen; Status auf beendet setzen.",
+      "actor": "Produktion",
+      "bcPage": "Freigegebene Fert.-Aufträge",
+      "document": "Beendeter Fertigungsauftrag",
+      "effects": [
+        {
+          "text": "Fertigung abgeschlossen; endgültige Kostenregulierung möglich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vollständigkeit von Verbrauch und Ausbringung prüfen; Status auf beendet setzen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verbrauch, Ausbringung und Zeiten vollständig",
+                  "offene Lageraktivitäten geklärt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Soll-Ist und Restmengen prüfen"
+                  },
+                  {
+                    "text": "Status ändern auf Beendet"
+                  },
+                  {
+                    "text": "automatische Rückwärtsbuchung vor Abschluss berücksichtigen"
+                  },
+                  {
+                    "text": "Endstatus kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftrag abgeschlossen; Kostenregulierung kann endgültige Kosten berechnen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Verbrauch oder Ausbringung fehlt",
+                    "cause": "Rückmeldungen unvollständig oder automatische Buchung noch offen",
+                    "solution": "Auftragsposten und Buchungsmethoden prüfen; Sonderfall ohne Output fachlich klären",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beendeten Auftrag nicht ungeprüft ändern; unterstützte Korrekturoptionen abhängig von Version und Status prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kosten regulieren",
+                    "step": "n6"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "type": "task",
+      "title": "Kosten regulieren",
+      "description": "Herstellkosten und Wertposten nachbearbeiten bzw. Kostenregulierung ausführen.",
+      "actor": "Produktion",
+      "bcPage": "Lagerregulierung – Artikelposten",
+      "document": "Wertposten",
+      "effects": [
+        {
+          "text": "Istkosten und Bestandsbewertung nach Einrichtung aktualisiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Herstellkosten und Wertposten nachbearbeiten bzw. Kostenregulierung ausführen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Beendeter Produktionsauftrag",
+                  "Material- und Kapazitätskosten gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerregulierung – Artikelposten (Adjust Cost - Item Entries) ausführen bzw. Automatik prüfen"
+                  },
+                  {
+                    "text": "Wertposten und Fertigungskosten analysieren"
+                  },
+                  {
+                    "text": "Lagerkosten in FiBu buchen falls erforderlich"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Vereinfachte Herstellkosten",
+                "columns": [
+                  "Kostenart",
+                  "Betrag"
+                ],
+                "rows": [
+                  [
+                    "Material",
+                    "600 €"
+                  ],
+                  [
+                    "Kapazität",
+                    "300 €"
+                  ],
+                  [
+                    "Gemeinkosten",
+                    "100 €"
+                  ],
+                  [
+                    "Gesamtkosten",
+                    "1.000 €"
+                  ],
+                  [
+                    "Gutmenge",
+                    "10 Stück"
+                  ],
+                  [
+                    "Rechnerischer Stückwert",
+                    "100 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Beispiel ohne Ausschuss, Fremdarbeit oder Standardkostenabweichung. Die tatsächliche Bewertung erfolgt nach Kostenverfahren und Buchungseinrichtung."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Endgültige Kosten und ggf. Standardkostenabweichungen; WIP wird im vorgesehenen Kostenprozess abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "WIP-Restbetrag",
+                    "cause": "Kostenregulierung ausstehend oder Auftrag nicht beendet",
+                    "solution": "Auftragsstatus, Wertposten und Sachposten kontrollieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine pauschale WIP-Ausbuchung ohne Ursachenklärung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Produktion",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Buchungsmethoden, Lagerhandling, Kostenverfahren und Einrichtung beeinflussen die Buchungswirkung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fertigerzeugnis und Kosten abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelposten, Kapazitätsposten und Wertposten kontrollieren"
+                  },
+                  {
+                    "text": "geplante gegen tatsächliche Kosten vergleichen"
+                  },
+                  {
+                    "text": "Lagerbestand und Auftragsstatus dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fertigungsprozess abgeschlossen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Herstellkosten weichen ab",
+                    "cause": "Mehrverbrauch, Zeitabweichung oder Kostenänderung",
+                    "solution": "Abweichungen je Kostenart analysieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nachträgliche Kostenänderungen über vorgesehenen Regulierungsprozess verarbeiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Fertigungsaufträge anlegen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+          },
+          {
+            "title": "Fertigung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing"
+          },
+          {
+            "title": "Istmeldung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity"
+          },
+          {
+            "title": "Korrektur von Fertigungsbuchungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+          },
+          {
+            "title": "Kosten beendeter Aufträge",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "n6"
+    },
+    {
+      "id": "e7",
+      "from": "n6",
+      "to": "end"
+    }
+  ]
+}

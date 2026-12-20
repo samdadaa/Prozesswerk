@@ -1,0 +1,840 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-dimensions",
+  "version": "1.0.0",
+  "title": "Dimensionen einrichten",
+  "summary": "Geschäftsvorfälle für Kostenstellen und weitere Auswertungsmerkmale klassifizieren.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geschäftsvorfälle für Kostenstellen und weitere Auswertungsmerkmale klassifizieren.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Geschäftsvorfälle für Kostenstellen und weitere Auswertungsmerkmale klassifizieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Controlling- und Berichtskonzept abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Benötigte Merkmale wie Kostenstelle, Abteilung und Projekt definieren"
+                  },
+                  {
+                    "text": "Werteverantwortliche, Pflichtregeln und Hierarchien festlegen"
+                  },
+                  {
+                    "text": "globale Dimensionen bewusst auswählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auswertungskonzept ohne Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zu viele redundante Dimensionen",
+                    "cause": "Merkmale und Stammdaten doppelt modelliert",
+                    "solution": "Berichtsanforderungen und vorhandene Felder abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Neue Dimension nur bei klarer fachlicher Notwendigkeit anlegen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Dimensionen definieren",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Dimensionen definieren",
+      "description": "Beispielsweise Kostenstelle und Abteilung als Dimensionen anlegen.",
+      "actor": "Controller",
+      "bcPage": "Dimensionen",
+      "document": "Dimension",
+      "effects": [
+        {
+          "text": "Auswertungsmerkmal definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beispielsweise Kostenstelle und Abteilung als Dimensionen anlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionskonzept freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Dimensionen (Dimensions) öffnen"
+                  },
+                  {
+                    "text": "Codes und Namen anlegen"
+                  },
+                  {
+                    "text": "in Finanzbuchhaltung Einrichtung zwei globale und bis zu acht Shortcut-Dimensionen insgesamt definieren"
+                  },
+                  {
+                    "text": "bereits verwendete globale Dimensionen nur über vorgesehenen Änderungsprozess ändern"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Merkmale stehen zur Klassifikation bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Neue Dimension nicht direkt auf Belegzeile sichtbar",
+                    "cause": "Nicht als Shortcut-Dimension eingerichtet",
+                    "solution": "Direkt über Dimensionen-Aktion öffnen oder Shortcut-Zuweisung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Globale Dimensionen im produktiven System nicht unkoordiniert ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Dimensionswerte anlegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Dimensionswerte anlegen",
+      "description": "Zulässige Werte und ggf. Hierarchie erfassen.",
+      "actor": "Controller",
+      "bcPage": "Dimensionswerte",
+      "document": "Dimensionswert",
+      "effects": [
+        {
+          "text": "Klassifikationen verfügbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zulässige Werte und ggf. Hierarchie erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Dimensionswerte (Dimension Values) je Dimension öffnen"
+                  },
+                  {
+                    "text": "Code, Name und Typ pflegen"
+                  },
+                  {
+                    "text": "für buchbare Werte Standard verwenden"
+                  },
+                  {
+                    "text": "bei Summenstrukturen Anfangs-/Endsumme und Summenformel prüfen"
+                  },
+                  {
+                    "text": "gesperrte Werte berücksichtigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel für Dimensionswerte",
+                "columns": [
+                  "Dimension",
+                  "Code",
+                  "Name"
+                ],
+                "rows": [
+                  [
+                    "KOSTENSTELLE",
+                    "100",
+                    "Vertrieb"
+                  ],
+                  [
+                    "KOSTENSTELLE",
+                    "200",
+                    "Lager"
+                  ],
+                  [
+                    "KOSTENSTELLE",
+                    "300",
+                    "IT"
+                  ],
+                  [
+                    "PROJEKT",
+                    "P-001",
+                    "Einführung ERP"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zulässige Klassifikationswerte stehen bereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Dimensionswert nicht buchbar",
+                    "cause": "Wert gesperrt oder Summenwert statt Einzelwert",
+                    "solution": "Typ und Sperre prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht mehr verwendete Werte sperren, vorhandene Buchungshistorie erhalten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Standarddimensionen zuordnen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Standarddimensionen zuordnen",
+      "description": "Vorgaben und Wertbuchungsregeln bei relevanten Stammdaten hinterlegen.",
+      "actor": "Controller",
+      "bcPage": "Vorgabedimensionen",
+      "document": "Standarddimension",
+      "effects": [
+        {
+          "text": "Belege erhalten Vorschläge und Prüfregeln"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vorgaben und Wertbuchungsregeln bei relevanten Stammdaten hinterlegen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Stammdaten und Dimensionswerte vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Standarddimensionen (Default Dimensions) je Debitor, Kreditor, Artikel, Sachkonto oder Lagerort öffnen"
+                  },
+                  {
+                    "text": "Wert und Wertbuchungsregel erfassen"
+                  },
+                  {
+                    "text": "Dimensionsprioritäten nach Quellcode und Dimensionskombinationen prüfen"
+                  },
+                  {
+                    "text": "Konflikte mit Belegkopf und Zeile testen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Wertbuchungsregeln",
+                "columns": [
+                  "Regel (Englisch)",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Leer",
+                    "Vorgabewert kann geändert bzw. gelöscht werden"
+                  ],
+                  [
+                    "Code Mandatory",
+                    "Ein zulässiger Wert muss vorhanden sein"
+                  ],
+                  [
+                    "Same Code",
+                    "Genau der konfigurierte Wert muss verwendet werden"
+                  ],
+                  [
+                    "No Code",
+                    "Diese Dimension darf nicht belegt sein"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die Kombination aus den Vorgaben aller beteiligten Datensätze und den Dimensionsprioritäten bestimmt den tatsächlich vorgeschlagenen Wert."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Automatische Vorschläge und Validierung bei Belegen und Buchblättern"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Dimension muss angegeben werden oder Wert ist unzulässig",
+                    "cause": "Pflichtregel, gleicher Code, Kombination oder Priorität verletzt",
+                    "solution": "Dimensionswerte und Vorgaben aller beteiligten Stammdaten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vorgaben nicht pauschal deaktivieren, um einen Beleg zu buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auswertung testen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Auswertung testen",
+      "description": "Belegdaten mit Dimensionen prüfen und Beispielbuchung in Testmandant auswerten.",
+      "actor": "Controller",
+      "bcPage": "Sachposten",
+      "document": "Dimensionssatz",
+      "effects": [
+        {
+          "text": "Auswertung nach Dimension möglich"
+        }
+      ],
+      "knowledge": {
+        "lead": "Belegdaten mit Dimensionen prüfen und Beispielbuchung in Testmandant auswerten.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Testmandant und repräsentativer Beleg vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Beleg erstellen"
+                  },
+                  {
+                    "text": "Dimensionen im Kopf und in den Zeilen öffnen"
+                  },
+                  {
+                    "text": "übernommene Werte und Konflikte prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau verwenden"
+                  },
+                  {
+                    "text": "Testbuchung ausführen"
+                  },
+                  {
+                    "text": "Sachposten und Analyseansicht kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel: Aufwandsbuchung",
+                "columns": [
+                  "Buchungszeile",
+                  "Betrag",
+                  "Kostenstelle"
+                ],
+                "rows": [
+                  [
+                    "IT-Aufwand",
+                    "600 €",
+                    "300"
+                  ],
+                  [
+                    "Lageraufwand",
+                    "400 €",
+                    "200"
+                  ],
+                  [
+                    "Gesamtaufwand",
+                    "1.000 €",
+                    "—"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Dimensionen ändern nicht die Summe des Sachkontos, ermöglichen aber die getrennte Auswertung."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Dimensionen werden in Dimensionssätzen gespeichert und in Posten ausgewertet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bericht zeigt falsche Kostenstelle",
+                    "cause": "Abweichender Zeilenwert oder Analyseansicht nicht aktualisiert",
+                    "solution": "Gebuchte Sachposten, Dimensionssatz und Analysefilter prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Sachpostendimensionen ggf. über Standard-Dimensionskorrektur berichtigen; andere Nebenbücher werden dadurch nicht automatisch geändert"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Controller",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Lokalisierung, Berechtigungen, Module, Stammdaten und Buchungseinrichtungen beeinflussen den Ablauf. Konten, Beträge, Codes und Konditionen sind illustrative Beispiele, keine verbindliche Kontierungs- oder Steuerempfehlung. Änderungen zuerst in einer Testumgebung prüfen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionsregeln und Auswertung geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Pflichtregeln und Kombinationen dokumentieren"
+                  },
+                  {
+                    "text": "Verantwortliche schulen"
+                  },
+                  {
+                    "text": "Berichtsfilter und Aktualisierung von Analyseansichten festlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verlässliche Auswertungsgrundlage"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Alte Posten ohne neuen Wert",
+                    "cause": "Default-Dimensionen wirken nicht rückwirkend",
+                    "solution": "Historie und zulässige Korrekturverfahren prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine direkte Änderung von Dimensionssatz-ID oder gebuchten Posten"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Analyseansichten verwenden",
+                    "process": "controlling-analysis-view"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Dimensionen verwenden",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+          },
+          {
+            "title": "Dimensionskorrektur",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

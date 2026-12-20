@@ -1,0 +1,625 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-adjust",
+  "version": "1.0.0",
+  "title": "Bestandskorrektur",
+  "summary": "Nicht aus Belegen resultierende Mehr- oder Fehlmengen erfassen.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Nicht aus Belegen resultierende Mehr- oder Fehlmengen erfassen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Nicht aus Belegen resultierende Mehr- oder Fehlmengen erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Physische Abweichung festgestellt",
+                  "Lagerort und Artikel bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ursache ermitteln"
+                  },
+                  {
+                    "text": "Offene Einkaufs-, Verkaufs- und Umlagerungsbelege zuerst prüfen"
+                  },
+                  {
+                    "text": "Bei echter Mehr-/Fehlmenge Artikel Buch.-Blatt oder erweiterten Lagerkorrekturprozess wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Fehlerursache entscheidet",
+                "columns": [
+                  "Ursache",
+                  "Werkzeug"
+                ],
+                "rows": [
+                  [
+                    "Fehlende physische Menge",
+                    "Negativer Ausgleich"
+                  ],
+                  [
+                    "Zusätzliche physische Menge",
+                    "Positiver Ausgleich"
+                  ],
+                  [
+                    "Falscher Lagerort/Platz",
+                    "Umlagerung oder Bewegung"
+                  ],
+                  [
+                    "Falscher Wert, Menge stimmt",
+                    "Neubewertung"
+                  ],
+                  [
+                    "Vergessener Einkaufsbeleg",
+                    "Ursprünglichen Beleg buchen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Korrekturgrund geklärt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand fehlt nur auf bestimmtem Lagerplatz",
+                    "cause": "Ware steht auf anderem Platz",
+                    "solution": "Lagerplatzbewegung statt Bestandsabgang verwenden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für Wertkorrektur ohne Mengenänderung Neubewertungsbuchblatt verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Korrekturgrund erfassen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Korrekturgrund erfassen",
+      "description": "Artikel, Lagerort, Art der Abweichung und Menge ermitteln.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikel Buch.-Blatt",
+      "document": "Artikelbuchblattzeile",
+      "effects": [
+        {
+          "text": "Korrektur nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikel, Lagerort, Art der Abweichung und Menge ermitteln.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nachweis der Abweichung",
+                  "zulässige Buchblattvorlage"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Neuer Beleg mit Artikel, Lagerort, Variante und Belegnummer"
+                  },
+                  {
+                    "text": "Für Mehrmenge positiver Ausgleich, für Fehlmenge negativer Ausgleich"
+                  },
+                  {
+                    "text": "Verantwortlichen und Grund dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Korrekturzeile"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsche Buchungsart",
+                    "cause": "Mengenänderung mit Einkauf oder Verkauf verwechselt",
+                    "solution": "Geschäftsvorfall und Buchungsart abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Buchung korrigieren; Liefer-/Rechnungsfehler im Ursprungsbeleg behandeln"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchungsdaten prüfen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Buchungsdaten prüfen",
+      "description": "Positiven oder negativen Ausgleich, Buchungsdatum und ggf. Verfolgungsnummern erfassen.",
+      "actor": "Lagerverantwortlicher",
+      "bcPage": "Artikel Buch.-Blatt",
+      "document": "Artikelbuchblattzeile",
+      "effects": [
+        {
+          "text": "Korrektur vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Positiven oder negativen Ausgleich, Buchungsdatum und ggf. Verfolgungsnummern erfassen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Buchungsdatum und Kontierung zulässig",
+                  "tatsächliche Menge bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Menge und Einheit prüfen"
+                  },
+                  {
+                    "text": "Serien-/Chargennummern zuordnen"
+                  },
+                  {
+                    "text": "Bei Mehrmenge Einstandskosten sachlich begründen"
+                  },
+                  {
+                    "text": "Dimensionen und Lagerbuchungseinrichtung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchungsreife Zeile ohne Posten"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerplatz oder Nummer fehlt",
+                    "cause": "Lagerplatzpflicht oder Trackingregel greift",
+                    "solution": "Passende Lagerplatz- und Trackingdaten erfassen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei gesteuertem Lager Lager-Artikel Buch.-Blatt und Lagerausgleich statt reinem Artikelbuchblatt verwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Korrektur buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Korrektur buchen",
+      "description": "Artikelbuchblatt buchen.",
+      "actor": "Business Central",
+      "bcPage": "Artikel Buch.-Blatt",
+      "document": "Artikelposten / Wertposten",
+      "effects": [
+        {
+          "text": "Bestand verändert sich; Sachkontenwirkung abhängig von Kosteneinrichtung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Artikelbuchblatt buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Korrektur geprüft und freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsvorschau sofern verfügbar"
+                  },
+                  {
+                    "text": "Artikelbuchblatt buchen"
+                  },
+                  {
+                    "text": "Artikel- und Wertposten kontrollieren"
+                  },
+                  {
+                    "text": "Kostenregulierung bzw. Lagerkosten buchen gemäß Einrichtung"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: 3 Stück Schwund à 20 €",
+                "condition": "Vereinfachte Darstellung nach vollständiger Lagerkostenbuchung; tatsächliche Konten und Kostenmethode können abweichen.",
+                "lines": [
+                  {
+                    "account": "Lagerregulierung / Bestandsverlust",
+                    "debit": "60 €"
+                  },
+                  {
+                    "account": "Lagerbestand",
+                    "credit": "60 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelmenge und Lagerwert verändern sich; FiBu-Wirkung abhängig von Kostenbuchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kontierung fehlt",
+                    "cause": "Kombination Lagerort und Lagerbuchungsgruppe oder Ausgleichskonto fehlt",
+                    "solution": "Lagerbuchungseinrichtung und Buchungsmatrix prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte falsche Mengen mit freigegebener Gegenbuchung berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Lagerverantwortlicher",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Einrichtung und tatsächlicher Geschäftsvorfall bestimmen die Buchungswirkung.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bestand korrigiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelposten nach Belegnummer filtern"
+                  },
+                  {
+                    "text": "Sollbestand mit physischem Bestand vergleichen"
+                  },
+                  {
+                    "text": "Grund und Wertänderung dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abweichung bereinigt, sofern Lager- und Artikelbestand abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerwert nicht aktualisiert",
+                    "cause": "Kostenregulierung oder Lagerkostenbuchung ausstehend",
+                    "solution": "Wertposten und Lagerwertabstimmung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei reinem Wertfehler Neubewertung prüfen, nicht erneut Menge korrigieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Inventur, Korrektur und Umbuchung",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

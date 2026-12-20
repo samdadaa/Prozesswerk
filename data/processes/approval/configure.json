@@ -1,0 +1,756 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "approval-configure",
+  "version": "1.0.0",
+  "title": "Genehmigungsworkflow einrichten",
+  "summary": "Eine Einkaufsbestellung mit Genehmigungspflicht absichern.",
+  "module": "approval",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Eine Einkaufsbestellung mit Genehmigungspflicht absichern.",
+      "actor": "Administrator",
+      "knowledge": {
+        "lead": "Eine Einkaufsbestellung mit Genehmigungspflicht absichern.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigaberichtlinie, verantwortliche Personen und Testmandant vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Genehmigungspflicht nach Belegart und Betrag definieren"
+                  },
+                  {
+                    "text": "einfache Genehmigung, Genehmigerkette oder Workflowbenutzergruppe wählen"
+                  },
+                  {
+                    "text": "Zuständigkeit, Frist und Vertretung abstimmen"
+                  },
+                  {
+                    "text": "Berechtigungen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigabekonzept ohne Buchung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Unklare Freigabehierarchie",
+                    "cause": "Betragsgrenzen und Rollen nicht abgestimmt",
+                    "solution": "Richtlinie schriftlich festlegen; Grenzwerte und Ausnahmen testen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine pauschalen Genehmigungsrechte zur Fehlerumgehung vergeben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmiger einrichten",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          },
+          {
+            "title": "Workflows erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
+          },
+          {
+            "title": "Workflows einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Genehmiger einrichten",
+      "description": "Genehmigungsbenutzer, Vertretung und Freigabegrenzen definieren.",
+      "actor": "Administrator",
+      "bcPage": "Genehmigungsbenutzereinrichtung",
+      "document": "Genehmigungsbenutzer",
+      "effects": [
+        {
+          "text": "Freigabeverantwortung festgelegt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Genehmigungsbenutzer, Vertretung und Freigabegrenzen definieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "BC-Benutzer und Genehmiger bekannt",
+                  "benötigte Rechte vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Genehmigungsbenutzereinrichtung (Approval User Setup) öffnen"
+                  },
+                  {
+                    "text": "zuständige Genehmiger zuerst anlegen"
+                  },
+                  {
+                    "text": "Benutzer-ID, Genehmiger-ID, Einkaufsgenehmigungslimit bzw. unbegrenzt, Stellvertreter und ggf. Genehmigungsadministrator pflegen"
+                  },
+                  {
+                    "text": "Ketten auf Vollständigkeit und Schleifen prüfen"
+                  },
+                  {
+                    "text": "Benachrichtigungseinstellungen konfigurieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Beispiel einer Freigabekette",
+                "columns": [
+                  "Rolle",
+                  "Beispielgrenze",
+                  "Aufgabe"
+                ],
+                "rows": [
+                  [
+                    "Einkäufer",
+                    "Keine eigene Freigabe",
+                    "Antrag stellen"
+                  ],
+                  [
+                    "Einkaufsleitung",
+                    "5.000 €",
+                    "Anträge bis zur konfigurierten Grenze"
+                  ],
+                  [
+                    "Geschäftsführung",
+                    "Unbegrenzt",
+                    "Höhere Beträge gemäß Workflow"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Fiktive Beträge. Bei einer Genehmigerkette, direktem Genehmiger, erstem qualifizierten Genehmiger oder einer Workflowbenutzergruppe ergibt sich der tatsächliche Ablauf aus der gewählten Genehmigerart und Grenzlogik. Vertretung und Eskalation separat einrichten."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Genehmigerzuordnung und Freigabegrenzen eingerichtet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kein ausreichender Genehmiger oder Schleife",
+                    "cause": "Vorgesetzter fehlt oder verweist auf Antragsteller; Limit nicht ausreichend",
+                    "solution": "Genehmigerkette und Basiswährungsgrenzen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rechte und Vertreter kontrolliert korrigieren; unbegrenzte Genehmigung nur rollenbezogen vergeben"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Workflow erstellen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          },
+          {
+            "title": "Workflows erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
+          },
+          {
+            "title": "Workflows einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Workflow erstellen",
+      "description": "Vorlage für Einkaufsgenehmigung wählen und Ereignisse, Bedingungen, Reaktionen konfigurieren.",
+      "actor": "Administrator",
+      "bcPage": "Workflows",
+      "document": "Genehmigungsworkflow",
+      "effects": [
+        {
+          "text": "Freigaberegeln definiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vorlage für Einkaufsgenehmigung wählen und Ereignisse, Bedingungen, Reaktionen konfigurieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Genehmigungsbenutzer und Freigaberegeln definiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Workflows öffnen"
+                  },
+                  {
+                    "text": "Workflow aus Vorlage erstellen (New Workflow from Template)"
+                  },
+                  {
+                    "text": "Purchase Order Approval Workflow wählen"
+                  },
+                  {
+                    "text": "Ereignis, Belegbedingungen und Reaktionen prüfen"
+                  },
+                  {
+                    "text": "Genehmigertyp, Grenzwerttyp, Fristen, Benachrichtigung sowie Reaktionen bei Annahme, Ablehnung und Storno konfigurieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Workflow-Bausteine",
+                "columns": [
+                  "Element",
+                  "Beispiel"
+                ],
+                "rows": [
+                  [
+                    "Ereignis",
+                    "Genehmigungsanforderung wird gesendet"
+                  ],
+                  [
+                    "Bedingung",
+                    "Einkaufsbestellung erfüllt Betragskriterium"
+                  ],
+                  [
+                    "Reaktion",
+                    "Genehmigungsanforderung erstellen und Verarbeitung einschränken"
+                  ],
+                  [
+                    "Folgereaktion",
+                    "Nach vollständiger Genehmigung Beleg freigeben"
+                  ],
+                  [
+                    "Ablehnung / Abbruch",
+                    "Vorgesehene Rückgabe und Aufhebung der Einschränkung"
+                  ]
+                ]
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "title": "Workflow-Prinzip",
+                "nodes": [
+                  {
+                    "id": "s0",
+                    "label": "Ereignis",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s1",
+                    "label": "Bedingung prüfen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Reaktion ausführen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Anfrage bearbeiten",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Folgereaktion",
+                    "kind": "step"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "s0",
+                    "to": "s1"
+                  },
+                  {
+                    "from": "s1",
+                    "to": "s2"
+                  },
+                  {
+                    "from": "s2",
+                    "to": "s3"
+                  },
+                  {
+                    "from": "s3",
+                    "to": "s4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Workflow-Definition, noch nicht aktiv"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Workflow wird nicht ausgelöst oder trifft ungewollte Belege",
+                    "cause": "Bedingung falsch oder passende Reaktion fehlt",
+                    "solution": "Belegart, Betragsfilter und Workflowzweige prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Workflowvorlage als Ausgangspunkt nutzen; Änderungen an aktiven Abläufen geplant vornehmen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Workflow aktivieren",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          },
+          {
+            "title": "Workflows erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
+          },
+          {
+            "title": "Workflows einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Workflow aktivieren",
+      "description": "Workflow aktivieren und mit Testbestellung prüfen.",
+      "actor": "Administrator",
+      "bcPage": "Workflows",
+      "document": "Aktiver Workflow",
+      "effects": [
+        {
+          "text": "Genehmigung greift bei zutreffenden Bedingungen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Workflow aktivieren und mit Testbestellung prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Workflow vollständig konfiguriert",
+                  "Testbenutzer und Testbestellungen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Workflow aktivieren"
+                  },
+                  {
+                    "text": "als Antragsteller Testbestellung einreichen"
+                  },
+                  {
+                    "text": "mit getrenntem Genehmiger genehmigen/ablehnen"
+                  },
+                  {
+                    "text": "Betragsgrenzen, Mehrstufen, Vertreter, Storno, Benachrichtigung und Buchungssperre testen"
+                  },
+                  {
+                    "text": "Status und Genehmigungsposten dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktiver und getesteter Workflow; keine Buchung allein durch Aktivierung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung lässt sich ohne Genehmigung freigeben oder blockiert unerwartet",
+                    "cause": "Bedingung, Reaktion, Berechtigung oder paralleler Workflow falsch",
+                    "solution": "Workflow und Testfälle prüfen; auch direkte Freigabe-/Buchungswege testen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Produktive Änderung erst nach Test; offene Genehmigungsvorgänge vor Deaktivierung prüfen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          },
+          {
+            "title": "Workflows erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
+          },
+          {
+            "title": "Workflows einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Administrator",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Marketing-Einrichtung, Berechtigungen, Workflowbedingungen, Belegarten und Genehmigerzuordnung beeinflussen den Ablauf. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Genehmigungstests bestanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Workflowcode, Rollen, Vertreter, Bedingungen und Testergebnisse dokumentieren"
+                  },
+                  {
+                    "text": "Benutzer schulen und produktive Einführung abstimmen"
+                  },
+                  {
+                    "text": "Benachrichtigungs- und Eskalationsprozess überwachen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigabeprozess einsatzbereit"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nach Benutzerwechsel keine Freigaben",
+                    "cause": "Genehmigungsbenutzereinrichtung oder Vertretung veraltet",
+                    "solution": "Zuständigkeiten regelmäßig prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Workflowänderungen kontrolliert versionieren und erneut testen"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Einkaufsgenehmigung durchführen",
+                    "process": "approval-purchase"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Genehmigungsbenutzer einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          },
+          {
+            "title": "Workflows erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
+          },
+          {
+            "title": "Workflows einrichten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

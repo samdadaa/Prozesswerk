@@ -1,0 +1,841 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-depreciation",
+  "version": "1.0.0",
+  "title": "Anlagenabschreibung",
+  "summary": "Periodische Abschreibung nach AfA-Buch berechnen und buchen.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Periodische Abschreibung nach AfA-Buch berechnen und buchen.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Periodische Abschreibung nach AfA-Buch berechnen und buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Aktivierte Anlagen und bewertungsrelevante AfA-Bücher vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Abschreibungsstichtag bestimmen"
+                  },
+                  {
+                    "text": "Buchungsperioden und AfA-Journalnamen kontrollieren"
+                  },
+                  {
+                    "text": "neue Zugänge und Abgänge der Periode abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AfA-Lauf vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Anschaffung noch nicht gebucht",
+                    "cause": "Anlagenkarte ohne wertmäßigen Zugang",
+                    "solution": "Anlagenposten und Anschaffungskosten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zugang zuerst ordnungsgemäß buchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "AfA-Parameter prüfen",
+                    "step": "n1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "AfA-Parameter prüfen",
+      "description": "Bewertungsbuch, Methode, Zeitraum und aktivierte Anlagen kontrollieren.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagen-AfA-Bücher",
+      "document": "AfA-Parameter",
+      "effects": [
+        {
+          "text": "Berechnungsbasis geprüft"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bewertungsbuch, Methode, Zeitraum und aktivierte Anlagen kontrollieren.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anlagen-AfA-Bücher und Anlagenbuchungsgruppen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagen-AfA-Bücher öffnen"
+                  },
+                  {
+                    "text": "Methode, Startdatum, Nutzungsdauer bzw. Satz, letzte Abschreibung, Rest-/Endbuchwert und Integration prüfen"
+                  },
+                  {
+                    "text": "deaktivierte oder abgegangene Anlagen ausschließen soweit vorgesehen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "AfA-Methoden (Beispiele)",
+                "columns": [
+                  "Methode",
+                  "Prinzip"
+                ],
+                "rows": [
+                  [
+                    "Linear",
+                    "Gleichmäßige Verteilung über Nutzungsdauer"
+                  ],
+                  [
+                    "Degressiv",
+                    "Betrag nach definiertem Prozentsatz und Berechnungsart"
+                  ],
+                  [
+                    "Manuell",
+                    "AfA-Betrag wird selbst im passenden Anlagenbuchblatt erfasst"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Die im jeweiligen Bewertungsbuch fachlich zulässige Methode muss vorab festgelegt werden; BC kann abhängig von Methode, Datumslogik und Restwert unterschiedliche Beträge berechnen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Berechnungsbasis je Bewertungsbuch abgestimmt"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Keine oder zu geringe AfA",
+                    "cause": "Startdatum, Endbuchwert, abgegangene Anlage oder falsches Buch",
+                    "solution": "Anlagenstatistik und AfA-Einstellungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AfA-Parameter nicht rückwirkend ohne fachliche Prüfung ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abschreibung berechnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Abschreibung berechnen",
+      "description": "AfA-Berechnung für gewählte Anlagen und Stichtag ausführen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "AfA berechnen",
+      "document": "Anlagenbuchblattzeilen",
+      "effects": [
+        {
+          "text": "Abschreibungsbeträge vorgeschlagen"
+        }
+      ],
+      "knowledge": {
+        "lead": "AfA-Berechnung für gewählte Anlagen und Stichtag ausführen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "AfA-Parameter und Stichtag bestätigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "AfA berechnen (Calculate Depreciation) aufrufen"
+                  },
+                  {
+                    "text": "AfA-Buch, Anlagenfilter, Anlagenbuchungsdatum und Buchungsdatum passend wählen"
+                  },
+                  {
+                    "text": "Belegnummer und Buchblatt prüfen"
+                  },
+                  {
+                    "text": "Berechnung ausführen"
+                  },
+                  {
+                    "text": "erzeugte Zeilen kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Lineare AfA: vereinfachtes vollständiges Jahr",
+                "columns": [
+                  "Position",
+                  "Wert"
+                ],
+                "rows": [
+                  [
+                    "Anschaffungskosten",
+                    "12.000 €"
+                  ],
+                  [
+                    "Nutzungsdauer",
+                    "5 Jahre"
+                  ],
+                  [
+                    "Restwert",
+                    "0 €"
+                  ],
+                  [
+                    "Jahres-AfA",
+                    "2.400 €"
+                  ],
+                  [
+                    "Rechnerischer Monatswert",
+                    "200 €"
+                  ]
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Bei unterjährigen Anschaffungen oder abweichender Tagesberechnung kann der tatsächlich vorgeschlagene Betrag abweichen."
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte AfA-Vorschlagszeilen; noch keine Wertänderung"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelte Vorschlagszeilen",
+                    "cause": "Lauf erneut ausgeführt, ohne alte Zeilen zu prüfen",
+                    "solution": "Offene Zeilen und letzte gebuchte AfA vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Duplikate entfernen und Lauf kontrolliert wiederholen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abschreibung buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Abschreibung buchen",
+      "description": "Vorschlagszeilen kontrollieren und entsprechend Integration buchen.",
+      "actor": "Business Central",
+      "bcPage": "Anlagen-Fibu Buch.-Blatt / Anlagen Buch.-Blatt",
+      "document": "Anlagenposten und ggf. Sachposten",
+      "effects": [
+        {
+          "text": "Buchwert vermindert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vorschlagszeilen kontrollieren und entsprechend Integration buchen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vorschlagszeilen fachlich geprüft",
+                  "Buchungsdatum zulässig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagen-FiBu-Buchblatt für integrierte AfA bzw. Anlagen-Buchblatt für nicht integrierte AfA öffnen"
+                  },
+                  {
+                    "text": "AfA-Buchungsart, Datum, Betrag und Gegenkonten prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau sofern verfügbar"
+                  },
+                  {
+                    "text": "Buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "numbers",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Beispiel: integrierte Monats-AfA 200 €",
+                "condition": "Vereinfachte Kontierung über kumulierte Abschreibung, Betrag beispielhaft.",
+                "lines": [
+                  {
+                    "account": "Abschreibungsaufwand",
+                    "debit": "200 €"
+                  },
+                  {
+                    "account": "Kumulierte Abschreibung Maschinen",
+                    "credit": "200 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AfA-Anlagenposten; bei integrierter AfA Abschreibungsaufwand und kumulierte Abschreibung in FiBu"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Gegenkonto fehlt oder Buchungsdatum gesperrt",
+                    "cause": "Unvollständige Anlagenbuchungsgruppe oder Periodensperre",
+                    "solution": "Buchungseinrichtung und zulässige Daten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche AfA über zulässige Anlagenpostenstornierung korrigieren und Betrag neu berechnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchwert kontrollieren",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Buchwert kontrollieren",
+      "description": "Anlagenstatistik und gebuchte Werte prüfen.",
+      "actor": "Anlagenbuchhalter",
+      "bcPage": "Anlagenstatistik",
+      "document": "Anlagenwerte",
+      "effects": [
+        {
+          "text": "AfA nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Anlagenstatistik und gebuchte Werte prüfen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "AfA gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anlagenstatistik je AfA-Buch öffnen"
+                  },
+                  {
+                    "text": "Anschaffungskosten, kumulierte AfA und Buchwert abgleichen"
+                  },
+                  {
+                    "text": "bei integriertem Buch Anlagenposten gegen zugehörige Sachkonten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktualisierter Restbuchwert; Aufwand der Periode sichtbar"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchwert unter geplantem Endwert",
+                    "cause": "Falsche AfA-Parameter oder manuelle Buchung",
+                    "solution": "Einzelposten, Restwert und Berechnung nachvollziehen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Korrekturen am ursprünglichen Bewertungsbuch vornehmen, nicht durch beliebige Sachbuchung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abgeschlossen",
+                    "step": "end"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Anlagenbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "Business Central Standard. Deutsche Feld- und Aktionsbezeichnungen können je Version und Lokalisierung variieren; englische Aktionsnamen dienen zur Orientierung. Fehlerbilder sind sinngemäß. Bewertungsbuch, FiBu-Integration, Buchungsgruppen, Filter und Einrichtung beeinflussen die Ergebnisse. Die Beispiele erläutern BC und ersetzen keine fachliche Bilanzierungs- oder Steuerprüfung. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anlagenwerte und FiBu abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "AfA-Nachweis und Anlagenverzeichnis für Stichtag sichern"
+                  },
+                  {
+                    "text": "nächste Periodenberechnung vorbereiten"
+                  },
+                  {
+                    "text": "ggf. Planwerte mit Anlagen-Prognosebericht vergleichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschreibungsperiode abgeschlossen"
+              }
+            ]
+          },
+          {
+            "id": "error",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abweichung zwischen Bewertungsbüchern",
+                    "cause": "Unterschiedliche Bewertungsmethoden oder fehlende Buchung",
+                    "solution": "Je AfA-Buch separat prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchwertunterschiede nicht automatisch als Fehler behandeln"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlage verkaufen oder abgehen lassen",
+                    "process": "fixed-assets-disposal"
+                  },
+                  {
+                    "label": "Finanzbericht erstellen",
+                    "process": "controlling-financial-report"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Abschreibungen berechnen und buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize"
+          },
+          {
+            "title": "AfA-Bücher",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book"
+          },
+          {
+            "title": "Anlagenprognose",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

@@ -19,7 +19,8 @@ export interface KnowledgePanel {
   /** Container der Bereiche: [Panel, Trenner] – vom Workspace in `.work` eingefügt. */
   elements: HTMLElement[];
   toggleButton: HTMLButtonElement;
-  setStep(node: ProcessNode, stepNumber: number): void;
+  /** `key` identifiziert den Inhalt eindeutig (Prozess + Schritt); gleicher Schlüssel = kein Neuaufbau. */
+  setStep(node: ProcessNode, stepNumber: number, key?: string): void;
   setReducedMotion(value: boolean): void;
   isOpen(): boolean;
   destroy(): void;
@@ -29,12 +30,18 @@ export interface KnowledgePanel {
  * Optionaler Wissensbereich: links/rechts, in der Breite veränderbar, ein-/ausblendbar,
  * eigener Scrollbereich. Zeigt den Artikel zum aktuellen Schritt (oder die Kurzinfo).
  */
+/** Schlüssel bereits vollständig angezeigter Artikel (gilt für die Dauer der Seite, über Prozesswechsel hinweg). */
+const readKeys = new Set<string>();
+
 export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOptions): KnowledgePanel {
   /** Immer aktuelle Einstellungen (saveSettings ersetzt das Objekt). */
   const cfg = () => loadSettings();
   let reduced = opts.reducedMotion;
   let node: ProcessNode | undefined;
   let step = 1;
+  let nodeKey = '';
+  /** Schlüssel des aktuell aufgebauten Artikels; verhindert Neuaufbau bei unverändertem Schritt. */
+  let renderedKey: string | undefined;
   let sequencer: Sequencer | undefined;
   let offSequencer: (() => void) | undefined;
   let follow = true;
@@ -49,7 +56,10 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
   aside.id = 'kw-panel';
   aside.setAttribute('aria-label', 'Wissensbereich');
   const bar = el('div', 'kw-bar');
-  const barTitle = el('strong', 'kw-bar-title', 'Wissen');
+  const barText = el('div', 'kw-bar-text');
+  const barEyebrow = el('span', 'kw-bar-eyebrow', 'Wissen');
+  const barTitle = el('strong', 'kw-bar-title');
+  barText.append(barEyebrow, barTitle);
   const tools = el('div', 'kw-tools');
   const body = el('div', 'kw-body');
   body.tabIndex = -1;
@@ -68,9 +78,12 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
 
   const pause = button('Aufbau pausieren', () => (sequencer?.state === 'paused' ? sequencer.resume() : sequencer?.pause()), 'pause');
   const skip = button('Aufbau überspringen', () => skipAll(), 'skip');
+  skip.classList.add('kw-skip');
+  skip.append(el('span', '', 'Alles anzeigen'));
   const anim = button('Animation', () => {
     saveSettings({ animate: !cfg().animate });
     syncAnim();
+    renderedKey = undefined;
     render();
   }, 'spark');
   anim.classList.add('kw-anim');
@@ -80,7 +93,7 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
   }, 'swap');
   const close = button('Wissensbereich schließen', () => setOpen(false), 'close');
   tools.append(pause, skip, anim, swap, close);
-  bar.append(barTitle, tools);
+  bar.append(barText, tools);
   aside.append(bar, body);
 
   const animated = () => cfg().animate && !reduced;
@@ -131,6 +144,7 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
     } else {
       sequencer?.destroy();
       sequencer = undefined;
+      renderedKey = undefined;
       toggle.focus({ preventScroll: true });
     }
   }
@@ -147,18 +161,24 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
 
   function render() {
     if (!node || !cfg().open) return;
+    // Vorherigen Aufbau zuerst vollständig beenden (Timer, Listener), dann neu beginnen.
     offSequencer?.();
     sequencer?.destroy();
+    sequencer = undefined;
+    const key = nodeKey;
+    renderedKey = key;
     const built = buildArticle(node, 'Schritt ' + step, {
       navigate: opts.navigate,
       revealAll: () => skipAll(),
     });
-    barTitle.textContent = built.fallback ? 'Wissen · Kurzinfo' : 'Wissen';
+    barEyebrow.textContent = 'Wissen · Schritt ' + step + (built.fallback ? ' · Kurzinfo' : '');
+    barTitle.textContent = node.title;
     articleEl = built.element;
     body.replaceChildren(built.element);
-    body.scrollTop = 0;
-    follow = true;
-    const instant = !animated();
+    body.scrollTo({ top: 0, behavior: 'instant' });
+    // Bereits vollständig angezeigte Inhalte erscheinen bei erneuter Auswahl sofort.
+    const instant = !animated() || readKeys.has(key);
+    follow = !instant; // Sofortanzeige: nie mitscrollen, der Anfang bleibt sichtbar
     built.element.classList.toggle('kw-static', instant);
     if (!instant) prepare(built);
     // Mitscrollen: neu eingeblendete Einheit in den sichtbaren Bereich holen
@@ -171,9 +191,14 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
         if (over > 0) body.scrollBy({ top: over + 16, behavior: 'smooth' });
       },
     }));
-    sequencer = createSequencer(units, opts.speed);
-    offSequencer = sequencer.subscribe(syncSequencer);
-    sequencer.start(instant);
+    const current = createSequencer(units, opts.speed);
+    sequencer = current;
+    offSequencer = current.subscribe((state) => {
+      syncSequencer(state);
+      if (state === 'done') readKeys.add(key);
+    });
+    current.start(instant);
+    if (instant) body.scrollTo({ top: 0, behavior: 'instant' });
     syncSequencer(sequencer.state);
   }
 
@@ -216,15 +241,17 @@ export function createKnowledgePanel(host: HTMLElement, opts: KnowledgePanelOpti
   return {
     elements: [aside, resizer],
     toggleButton: toggle,
-    setStep(n, number) {
+    setStep(n, number, key = n.id) {
       node = n;
       step = number;
-      render();
+      nodeKey = key;
+      if (key !== renderedKey || !cfg().open) render();
     },
     setReducedMotion(value) {
       if (value === reduced) return;
       reduced = value;
       syncAnim();
+      renderedKey = undefined;
       render();
     },
     isOpen: () => cfg().open,

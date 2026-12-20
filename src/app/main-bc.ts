@@ -1,4 +1,5 @@
 import '../styles/base.css';
+import '../styles/knowledge.css';
 import { BusinessCentralHost, realBcBridge } from '../hosts/business-central/bc-host.ts';
 import { mountShell } from '../ui/shell.ts';
 import { createApp } from './app.ts';

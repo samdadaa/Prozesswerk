@@ -1,4 +1,5 @@
 import '../styles/base.css';
+import '../styles/knowledge.css';
 import { StandaloneHost } from '../hosts/standalone/standalone-host.ts';
 import { mountShell } from '../ui/shell.ts';
 import { createApp } from './app.ts';

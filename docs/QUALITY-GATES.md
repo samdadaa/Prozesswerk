@@ -44,3 +44,9 @@
 | BC | `bc` | eingebettet | `dist/bc/prozesswerk.{js,css}` → `platform/business-central/resources/` |
 
 **Nicht automatisiert prüfbar (offen):** AL-Kompilierung, Ausführung in BC-Sandbox, BC-CSP/Iframe-Verhalten, echte Browser-Matrix (nur Chrome headless), Screenreader-Test.
+
+## Wissensbereich
+- `npm run test`: Inline-Parser (inkl. unsichere Ziele), Wissensvalidierung (Fehlerfälle), Schema⇄Laufzeit-Abgleich, Referenzartikel (Quellen, Gültigkeit, Soll = Haben), `goToNode`, Sequencer (Fake-Timer), Breitenbegrenzung.
+- `npm run verify:dev`: Panel öffnen/schließen, Artikel aktualisiert sich beim Schrittwechsel, Wiedergabe pausiert beim Öffnen, Aufbau überspringen, Seitenwechsel, Breite per Tastatur und Ziehen, Einstellungen nach Neuladen, Vollbild, schmal (Wissen unter Visualisierung, kein Überlauf), Kurzinfo ohne Artikel.
+- `npm run verify:dist`: `learn.microsoft.com` ist als Linkziel zulässig; alle anderen externen URLs bleiben ein Fehler.
+- Nicht automatisiert geprüft: inhaltliche Richtigkeit gegenüber Microsoft Learn und der BC-Version (redaktionell).

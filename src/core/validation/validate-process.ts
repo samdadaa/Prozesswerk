@@ -22,9 +22,10 @@ import {
   type Json,
 } from './guards.ts';
 import { hasErrors, type ValidationResult } from './issues.ts';
+import { collectKnowledgeTargets, parseKnowledge } from './validate-knowledge.ts';
 
 const DEF_KEYS = ['$schema', 'schemaVersion', 'id', 'version', 'language', 'title', 'summary', 'module', 'startNodeId', 'nodes', 'edges', 'scenarios'];
-const NODE_KEYS = ['id', 'type', 'title', 'description', 'actor', 'bcPage', 'document', 'prerequisites', 'effects', 'notes', 'layout'];
+const NODE_KEYS = ['id', 'type', 'title', 'description', 'actor', 'bcPage', 'document', 'prerequisites', 'effects', 'notes', 'layout', 'knowledge'];
 const EDGE_KEYS = ['id', 'from', 'to', 'label', 'condition', 'isDefault', 'loop'];
 const SCENARIO_KEYS = ['id', 'title', 'description', 'decisions'];
 
@@ -78,6 +79,10 @@ function parseNode(c: Collector, raw: unknown, path: string): ProcessNode | unde
       checkUnknownKeys(c, l, ['x', 'y'], join(path, 'layout'));
       node.layout = { x: l.x, y: l.y };
     } else c.error('invalid-type', join(path, 'layout'), 'layout muss {x, y} mit endlichen Zahlen sein.');
+  }
+  if (raw.knowledge !== undefined) {
+    const k = parseKnowledge(c, raw.knowledge, join(path, 'knowledge'));
+    if (k) node.knowledge = k;
   }
   if (id === undefined || title === undefined || description === undefined || type === undefined) return undefined;
   return { ...node, id, type, title, description };
@@ -222,6 +227,15 @@ function checkSemantics(c: Collector, def: ProcessDefinition): void {
     };
     visit(start.id);
   }
+  // Wissensartikel: Linkziele im selben Prozess prüfen (Prozessübergreifendes prüft die Repository-Gesamtvalidierung)
+  def.nodes.forEach((n, i) => {
+    if (!n.knowledge) return;
+    for (const { path, target } of collectKnowledgeTargets(n.knowledge, `nodes[${i}].knowledge`, c)) {
+      const own = target.type === 'step' ? target.stepId : target.type === 'process' && target.processId === def.id ? target.stepId : undefined;
+      if (own && !nodeById.has(own)) c.error('unknown-step-link', path, `Verweis auf unbekannten Schritt "${own}" in Prozess "${def.id}".`);
+    }
+  });
+
   // Szenarien
   const scIds = new Set<string>();
   def.scenarios?.forEach((s, i) => {

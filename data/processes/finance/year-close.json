@@ -1,0 +1,885 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-year-close",
+  "version": "1.0.0",
+  "title": "Geschäftsjahresabschluss",
+  "summary": "Aufgelaufene GuV-Salden auf das Eigenkapitalkonto übertragen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Aufgelaufene GuV-Salden auf das Eigenkapitalkonto übertragen.",
+      "actor": "Finanzbuchhalter",
+      "prerequisites": [
+        "Fachlich abgestimmter Abschluss und Ergebnisvortragskonto."
+      ],
+      "notes": [
+        "Geschlossenes Geschäftsjahr allein sperrt nicht automatisch spätere Buchungen; zulässige Buchungsdaten getrennt prüfen."
+      ],
+      "knowledge": {
+        "lead": "Aufgelaufene GuV-Salden auf das Eigenkapitalkonto übertragen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aufgelaufene GuV-Salden auf das Eigenkapitalkonto übertragen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geschäftsjahr und Buchhaltungsperioden eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Abschlussstichtag bestimmen"
+                  },
+                  {
+                    "text": "Verantwortlichkeiten und Abschlusscheckliste festlegen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Perioden fehlen",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Buchhaltungsperioden prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Keine Perioden ohne Abstimmung schließen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschluss vorbereiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Abschluss vorbereiten",
+      "description": "Abstimmungen, Abschlussbuchungen, Lagerkosten und relevante Nebenbücher prüfen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Sachposten / Finanzberichte",
+      "document": "Abschlussdaten",
+      "effects": [
+        {
+          "text": "Buchungsdaten abgestimmt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abstimmungen, Abschlussbuchungen, Lagerkosten und relevante Nebenbücher prüfen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abstimmungen, Abschlussbuchungen, Lagerkosten und relevante Nebenbücher prüfen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nebenbücher und Abschlussbelege verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitoren, Kreditoren und Bank abstimmen"
+                  },
+                  {
+                    "text": "Lagerregulierung und Lagerkostenbuchung prüfen"
+                  },
+                  {
+                    "text": "Abschreibungen und Abgrenzungen buchen"
+                  },
+                  {
+                    "text": "Steuerkonten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nebenbuch stimmt nicht mit Sachkonto überein",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Buchungsgruppen und Direktbuchungen untersuchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Differenzen nachvollziehbar korrigieren; Abschluss erst danach fortsetzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geschäftsjahr schließen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Geschäftsjahr schließen",
+      "description": "Buchhaltungsperioden markieren und Geschäftsjahr schließen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Buchhaltungsperioden",
+      "document": "Geschäftsjahr",
+      "effects": [
+        {
+          "text": "Periodenstatus geschlossen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Buchhaltungsperioden markieren und Geschäftsjahr schließen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchhaltungsperioden markieren und Geschäftsjahr schließen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abschlussfreigabe und korrektes Geschäftsjahr"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchhaltungsperioden öffnen"
+                  },
+                  {
+                    "text": "Geschäftsjahr schließen (Close Year) ausführen"
+                  },
+                  {
+                    "text": "Markierungen kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Falsches Jahr ausgewählt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "vor Bestätigung abbrechen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Geschäftsjahresschließung ist im Standard nicht einfach rückgängig zu machen; vorab testen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "GuV-Nullstellung starten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "GuV-Nullstellung ausführen",
+      "description": "Abschlusslauf mit vorgesehenem Ergebnisvortragskonto und Buchblatt starten.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "GuV-Konten Nullstellung",
+      "document": "Abschlussbuchblatt",
+      "effects": [
+        {
+          "text": "Abschlusszeilen erzeugt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Abschlusslauf mit vorgesehenem Ergebnisvortragskonto und Buchblatt starten.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschlusslauf mit vorgesehenem Ergebnisvortragskonto und Buchblatt starten."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Geschäftsjahr geschlossen",
+                  "Ergebnisvortragskonto und FiBu-Buchblatt festgelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "GuV-Konten nullstellen (Close Income Statement) aufrufen"
+                  },
+                  {
+                    "text": "Jahresenddatum, Buchblatt und Ergebnisvortragskonto wählen"
+                  },
+                  {
+                    "text": "Dimensionsoptionen prüfen"
+                  },
+                  {
+                    "text": "Lauf starten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ergebnisvortragskonto oder Buchblatt fehlt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Einrichtung ergänzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Erzeugte ungebuchte Zeilen prüfen und bei Bedarf neu erzeugen; keine Duplikate behalten"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschlusszeilen prüfen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Abschlusszeilen buchen",
+      "description": "Erzeugte Abschlussbuchungen kontrollieren und buchen, sofern der Lauf nicht bereits gebucht hat.",
+      "actor": "Business Central",
+      "bcPage": "FiBu Buch.-Blatt",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "GuV-Salden übertragen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Erzeugte Abschlussbuchungen kontrollieren und buchen, sofern der Lauf nicht bereits gebucht hat.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Erzeugte Abschlussbuchungen kontrollieren und buchen, sofern der Lauf nicht bereits gebucht hat."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abschlusszeilen erzeugt, sofern nicht automatisch gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ultimodatum und Beträge prüfen"
+                  },
+                  {
+                    "text": "Ergebnisvortrag mit GuV abstimmen"
+                  },
+                  {
+                    "text": "Buchungsvorschau und Buchen ausführen, sofern erforderlich"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "posting",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachtes Buchungsbeispiel",
+                "note": "Schematische Darstellung eines Gewinns; tatsächlich werden die einzelnen GuV-Konten nullgestellt.",
+                "lines": [
+                  {
+                    "account": "GuV-Ergebnis (vereinfacht)",
+                    "debit": "10.000 €"
+                  },
+                  {
+                    "account": "Ergebnisvortrag",
+                    "credit": "10.000 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchungsdatum nicht zulässig",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Abschlussberechtigung und Zeitraum prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Bei nachträglicher GuV-Buchung Nullstellung erneut für verbleibende Salden ausführen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschluss prüfen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "title": "Abschluss prüfen",
+      "description": "Finanzberichte und Ergebnisvortragskonto kontrollieren.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Finanzberichte",
+      "document": "Abschlussauswertungen",
+      "effects": [
+        {
+          "text": "Jahresabschluss nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Finanzberichte und Ergebnisvortragskonto kontrollieren.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Finanzberichte und Ergebnisvortragskonto kontrollieren."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abschlussbuchungen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bilanz und GuV mit passenden Datumsfiltern prüfen"
+                  },
+                  {
+                    "text": "Ultimobuchungen und Ergebnisvortrag kontrollieren"
+                  },
+                  {
+                    "text": "Vorjahresvergleich durchführen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "GuV-Restsaldo",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "spätere Buchungen oder Filter prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Nachbuchungen kontrollieren und gegebenenfalls Nullstellung wiederholen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abschluss dokumentieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der dargestellte Geschäftsprozess ist abgeschlossen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Abschlussberichte abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Nachweise archivieren"
+                  },
+                  {
+                    "text": "zulässige Buchungszeiträume gemäß Abschlussrichtlinie einschränken"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Weitere Vorjahresbuchungen möglich",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "geschlossene Periode allein verhindert sie nicht"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Buchungszeiträume in FiBu-Einrichtung und Benutzereinrichtung kontrollieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Neues Geschäftsjahr bearbeiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

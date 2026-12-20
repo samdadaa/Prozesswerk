@@ -119,7 +119,13 @@ export function mountShell(root: HTMLElement, app: AppApi): () => void {
       bound = wf;
       if (wf) {
         title.textContent = wf.definition.title;
-        active = workspace(work, wf, reduced);
+        active = workspace(work, wf, reduced, {
+          openProcess(processId, stepId) {
+            void app.selectProcess(processId).then(() => {
+              if (stepId) app.getWorkflow()?.goToNode(stepId);
+            });
+          },
+        });
         title.focus();
       } else {
         if (document.fullscreenElement === root) void document.exitFullscreen();

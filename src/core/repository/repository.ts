@@ -1,5 +1,5 @@
 import type { CatalogEntry, ProcessCatalog, ProcessDefinition } from '../types/index.ts';
-import { formatIssues, hasErrors, validateCatalog, validateProcess, type ValidationIssue } from '../validation/index.ts';
+import { checkCrossLinks, formatIssues, hasErrors, validateCatalog, validateProcess, type ValidationIssue } from '../validation/index.ts';
 import type { ProcessSource } from './source.ts';
 
 export class ProcessDataError extends Error {
@@ -75,13 +75,18 @@ export class ProcessRepository {
     } catch (e) {
       return { ok: false, errors: [e as ProcessDataError] };
     }
+    const loaded: ProcessDefinition[] = [];
     for (const entry of catalog.processes) {
       try {
-        await this.getProcess(entry.processId);
+        loaded.push(await this.getProcess(entry.processId));
       } catch (e) {
         errors.push(e as ProcessDataError);
       }
     }
+    // Prozessübergreifende Verweise der Wissensartikel
+    const byProcess = new Map<string, ValidationIssue[]>();
+    for (const { processId, issue } of checkCrossLinks(loaded)) byProcess.set(processId, [...(byProcess.get(processId) ?? []), issue]);
+    for (const [processId, issues] of byProcess) errors.push(new ProcessDataError(`Wissensverweise in "${processId}" ungültig`, issues));
     return { ok: errors.length === 0, errors };
   }
 }

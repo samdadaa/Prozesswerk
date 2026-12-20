@@ -1,3 +1,5 @@
+import type { KnowledgeArticle } from './knowledge.ts';
+
 /**
  * Prozessdatenvertrag v1 (siehe docs/PROCESS-MODEL.md und data/schema/*.json).
  * Reine Datentypen: unabhängig von Darstellung, Host und Diagrammbibliothek.
@@ -41,6 +43,8 @@ export interface ProcessNode {
   notes?: string[];
   /** Optionaler Layout-Hinweis; Renderer dürfen ihn ignorieren. */
   layout?: LayoutHint;
+  /** Optionaler Wissensartikel zum Schritt (abwärtskompatible Erweiterung, siehe docs/KNOWLEDGE.md). */
+  knowledge?: KnowledgeArticle;
 }
 
 export interface ProcessEdge {

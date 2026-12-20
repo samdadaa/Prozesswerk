@@ -1,0 +1,597 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-return",
+  "version": "1.0.0",
+  "title": "Einkaufsretoure",
+  "summary": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Waren an Lieferanten zurückgeben und Verbindlichkeit korrigieren.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Originaleinkauf und Rückgabevereinbarung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchte Einkaufsrechnung und Wareneingang suchen"
+                  },
+                  {
+                    "text": "Lieferantengutschrift und Warenrückgabe unterscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rückgabeumfang vereinbart"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Originalbeleg fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Kreditor, externe Belegnummer und Artikelposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reinen Preisnachlass ohne Warenabgang separat behandeln"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Reklamation erstellen",
+      "description": "Ursprungsbeleg und zurückzugebende Artikel referenzieren.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsreklamationen",
+      "document": "Einkaufsreklamation",
+      "effects": [
+        {
+          "text": "Rücksendung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ursprungsbeleg und zurückzugebende Artikel referenzieren.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Nummernserie, Originalbeleg und Retourengrund"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsreklamationen öffnen"
+                  },
+                  {
+                    "text": "Neu"
+                  },
+                  {
+                    "text": "Gebuchte Belegzeilen zum Stornieren abrufen"
+                  },
+                  {
+                    "text": "Rücksendemenge und Grund erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Einkaufsreklamation"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge bereits retourniert",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Verbleibende stornierbare Menge und Artikelposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Exakte Kostenumkehr über ursprünglichen Zugang sicherstellen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Ware bereitstellen",
+      "description": "Menge und ggf. Chargen prüfen, Lagerprozess ausführen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Retourenposition",
+      "effects": [
+        {
+          "text": "Ware versandbereit"
+        }
+      ],
+      "knowledge": {
+        "lead": "Menge und ggf. Chargen prüfen, Lagerprozess ausführen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware verfügbar und eindeutig identifiziert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Lagerort, Lagerplatz, Charge und Seriennummer prüfen"
+                  },
+                  {
+                    "text": "Ware separieren"
+                  },
+                  {
+                    "text": "ggf. Lagerkommissionierung erstellen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rücksendung vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ware reserviert oder nicht verfügbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Reservierungen und Lagerbestand prüfen; nicht ohne Freigabe auflösen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falls nötig Umlagerung zum Versandlager über Standardlagerprozess"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rücksendung buchen",
+      "description": "Tatsächlich zurückgesendete Menge buchen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Gebuchte Rücksendung",
+      "effects": [
+        {
+          "text": "Lagerbestand sinkt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächlich zurückgesendete Menge buchen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Physischer Versand erfolgt",
+                  "Lageranforderungen erfüllt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu liefern auf Rücksendemenge setzen"
+                  },
+                  {
+                    "text": "Buchen – Liefern bzw. Lagerausgang buchen"
+                  },
+                  {
+                    "text": "gebuchte Rücksendung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Negativer Artikelposten für Lagerartikel; Wertposten gemäß Kostenumkehr"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Artikelverfolgung oder Lagerausgang fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Tracking und Lagerbeleg vervollständigen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Rücksendung nur über zulässige Standardkorrektur berichtigen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Gutschrift buchen",
+      "description": "Lieferantengutschrift erfassen und ggf. mit Rechnung ausgleichen.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsreklamation",
+      "document": "Gebuchte Einkaufsgutschrift",
+      "effects": [
+        {
+          "text": "Verbindlichkeit bzw. Aufwand und ggf. Steuer korrigiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferantengutschrift erfassen und ggf. mit Rechnung ausgleichen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lieferantengutschrift und Rücksendemenge abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Externe Gutschriftsnummer erfassen"
+                  },
+                  {
+                    "text": "Zu fakturieren prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau"
+                  },
+                  {
+                    "text": "Fakturieren"
+                  },
+                  {
+                    "text": "Kreditorenposten ausgleichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verbindlichkeit sinkt; ggf. Vorsteuerkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Gutschrift bereits erfasst oder Rechnung geschlossen",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Externe Nummer und offene Kreditorenposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei bereits bezahlter Rechnung Erstattung oder Verrechnung separat bearbeiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rücksendung und Gutschrift vollständig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchte Rücksendung, Einkaufsgutschrift, Artikel- und Kreditorenposten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rückgabe abgeschlossen; Erstattung ggf. noch offen"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Offener Gutschriftsbetrag",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Ausgleich und Bankeingang prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falschen Ausgleich aufheben und korrekt neu zuordnen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

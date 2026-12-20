@@ -53,3 +53,6 @@ Start, Aufgabe, Entscheidung, Beleg/Daten, Buchung, Ende. Optionale Schritte sin
 GPT modelliert fachlich sinnvolle Varianten, Belegübergänge und Auswirkungen auf Lager, Debitoren/Kreditoren sowie Sachposten abhängig von Einrichtung und Buchungsart. Kein Anspruch auf vollständige Abbildung aller BC-Konfigurationen. Begriffe und Aussagen vor Abnahme anhand offizieller Microsoft-Dokumentation prüfen.
 
 Später erweiterbar: Lager, Projekte, Produktion, Service, CRM, Analyse.
+
+## Wissensartikel (additiv, Stand Wissensbereich)
+`node.knowledge` ist optional und ändert `schemaVersion` nicht. Aufbau, Blocktypen, Inline-Syntax und Qualitätsregeln: [KNOWLEDGE.md](KNOWLEDGE.md).

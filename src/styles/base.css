@@ -60,7 +60,8 @@ body {margin:0}
 .pw small,.module {color:var(--muted);font-size:14px;font-weight:400;display:block;margin-top:3px}
 .module {font-size:13px}
 .badge,.list button>.icon {color:var(--accent)}
-.work {flex:1;min-height:480px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+.work {flex:1;min-height:480px;display:flex;min-width:0}
+.main {flex:1;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
 .stage {position:relative;min-height:0}
 .viewport {position:absolute;inset:0;display:flex;overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-width:thin}
 .viewport:active {cursor:grabbing}

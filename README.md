@@ -52,6 +52,9 @@ Die Browser-Smokes nutzen ein vorhandenes Chrome/Chromium (`CHROME_BIN`); ohne B
 
 Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängigkeiten. Die Ansicht verwendet HTML, SVG und die Web Animations API.
 
+## Wissensbereich
+In der Transportleiste öffnet **Wissen** einen Bereich mit Fachwissen zum aktuellen Schritt (links/rechts, Breite einstellbar, animierter Aufbau abschaltbar). Referenzartikel gibt es für Angebot bis Zahlung, Direkte Verkaufsrechnung und Mandant einrichten; andere Prozesse zeigen eine Kurzinfo. Autorenleitfaden: [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md).
+
 ## Dokumentation
 - [Projektregeln](AGENTS.md)
 - [Implementierungsplan](TODO.md)
@@ -59,5 +62,6 @@ Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängi
 - [Prozessdaten-Konzept](docs/PROCESS-MODEL.md)
 - [Gestaltungsauftrag](docs/UX-BRIEF.md)
 - [Test- und Abnahmeplan](docs/QUALITY-GATES.md)
-- [Architekturentscheidungen](docs/decisions/0001-phase-1-grundlagen.md)
+- [Wissensartikel (Autorenleitfaden)](docs/KNOWLEDGE.md)
+- [Architekturentscheidungen](docs/decisions/0001-phase-1-grundlagen.md), [0003 Wissensbereich](docs/decisions/0003-wissensbereich.md)
 - [Übergabe](docs/HANDOFF.md)

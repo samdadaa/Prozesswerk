@@ -1,0 +1,706 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-order",
+  "version": "1.0.0",
+  "title": "Auftrag und Teillieferung",
+  "summary": "Offenen Verkaufsauftrag in mehreren Lieferungen erfüllen.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Offenen Verkaufsauftrag in mehreren Lieferungen erfüllen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Offenen Verkaufsauftrag in mehreren Lieferungen erfüllen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Artikel und Lagerort eingerichtet",
+                  "Teillieferung vereinbart"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitorenkarte: Lieferhinweis (Shipping Advice) prüfen"
+                  },
+                  {
+                    "text": "Verkaufsaufträge öffnen"
+                  },
+                  {
+                    "text": "Bedarf und Liefertermin abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftrag statt Direktrechnung ermöglicht mehrere Lieferungen"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Teillieferung nicht zulässig",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Lieferhinweis auf Teilweise ändern, sofern Kunde zustimmt",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Noch keine Buchung; Vereinbarung vor Freigabe ändern"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Auftrag anlegen",
+      "description": "Debitor, Lagerort, Artikel und Gesamtmenge festlegen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Offener Lieferbedarf"
+        }
+      ],
+      "knowledge": {
+        "lead": "Debitor, Lagerort, Artikel und Gesamtmenge festlegen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Nummernserie, Verkaufs- und MwSt.-Buchungsmatrix, Debitorenbuchungsgruppe"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Neu wählen"
+                  },
+                  {
+                    "text": "Debitor und Lagerort erfassen"
+                  },
+                  {
+                    "text": "Artikel, Menge, Einheit, Preis und Lieferdatum eingeben"
+                  },
+                  {
+                    "text": "Freigeben falls erforderlich"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Auftrag; keine Finanzposten"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Preis oder Buchungsgruppe fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Stammdaten und Zeilen prüfen; keine beliebigen Konten einsetzen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchten Auftrag nach ggf. Wiedereröffnen korrigieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Verfügbarkeit prüfen",
+      "description": "Verfügbare Menge und Liefertermin prüfen, ggf. reservieren.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Auftragszeilen",
+      "effects": [
+        {
+          "text": "Lieferbare Teilmenge ermittelt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Verfügbare Menge und Liefertermin prüfen, ggf. reservieren.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lagerort, Bedarfstermin und Artikelverfolgung bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelverfügbarkeit nach Ereignis prüfen"
+                  },
+                  {
+                    "text": "offene Zu- und Abgänge berücksichtigen"
+                  },
+                  {
+                    "text": "Reservieren bei verbindlicher Zuteilung"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reservierung bindet verfügbare Menge, keine Buchung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand vorhanden, aber nicht verfügbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Reservierungen, Lagerort, Variante und Lagerplätze prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reservierung bei geänderter Zusage aufheben oder neu zuordnen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Teillieferung buchen",
+      "description": "Nur die tatsächlich gelieferte Menge buchen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufslieferung",
+      "effects": [
+        {
+          "text": "Restmenge bleibt offen; Bestand sinkt um Liefermenge"
+        }
+      ],
+      "knowledge": {
+        "lead": "Nur die tatsächlich gelieferte Menge buchen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Teillieferung erlaubt",
+                  "Ware bereit",
+                  "ggf. Lagerkommissionierung abgeschlossen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu liefern auf tatsächliche Menge setzen"
+                  },
+                  {
+                    "text": "Artikelverfolgung zuordnen"
+                  },
+                  {
+                    "text": "Buchen – Liefern bzw. vorgeschriebenen Lagerbeleg buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Verkaufslieferung; bei Lagerartikeln negativer Artikelposten und Wertposten"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Menge zu liefern gesperrt oder Lagerbeleg erforderlich",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Lieferhinweis und Lagerorteinrichtung prüfen; Lagerprozess verwenden",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht fakturierte Lieferung ggf. über gebuchte Lieferung rückgängig machen; Lagerrestriktionen beachten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Teilrechnung buchen",
+      "description": "Gelieferte, noch nicht berechnete Menge fakturieren.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Forderung für fakturierte Menge"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gelieferte, noch nicht berechnete Menge fakturieren.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Lieferung mit noch nicht fakturierter Menge"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu fakturieren prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau ausführen"
+                  },
+                  {
+                    "text": "Buchen – Fakturieren"
+                  },
+                  {
+                    "text": "gebuchte Rechnung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Debitorenforderung, Erlös und ggf. MwSt.; keine erneute physische Lieferung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnungsmenge überschreitet gelieferte Menge",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Gelieferte und fakturierte Mengen vergleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Rechnung je Status korrigieren oder Gutschrift erstellen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Rest liefern und fakturieren",
+      "description": "Bei verfügbarer Restmenge weiteren Liefer- und Rechnungsvorgang ausführen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Weitere gebuchte Belege",
+      "effects": [
+        {
+          "text": "Offene Liefer- und Rechnungsmenge sinkt auf null"
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei verfügbarer Restmenge weiteren Liefer- und Rechnungsvorgang ausführen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Restmenge verfügbar",
+                  "offene Liefer- und Rechnungsmenge abgestimmt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Restmenge kommissionieren"
+                  },
+                  {
+                    "text": "Zu liefern und Zu fakturieren kontrollieren"
+                  },
+                  {
+                    "text": "Liefern und fakturieren oder getrennt buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Restlieferung und Rechnung; Auftrag bei vollständiger Buchung normalerweise entfernt"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restmenge stimmt nicht mit Kundenvereinbarung überein",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Gebuchte Lieferungen und Rechnungen vergleichen; offene Menge nach Abstimmung anpassen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zweite Lieferung für bereits gelieferte Mengen buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Alle vereinbarten Mengen geliefert und fakturiert"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchte Verkaufslieferungen und Verkaufsrechnungen prüfen"
+                  },
+                  {
+                    "text": "Debitorenposten kontrollieren"
+                  },
+                  {
+                    "text": "offene Forderung zur Zahlung übergeben"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Logistischer Abschluss; Zahlung kann noch offen sein"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag bleibt offen",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Restmengen, nicht fakturierte Lieferungen und offene Zeilen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei Rückgabe Verkaufsreklamation statt Bestandskorrektur ohne Beleg verwenden"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Teillieferungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "end"
+    }
+  ]
+}

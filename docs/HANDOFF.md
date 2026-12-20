@@ -3,6 +3,16 @@
 ## Aktueller Status
 Phase 2 abgeschlossen am 18.12.2026. PW-008 bis PW-016 sind geprüft. [Prüfprotokoll mit Screenshots](PHASE-2.md) und [Entscheidungen](decisions/0002-phase-2.md). Als Nächstes folgt PW-017 bei Claude. Phase 3 ist offen.
 
+## Wissensbereich (Claude, 2026-12-18)
+Neuer optionaler Wissensbereich pro Prozessschritt; Leitfaden [KNOWLEDGE.md](KNOWLEDGE.md), Entscheidung [ADR 0003](decisions/0003-wissensbereich.md).
+- **Datenvertrag** (additiv, `schemaVersion` 1): `node.knowledge` mit `lead`, `scope`, `reviewed`, `sections[]` (13 Arten), `sources[]`; 13 Blocktypen; sichere Inline-Syntax. Keine Migration nötig.
+- **Neu**: `src/core/types/knowledge.ts`, `src/core/knowledge/`, `src/core/validation/{validate-knowledge,cross-links}.ts`, `src/knowledge/`, `src/styles/knowledge.css`, `tests/unit/knowledge.test.ts`. **Geändert**: Schema, `validate-process.ts`, `repository.ts` (Cross-Links), `workflows/{engine,controller}.ts` (`pathTo`, `goToNode`), `ui/views/workspace.ts` (+ `.main`-Wrapper), `ui/shell.ts`, `ui/components/dom.ts` (Icons), `styles/base.css`, `visualization/objects.ts` (`motifNames`), `scripts/verify-{dev,dist}.mjs`.
+- **Inhalte**: Referenzartikel für alle Schritte von `sales-quote-to-cash` (v1.2.0), `sales-direct-invoice` (v1.1.0) und `setup-company` (v1.1.0). Die übrigen 49 Prozesse zeigen eine automatische Kurzinfo; **der Katalog wurde bewusst noch nicht erweitert** (erst nach Abnahme der Referenzen).
+- **Tests**: `typecheck`, `lint`, `test` (154 grün), `validate:data` (52), `build`, `verify:dist`, `verify:dev` (inkl. Wissensbereich: Öffnen/Pausieren, Schrittwechsel, Seite, Breite per Tastatur/Ziehen, Vollbild, schmal, Kurzinfo). Renderzeit je Schritt ≈ 25–35 ms. BC-Bundle ≈ 253 kB (vorher 168 kB).
+- **Offen/Einschränkungen**: Inhalte nicht live gegen Microsoft Learn abgeglichen (nur Wissen + bereits vorhandene Learn-URLs aus `data/sources.json`), Bezeichnungen können je BC-Version/Sprache abweichen; Fehlermeldungen sind als „sinngemäß“ (`exact:false`) markiert. Fachliche Redaktionsprüfung nötig. Weiterhin keine BC-Sandbox/AL-Kompilierung. Nur Chrome geprüft.
+- `verify-dist` lässt `learn.microsoft.com` als Linkziel zu (Navigation, keine Ressourcenladung).
+- **Nächste Schritte**: Referenzartikel redaktionell prüfen, danach Artikel für weitere Prozesse nach KNOWLEDGE.md ergänzen. PW-017/018/019 bleiben offen.
+
 ## Nachprüfung durch Claude (nach Abbruch von Codex wegen Nutzungslimit)
 - Codex' letzter Layout-Fix (Abstände bei Verzweigungen) war unvollständig: `verify:dev` schlug bei `crm-opportunity` (1366 px) fehl, weil das Label „Verloren“ die Beschriftung des Knotens darüber um ca. 1,5 px überlappte. Behoben in `src/visualization/layout.ts` durch größeren Abstand der Zweig-Spuren (232 → 248 px). Die dreifache Verzweigung nebeneinander (z. B. `planning-mrp`) war bereits umgesetzt und wurde visuell bestätigt.
 - Ergebnis nach Fix, vollständig ausgeführt: `typecheck`, `lint`, `test` (109 grün), `validate:data` (52 Prozesse), `build` (pages/offline/bc), `verify:dist` OK, `verify:dev` OK (Layout ohne Überlappungen für alle 52 Prozesse bei 390 und 1366 px).

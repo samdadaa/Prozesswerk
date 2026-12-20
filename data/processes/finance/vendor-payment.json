@@ -1,0 +1,769 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-vendor-payment",
+  "version": "1.0.0",
+  "title": "Lieferantenzahlung",
+  "summary": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+      "actor": "Kreditorenbuchhalter",
+      "prerequisites": [
+        "Offene Kreditorenposten, berechtigte Zahlungsfreigabe."
+      ],
+      "notes": [
+        "Bankexport und Bankbuchungszeitpunkt hängen vom tatsächlichen Zahlungsworkflow ab."
+      ],
+      "knowledge": {
+        "lead": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fällige Kreditorenrechnungen auswählen, zahlen und ausgleichen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte offene Kreditorenposten",
+                  "Bankkonto und Kreditorenbuchungsgruppe eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditorenposten öffnen"
+                  },
+                  {
+                    "text": "Fälligkeitsdatum und Restbetrag prüfen"
+                  },
+                  {
+                    "text": "Zahlungsausgangs-Buchblatt auswählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung fehlt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Belegstatus und Kreditor prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Keine Zahlung ohne belegte Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fälligkeiten ermitteln"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Fälligkeiten ermitteln",
+      "description": "Offene Kreditorenposten nach Fälligkeit prüfen, ggf. Zahlungsvorschlag erzeugen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Zahlungsvorschlag",
+      "effects": [
+        {
+          "text": "Zu zahlende Posten ermittelt"
+        }
+      ],
+      "knowledge": {
+        "lead": "Offene Kreditorenposten nach Fälligkeit prüfen, ggf. Zahlungsvorschlag erzeugen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Kreditorenposten nach Fälligkeit prüfen, ggf. Zahlungsvorschlag erzeugen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlungsbedingungen und Skontofristen gepflegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsvorschlag (Suggest Vendor Payments) ausführen"
+                  },
+                  {
+                    "text": "Stichtag und verfügbare Mittel festlegen"
+                  },
+                  {
+                    "text": "gesperrte Posten kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Posten fehlt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Fälligkeit, Sperre oder bereits vorhandene Buchblattzeile prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Vorschlagszeilen vor Export löschen oder ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlungsdaten kontrollieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zahlung vorbereiten",
+      "description": "Betrag, Bankverbindung und Ausgleich kontrollieren; Zahlungsdatei bei eingerichtetem Format erstellen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Zahlungszeilen",
+      "effects": [
+        {
+          "text": "Freigabereife Zahlungsdaten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Betrag, Bankverbindung und Ausgleich kontrollieren; Zahlungsdatei bei eingerichtetem Format erstellen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Betrag, Bankverbindung und Ausgleich kontrollieren; Zahlungsdatei bei eingerichtetem Format erstellen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Empfängerbankkonto, Zahlungsform und Exportformat eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsausgangs-Buchblatt prüfen"
+                  },
+                  {
+                    "text": "Ausgleichsbeleg auswählen"
+                  },
+                  {
+                    "text": "Bankdaten und Betrag mit Rechnung vergleichen"
+                  },
+                  {
+                    "text": "bei Bedarf Zahlungsdatei exportieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Export scheitert",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "IBAN, Bankformat und Pflichtfelder prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Exportierte Datei nicht erneut ungeprüft senden; Bankstatus klären"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlung autorisieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Zahlung ausführen",
+      "description": "Zahlung über den vereinbarten Bankprozess autorisieren und ausführen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Bankprozess",
+      "document": "Zahlungsanweisung",
+      "effects": [
+        {
+          "text": "Bankzahlung veranlasst"
+        }
+      ],
+      "knowledge": {
+        "lead": "Zahlung über den vereinbarten Bankprozess autorisieren und ausführen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlung über den vereinbarten Bankprozess autorisieren und ausführen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Freigegebene Zahlungsdatei oder bestätigter Einzelauftrag"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsauftrag im Bankverfahren freigeben"
+                  },
+                  {
+                    "text": "Ausführungsbestätigung prüfen"
+                  },
+                  {
+                    "text": "Referenz dokumentieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bank lehnt Auftrag ab",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Ablehnungsgrund und Empfängerdaten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Bei unklarem Status keine zweite Überweisung auslösen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgeführte Zahlung buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Zahlung buchen und ausgleichen",
+      "description": "Ausgeführte Zahlung mit Kreditorenposten abgleichen und buchen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Kreditorenposten / Bankposten",
+      "effects": [
+        {
+          "text": "Verbindlichkeit reduziert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Ausgeführte Zahlung mit Kreditorenposten abgleichen und buchen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgeführte Zahlung mit Kreditorenposten abgleichen und buchen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ausführung bestätigt",
+                  "Buchungsdatum zulässig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditor und Bankgegenkonto prüfen"
+                  },
+                  {
+                    "text": "Posten ausgleichen (Apply Entries)"
+                  },
+                  {
+                    "text": "Buchungsvorschau verwenden"
+                  },
+                  {
+                    "text": "buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "posting",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachtes Buchungsbeispiel",
+                "note": "Ohne Skonto, Währungsdifferenzen oder weitere Nebenbuchungen.",
+                "lines": [
+                  {
+                    "account": "Verbindlichkeiten",
+                    "debit": "1.000 €"
+                  },
+                  {
+                    "account": "Bank",
+                    "credit": "1.000 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ausgleichsbetrag zu hoch",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Restbetrag und Währung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Falschen Ausgleich aufheben; fehlerhafte Zahlung nach Prüfung stornieren oder gegenbuchen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditoren- und Bankposten kontrollieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Kreditorenbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der dargestellte Geschäftsprozess ist abgeschlossen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlung gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditorenposten auf Restbetrag prüfen"
+                  },
+                  {
+                    "text": "Bankposten mit Auszug abstimmen"
+                  },
+                  {
+                    "text": "Skonto und Differenzen kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbetrag bleibt offen",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Teilzahlung oder falsche Zuordnung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ausgleich aufheben und korrekt neu zuordnen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bankkontenabstimmung durchführen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

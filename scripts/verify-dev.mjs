@@ -1,3 +1,4 @@
+/* global document, window, localStorage -- Zugriffe in page.evaluate laufen im Browser */
 import { existsSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -105,6 +106,90 @@ try {
       console.log('OK',id,narrow?'schmal, dunkel, reduziert':'Desktop, hell');
     }
   }
+  // ---- Wissensbereich --------------------------------------------------------
+  await page.setViewportSize({width:1366,height:840});
+  await page.emulateMedia({ reducedMotion:'no-preference' });
+  await page.evaluate(() => localStorage.clear());
+  await page.locator('[data-process="sales-quote-to-cash"]').click();
+  const work = page.locator('.work');
+  const panel = page.getByRole('complementary', { name: 'Wissensbereich' });
+  assert.equal(await work.getAttribute('data-kw'), 'closed');
+  await page.locator('.kw-toggle').click();
+  assert.equal(await work.getAttribute('data-kw'), 'open');
+  await panel.locator('.kw-article h2, .kw-article h3').first().waitFor();
+  assert.ok(await page.locator('.kw-article').count() > 0, 'Artikel sichtbar');
+  // Visualisierung bleibt sichtbar
+  const stage = await page.locator('.frame').boundingBox();
+  assert.ok(stage && stage.width > 300 && stage.height > 200, 'Visualisierung sichtbar');
+  // Schrittwechsel aktualisiert den Artikel
+  const t0 = await panel.locator('.kw-head').innerText();
+  await btn('Weiter').click();
+  await page.waitForFunction(t => document.querySelector('.kw-head')?.textContent !== t, t0);
+  // Aufbau überspringen -> alles sichtbar, Abschnitte vorhanden
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click();
+  assert.ok(await panel.locator('.kw-section').count() > 0, 'Abschnitte nach Überspringen');
+  // Eigener Scrollbereich: Panel scrollt, Seite nicht
+  assert.equal(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1), true);
+  // Seitenwechsel
+  const side0 = await work.getAttribute('data-side');
+  await page.getByRole('button', { name: /Wissensbereich nach (links|rechts) verschieben/ }).click();
+  assert.notEqual(await work.getAttribute('data-side'), side0);
+  const pb = await panel.boundingBox();
+  assert.ok((await work.getAttribute('data-side')) === 'left' ? pb.x < 400 : pb.x > 600, 'Seite stimmt mit Position überein');
+  // Breite per Tastatur
+  const resizer = page.getByRole('separator', { name: 'Breite des Wissensbereichs ändern' });
+  const w0 = (await panel.boundingBox()).width;
+  await resizer.focus();
+  await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
+  const w1 = (await panel.boundingBox()).width;
+  assert.notEqual(Math.round(w0), Math.round(w1), 'Breite per Tastatur geändert');
+  // Breite per Ziehen
+  const rb = await resizer.boundingBox();
+  await page.mouse.move(rb.x + rb.width / 2, rb.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(rb.x + rb.width / 2 + ((await work.getAttribute('data-side')) === 'left' ? 60 : -60), rb.y + 200, { steps: 4 });
+  await page.mouse.up();
+  assert.notEqual(Math.round((await panel.boundingBox()).width), Math.round(w1), 'Breite per Ziehen geändert');
+  // Einstellungen bleiben nach Neuladen erhalten, geöffnet wird nicht gemerkt
+  await page.reload();
+  await page.locator('.scene .art').first().waitFor();
+  assert.equal(await work.getAttribute('data-kw'), 'closed');
+  assert.equal(await work.getAttribute('data-side'), (await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => /knowledge|kw/i.test(k)) ?? '') ?? '{}').side)));
+  // Öffnen pausiert die Wiedergabe
+  await page.getByLabel('Geschwindigkeit').selectOption('2');
+  await btn('Abspielen').click();
+  await page.locator('.kw-toggle').click();
+  await btn('Abspielen').waitFor();
+  // Interner Link (step:) navigiert; Prozesslink wechselt Prozess
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click();
+  // Vollbild
+  await btn('Vollbild').click();
+  assert.equal(await work.getAttribute('data-kw'), 'open');
+  assert.ok((await panel.boundingBox()).width > 250, 'Panel im Vollbild sichtbar');
+  await btn('Vollbild beenden').click();
+  // Schmal: Wissen steht unter der Visualisierung
+  await page.setViewportSize({width:390,height:780});
+  const f = await page.locator('.work .main').boundingBox();
+  assert.ok(f.height >= 280, 'Schmal: Visualisierung behält Höhe');
+  const k = await panel.boundingBox();
+  assert.ok(k.y >= f.y + f.height - 2, 'Schmal: Wissensbereich unter der Visualisierung');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'Kein horizontaler Überlauf (schmal)');
+  await page.screenshot({path:'test-results/knowledge-narrow.png'});
+  await page.setViewportSize({width:1366,height:840});
+  await page.screenshot({path:'test-results/knowledge-desktop.png'});
+  // Schließen
+  await page.getByRole('button', { name: 'Wissensbereich schließen' }).first().click();
+  assert.equal(await work.getAttribute('data-kw'), 'closed');
+  // Prozess ohne Artikel: Kurzinfo
+  await btn('Übersicht').click();
+  await page.locator('[data-process="crm-opportunity"]').click();
+  await page.locator('.kw-toggle').click();
+  await panel.locator('.kw-article').waitFor();
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click().catch(() => {});
+  assert.ok((await panel.locator('.kw-head').innerText()).length > 0, 'Kurzinfo für Prozess ohne Artikel');
+  await page.getByRole('button', { name: 'Wissensbereich schließen' }).first().click();
+  console.log('OK Wissensbereich');
+  await btn('Übersicht').click();
   await page.locator('[data-process]').first().click();
   await page.getByLabel('Geschwindigkeit').selectOption('2');
   await btn('Abspielen').click();

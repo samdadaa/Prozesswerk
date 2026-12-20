@@ -1,0 +1,1510 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-quote-to-cash",
+  "version": "1.2.0",
+  "title": "Angebot bis Zahlung",
+  "summary": "Verkaufszyklus eines Lagerartikels mit wählbarer Liefer- und Rechnungsvariante.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Kundenanfrage",
+      "description": "Ein Kunde fragt zehn Lagerartikel an. Der Vertrieb prüft Bestand und Liefertermin.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Debitor, Artikel, Buchungseinrichtung, verfügbarer Bestand und ggf. Freigabe."
+      ],
+      "notes": [
+        "Beispiel für einen Lagerartikel. Lagerhandling und Sachkontenbuchung bei Lieferung hängen von Lager- und Kostenbuchungseinrichtung ab."
+      ],
+      "knowledge": {
+        "lead": "Am Anfang steht eine Anfrage: Der Vertrieb klärt, ob Artikel, Menge und Termin lieferbar sind, bevor ein Angebot entsteht.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bevor Sie dem Kunden etwas zusagen, prüfen Sie Bestand, Verfügbarkeit und Preis. So vermeiden Sie Zusagen, die später nicht eingehalten werden können. In diesem Schritt wird noch nichts gebucht und noch kein Beleg angelegt."
+              }
+            ]
+          },
+          {
+            "id": "prereq",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Der **Debitor** ist angelegt und nicht gesperrt.",
+                  "Der **Artikel** ist angelegt und wird als Lagerartikel geführt.",
+                  "Debitor und Artikel haben **Buchungsgruppen** (Geschäfts- und Produktbuchungsgruppen für Sachkonten und Steuer, außerdem die Lagerbuchungsgruppe beim Artikel).",
+                  "Preise und Rabatte sind hinterlegt, soweit Sie sie nutzen.",
+                  "Die **Nummernserien** für Angebote, Aufträge und Rechnungen sind eingerichtet."
+                ]
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  },
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  },
+                  {
+                    "label": "Buchungsgruppen einrichten",
+                    "process": "setup-posting-groups"
+                  },
+                  {
+                    "label": "Nummernserien einrichten",
+                    "process": "setup-number-series"
+                  }
+                ],
+                "title": "Passende Prozesse"
+              }
+            ]
+          },
+          {
+            "id": "pages",
+            "kind": "pages",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Artikel / Artikelkarte",
+                    "text": "Lagerbestand und Verfügbarkeit des Artikels einsehen."
+                  },
+                  {
+                    "term": "Debitoren / Debitorenkarte",
+                    "text": "Stammdaten, Zahlungsbedingungen und Sperrkennzeichen des Kunden prüfen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht jede Anfrage beginnt mit einem Angebot. Wählen Sie den Einstieg nach der Situation:"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Situation",
+                  "Einstieg"
+                ],
+                "rows": [
+                  [
+                    "Der Kunde fragt unverbindlich nach Preis und Termin",
+                    "Verkaufsangebot erstellen ([Angebot erstellen](step:n1))"
+                  ],
+                  [
+                    "Der Kunde bestellt sofort verbindlich",
+                    "Verkaufsauftrag direkt anlegen ([Auftrag und Teillieferung](process:sales-order))"
+                  ],
+                  [
+                    "Reine Leistung oder Sofortverkauf ohne Auftrag",
+                    "[Direkte Verkaufsrechnung](process:sales-direct-invoice)"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsangebote erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers"
+          },
+          {
+            "title": "Produkte verkaufen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Angebot erstellen",
+      "description": "Kunde, Artikel, Menge, Preis und Gültigkeit erfassen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsangebote",
+      "document": "Verkaufsangebot",
+      "effects": [
+        {
+          "text": "Noch keine Bestands- oder Finanzbuchung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Das Verkaufsangebot hält fest, was Sie dem Kunden zu welchen Konditionen anbieten. Es verändert weder Lager noch Finanzbuchhaltung.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Das Angebot ist ein unverbindlicher Beleg. Sie können es beliebig ändern, per PDF oder E-Mail an den Kunden senden und nach der Zusage in einen Verkaufsauftrag umwandeln."
+              },
+              {
+                "type": "callout",
+                "kind": "info",
+                "text": "Ein Angebot erzeugt **keine Artikelposten und keine Sachposten**. Es reserviert auch keinen Bestand."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Seite **Verkaufsangebote** und legen Sie ein neues Angebot an."
+                  },
+                  {
+                    "text": "Wählen Sie den **Debitor**. Adresse, Zahlungsbedingungen und Buchungsgruppen werden aus dem Debitorenstamm übernommen.",
+                    "detail": "Prüfen Sie, ob der Debitor als Rechnungsempfänger und Lieferadresse passt."
+                  },
+                  {
+                    "text": "Erfassen Sie die **Angebotszeilen**: Typ *Artikel*, Artikelnummer und Menge.",
+                    "detail": "Der Preis wird aus Ihrer Preis- und Rabatteinrichtung vorgeschlagen. Prüfen Sie ihn."
+                  },
+                  {
+                    "text": "Prüfen Sie Gültigkeit und gewünschtes Lieferdatum des Angebots."
+                  },
+                  {
+                    "text": "Senden oder drucken Sie das Angebot, wenn der Kunde es erhalten soll."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Beleg kopieren",
+                    "text": "Übernimmt Zeilen aus einem vorhandenen Beleg, z. B. für wiederkehrende Angebote."
+                  },
+                  {
+                    "term": "Angebot archivieren",
+                    "text": "Je nach Einrichtung bleibt eine Archivversion erhalten, wenn das Angebot bearbeitet oder umgewandelt wird."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Solange das Angebot nicht umgewandelt ist, können Sie es ändern oder löschen. Es ist ein ungebuchter Beleg und hat keine Folgewirkung."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nimmt der Kunde an: [Auftrag erstellen](step:n2)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsangebote erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "document",
+      "title": "Auftrag erstellen",
+      "description": "Akzeptiertes Angebot in Verkaufsauftrag umwandeln, Liefertermin prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsaufträge",
+      "document": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Offener Auftrag und Bedarf"
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Verkaufsauftrag macht aus dem akzeptierten Angebot eine verbindliche Bestellung des Kunden und bildet den offenen Bedarf ab.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Auftrag ist der zentrale Beleg des Verkaufs. Aus ihm werden später Lieferung und Rechnung gebucht, auch in Teilmengen. Offene Auftragsmengen erscheinen als Bedarf in Verfügbarkeitsprüfung und Planung."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie das Verkaufsangebot und führen Sie die Aktion **Auftrag erstellen** aus."
+                  },
+                  {
+                    "text": "Öffnen Sie den neuen **Verkaufsauftrag** und prüfen Sie Lagerort, Liefertermin und Mengen.",
+                    "detail": "Der Auftrag kann auch direkt in der Liste Verkaufsaufträge angelegt werden."
+                  },
+                  {
+                    "text": "Beachten Sie Hinweise zur Verfügbarkeit, falls der Bestand nicht ausreicht."
+                  },
+                  {
+                    "text": "Geben Sie den Auftrag bei Bedarf frei, wenn in Ihrer Einrichtung eine Freigabe vorgesehen ist."
+                  }
+                ]
+              },
+              {
+                "type": "details",
+                "summary": "Was passiert mit dem Angebot?",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "Das Angebot wird in den Auftrag überführt und nicht mehr als offenes Angebot geführt. Ob eine Archivversion bleibt, steuert die Einrichtung der Angebotsarchivierung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Es entstehen weiterhin **keine Bestands- und keine Finanzposten**. Der Auftrag ist ein offener Beleg."
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Blocked must be equal to ' ' in Customer …",
+                    "exact": false,
+                    "cause": "Der Debitor ist gesperrt, zum Beispiel wegen offener Posten oder Kundenstatus.",
+                    "solution": "Prüfen Sie das Sperrkennzeichen auf der Debitorenkarte und klären Sie die Ursache, bevor Sie den Beleg weiterführen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bis zur ersten Buchung können Sie Menge, Preis und Termin ändern. Nach einer Teillieferung kann die Auftragsmenge nicht unter die bereits gelieferte Menge sinken."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Als Nächstes entscheiden Sie, wie geliefert und abgerechnet wird: [Wann fakturieren?](step:n3)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsangebote erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers"
+          },
+          {
+            "title": "Produkte verkaufen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Wann fakturieren?",
+      "description": "Die Ware ist versandbereit. Soll die Rechnung später oder direkt mit der Lieferung entstehen?",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsauftrag",
+      "knowledge": {
+        "lead": "Hier entscheiden Sie, ob Lieferung und Rechnung nacheinander oder in einem Buchungsvorgang entstehen.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beim Buchen eines Verkaufsauftrags wählen Sie, was gebucht wird: nur die Lieferung, nur die Rechnung oder beides gleichzeitig. Diese Wahl bestimmt, wann die Forderung entsteht."
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "tree",
+                "nodes": [
+                  {
+                    "id": "q",
+                    "label": "Rechnung zum Zeitpunkt der Lieferung?",
+                    "kind": "decision"
+                  },
+                  {
+                    "id": "both",
+                    "label": "Liefern und fakturieren",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "ship",
+                    "label": "Nur liefern",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "inv",
+                    "label": "Später fakturieren",
+                    "kind": "posting"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "q",
+                    "to": "both",
+                    "label": "Ja: gemeinsam"
+                  },
+                  {
+                    "from": "q",
+                    "to": "ship",
+                    "label": "Nein: getrennt"
+                  },
+                  {
+                    "from": "ship",
+                    "to": "inv"
+                  }
+                ],
+                "title": "Entscheidung im Buchen-Dialog"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Kriterium",
+                  "Getrennt",
+                  "Gemeinsam"
+                ],
+                "rows": [
+                  [
+                    "Sinnvoll bei",
+                    "Teillieferungen, Prüfung vor Rechnung, Sammelrechnung",
+                    "Kleine Aufträge, Sofortverkauf, kurze Wege"
+                  ],
+                  [
+                    "Forderung entsteht",
+                    "Erst bei Rechnung",
+                    "Sofort mit der Lieferung"
+                  ],
+                  [
+                    "Buchungsvorgänge",
+                    "Zwei",
+                    "Einer"
+                  ],
+                  [
+                    "Zu beachten",
+                    "Gelieferte, noch nicht fakturierte Mengen im Blick behalten",
+                    "Menge und Preis müssen vor dem Buchen stimmen"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Liefern",
+                    "text": "Bucht nur die Lieferung (Mengen aus den Zeilen, die geliefert werden sollen)."
+                  },
+                  {
+                    "term": "Fakturieren",
+                    "text": "Bucht die Rechnung für bereits gelieferte, noch nicht fakturierte Mengen."
+                  },
+                  {
+                    "term": "Liefern und fakturieren",
+                    "text": "Bucht Lieferung und Rechnung zusammen."
+                  }
+                ],
+                "title": "Auswahl im Buchen-Dialog des Verkaufsauftrags"
+              },
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Hat der Lagerort Lagerlogistik (zum Beispiel Lagerausgang erforderlich), wird die Lieferung nicht direkt im Auftrag gebucht, sondern über den Lagerausgangs- bzw. Lagerlieferungsbeleg.",
+                "title": "Abhängig von der Lagereinrichtung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Getrennt: Lieferung buchen",
+                    "step": "n4"
+                  },
+                  {
+                    "label": "Gemeinsam: Liefern und fakturieren",
+                    "step": "n6"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          },
+          {
+            "title": "Produkte verkaufen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Lieferung buchen",
+      "description": "Gelieferte Menge buchen, ggf. über Lagerbeleg.",
+      "actor": "Lager",
+      "bcPage": "Verkaufsauftrag / Warenausgang",
+      "document": "Gebuchte Verkaufslieferung",
+      "effects": [
+        {
+          "kind": "itemLedger",
+          "text": "Der Bestand sinkt um zehn Stück. Die Lieferung allein erzeugt noch keine Forderung."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Lieferung bucht die gelieferte Menge aus dem Lager aus. Eine Forderung entsteht dadurch noch nicht.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie den Verkaufsauftrag und prüfen Sie die zu liefernden Mengen und das Buchungsdatum."
+                  },
+                  {
+                    "text": "Wählen Sie **Buchen…** und die Option **Liefern**."
+                  },
+                  {
+                    "text": "Bestätigen Sie. Die gebuchte Lieferung wird angelegt.",
+                    "detail": "Bei Lagerlogistik buchen Sie stattdessen den Lagerausgang bzw. die Lagerlieferung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Was entsteht",
+                  "Inhalt",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Gebuchte Verkaufslieferung",
+                    "Beleg mit den gelieferten Mengen",
+                    "Liefernachweis und Grundlage der späteren Rechnung"
+                  ],
+                  [
+                    "Artikelposten",
+                    "Menge −10 (Beispiel)",
+                    "Der Lagerbestand sinkt"
+                  ],
+                  [
+                    "Wertposten",
+                    "Erwartete Kosten der gelieferten Menge",
+                    "Grundlage der Kostenermittlung, noch ohne endgültige Fakturierung"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "kind": "info",
+                "text": "Eine Sachbuchung entsteht bei der Lieferung nur, wenn Ihre Lagereinrichtung erwartete Kosten in der Finanzbuchhaltung bucht. Ohne diese Einstellung gibt es hier **keine Sachposten und keine Forderung**."
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "nodes": [
+                  {
+                    "id": "order",
+                    "label": "Verkaufsauftrag",
+                    "kind": "document"
+                  },
+                  {
+                    "id": "ship",
+                    "label": "Gebuchte Verkaufslieferung",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "item",
+                    "label": "Artikelposten",
+                    "kind": "ledger"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "order",
+                    "to": "ship"
+                  },
+                  {
+                    "from": "ship",
+                    "to": "item"
+                  }
+                ],
+                "title": "Belegkette der Lieferung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "You have insufficient quantity of Item … on inventory.",
+                    "exact": false,
+                    "cause": "Die Option *Negativbestand verhindern* ist aktiv, und der Bestand deckt die Lieferung nicht ab.",
+                    "solution": "Prüfen Sie, ob der Wareneingang gebucht ist, liefern Sie eine kleinere Menge (Teillieferung) oder korrigieren Sie den Bestand über den passenden Prozess."
+                  },
+                  {
+                    "message": "There is nothing to post because the document does not contain any lines.",
+                    "exact": false,
+                    "cause": "Es gibt nichts zu buchen, zum Beispiel weil in den Zeilen keine zu liefernde bzw. zu fakturierende Menge steht.",
+                    "solution": "Prüfen Sie die Mengen in den Auftragszeilen und wählen Sie die passende Option im Buchen-Dialog."
+                  },
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Das Buchungsdatum liegt außerhalb des erlaubten Zeitraums (Finanzbuchhaltung Einrichtung oder Benutzereinrichtung).",
+                    "solution": "Passen Sie das Buchungsdatum an oder lassen Sie den zulässigen Buchungszeitraum von einer berechtigten Person ändern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Lieferungen werden nicht gelöscht. Ist die Lieferung noch nicht fakturiert, können Sie sie auf der gebuchten Verkaufslieferung mit der Funktion zum Stornieren zurücknehmen (englisch: *Undo Shipment*). Dabei entstehen Gegenposten, und die Menge ist im Auftrag wieder offen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Retoure nach Rechnung",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die gelieferte Menge wird nun fakturiert: [Rechnung buchen](step:n5)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          },
+          {
+            "title": "Produkte verkaufen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Gelieferte, fakturierbare Mengen abrechnen.",
+      "actor": "Auftragsabwicklung",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "kind": "customerLedger",
+          "text": "Ein offener Debitorenposten zeigt die Forderung."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Rechnungsbuchung erzeugt die Forderung gegenüber dem Kunden und bucht Erlös und Steuer auf die Sachkonten.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebucht wird, was geliefert und noch nicht fakturiert ist. Mit der Rechnung entsteht ein **offener Debitorenposten**, der später durch die Zahlung ausgeglichen wird. Die Sachkonten ergeben sich aus den Buchungsgruppen von Debitor und Artikel ([Einrichtung der Buchungsgruppen](process:setup-posting-groups))."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie den Verkaufsauftrag und prüfen Sie Preise, Zahlungsbedingungen und Buchungsdatum."
+                  },
+                  {
+                    "text": "Wählen Sie **Buchen…** und die Option **Fakturieren**."
+                  },
+                  {
+                    "text": "Bestätigen Sie. Die gebuchte Verkaufsrechnung erhält ihre Nummer aus der Nummernserie."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Was entsteht",
+                  "Inhalt"
+                ],
+                "rows": [
+                  [
+                    "Gebuchte Verkaufsrechnung",
+                    "Unveränderlicher Rechnungsbeleg"
+                  ],
+                  [
+                    "Debitorenposten",
+                    "Offener Posten in Höhe des Rechnungsbetrags (brutto)"
+                  ],
+                  [
+                    "Sachposten",
+                    "Forderung, Erlös und Steuer nach Buchungsgruppen"
+                  ],
+                  [
+                    "MwSt.-Posten",
+                    "Steuerbetrag, abhängig vom Steuerfall"
+                  ],
+                  [
+                    "Wertposten",
+                    "Tatsächliche Kosten der gelieferten Menge"
+                  ]
+                ]
+              },
+              {
+                "type": "posting",
+                "lines": [
+                  {
+                    "account": "Forderungen aus Lieferungen und Leistungen",
+                    "debit": "1.190,00 €"
+                  },
+                  {
+                    "account": "Umsatzerlöse",
+                    "credit": "1.000,00 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "190,00 €"
+                  }
+                ],
+                "title": "Buchungssatz der Rechnung (Beispiel)",
+                "condition": "Standardfall: 10 Stück zu 100,00 € netto, Steuersatz 19 %",
+                "note": "Kontennamen und Nummern kommen aus Ihrem Kontenplan und den Buchungsgruppen. Der Steuerbetrag hängt von Steuerfall und Lokalisierung ab."
+              },
+              {
+                "type": "posting",
+                "lines": [
+                  {
+                    "account": "Wareneinsatz",
+                    "debit": "600,00 €"
+                  },
+                  {
+                    "account": "Bestand",
+                    "credit": "600,00 €"
+                  }
+                ],
+                "title": "Kostenbuchung des Lagerabgangs (Beispiel)",
+                "condition": "Wenn Kosten in die Finanzbuchhaltung gebucht werden (automatische Kostenbuchung oder Stapelverarbeitung zum Buchen der Lagerkosten)",
+                "note": "Beispielwert: Einstandspreis 60,00 € je Stück. Der tatsächliche Wert folgt der Bewertungsmethode des Artikels."
+              },
+              {
+                "type": "diagram",
+                "variant": "chain",
+                "nodes": [
+                  {
+                    "id": "order",
+                    "label": "Verkaufsauftrag",
+                    "kind": "document"
+                  },
+                  {
+                    "id": "ship",
+                    "label": "Gebuchte Lieferung",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "inv",
+                    "label": "Gebuchte Verkaufsrechnung",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "cust",
+                    "label": "Debitorenposten",
+                    "kind": "ledger"
+                  },
+                  {
+                    "id": "gl",
+                    "label": "Sachposten",
+                    "kind": "ledger"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "order",
+                    "to": "ship"
+                  },
+                  {
+                    "from": "ship",
+                    "to": "inv"
+                  },
+                  {
+                    "from": "inv",
+                    "to": "cust"
+                  },
+                  {
+                    "from": "inv",
+                    "to": "gl"
+                  }
+                ],
+                "title": "Belegkette bis zur Forderung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Gen. Prod. Posting Group must have a value in Sales Line …",
+                    "exact": false,
+                    "cause": "Beim Artikel oder Sachkonto fehlt eine Buchungsgruppe.",
+                    "solution": "Ergänzen Sie die Buchungsgruppe auf der Artikelkarte und prüfen Sie die zugehörige Buchungsmatrix."
+                  },
+                  {
+                    "message": "The combination of dimensions used in … is blocked.",
+                    "exact": false,
+                    "cause": "Die gewählten Dimensionswerte dürfen laut Einrichtung nicht zusammen verwendet werden.",
+                    "solution": "Ändern Sie die Dimensionen im Beleg oder passen Sie die Dimensionskombinationen an."
+                  },
+                  {
+                    "message": "There is nothing to post because the document does not contain any lines.",
+                    "exact": false,
+                    "cause": "Es gibt nichts zu buchen, zum Beispiel weil in den Zeilen keine zu liefernde bzw. zu fakturierende Menge steht.",
+                    "solution": "Prüfen Sie die Mengen in den Auftragszeilen und wählen Sie die passende Option im Buchen-Dialog."
+                  },
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Das Buchungsdatum liegt außerhalb des erlaubten Zeitraums (Finanzbuchhaltung Einrichtung oder Benutzereinrichtung).",
+                    "solution": "Passen Sie das Buchungsdatum an oder lassen Sie den zulässigen Buchungszeitraum von einer berechtigten Person ändern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine gebuchte Rechnung wird nicht geändert oder gelöscht. Auf der gebuchten Verkaufsrechnung stehen zwei Wege zur Verfügung:"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Funktion",
+                  "Wirkung",
+                  "Wann"
+                ],
+                "rows": [
+                  [
+                    "Stornieren",
+                    "Bucht automatisch eine Gutschrift und hebt die Rechnung auf",
+                    "Fehler in der ganzen Rechnung, noch nicht ausgeglichen"
+                  ],
+                  [
+                    "Korrekturgutschrift erstellen",
+                    "Erzeugt eine Gutschrift zum Prüfen und Anpassen vor dem Buchen",
+                    "Teilweise Korrektur oder Anpassung nötig"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Das automatische Stornieren ist nicht in jedem Fall möglich, zum Beispiel wenn die Rechnung schon ausgeglichen ist oder Buchungsdatum, Konten oder Dimensionen eine Buchung nicht erlauben. Erstellen Sie dann die Gutschrift manuell."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Retoure und Gutschrift",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn der Kunde zahlt: [Zahlung buchen](step:n7)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Verkaufsreklamationen und Stornierungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "type": "posting",
+      "title": "Liefern und fakturieren",
+      "description": "Lieferung und Rechnung in einem Buchungsvorgang erzeugen.",
+      "actor": "Auftragsabwicklung",
+      "bcPage": "Verkaufsauftrag",
+      "document": "Gebuchte Verkaufslieferung und Verkaufsrechnung",
+      "effects": [
+        {
+          "kind": "itemLedger",
+          "text": "Lagerabgang von zehn Stück."
+        },
+        {
+          "kind": "customerLedger",
+          "text": "Ein offener Debitorenposten zeigt die Forderung."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
+        }
+      ],
+      "knowledge": {
+        "lead": "Liefern und fakturieren in einem Vorgang: Der Lagerabgang und die Forderung entstehen gleichzeitig.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der kombinierte Ablauf ist die kürzeste Variante. Er eignet sich, wenn Ware und Rechnung gleichzeitig zum Kunden gehen. Es entstehen weiterhin **zwei Belege**, die gebuchte Lieferung und die gebuchte Rechnung."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie im Verkaufsauftrag Mengen, Preise und Buchungsdatum. Danach ist keine Zwischenkorrektur mehr möglich."
+                  },
+                  {
+                    "text": "Wählen Sie **Buchen…** und die Option **Liefern und fakturieren**."
+                  },
+                  {
+                    "text": "Bestätigen Sie. Lieferung und Rechnung werden mit eigenen Belegnummern gebucht."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Wirkungen entsprechen der Summe aus [Lieferung](step:n4) und [Rechnung](step:n5):"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Bereich",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Lager",
+                    "Artikelposten mit Menge −10, Bestand sinkt"
+                  ],
+                  [
+                    "Debitoren",
+                    "Offener Debitorenposten in Höhe des Bruttobetrags"
+                  ],
+                  [
+                    "Finanzen",
+                    "Forderung, Erlös, Steuer; Kostenbuchung je nach Einrichtung"
+                  ]
+                ]
+              },
+              {
+                "type": "posting",
+                "lines": [
+                  {
+                    "account": "Forderungen aus Lieferungen und Leistungen",
+                    "debit": "1.190,00 €"
+                  },
+                  {
+                    "account": "Umsatzerlöse",
+                    "credit": "1.000,00 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "190,00 €"
+                  }
+                ],
+                "title": "Buchungssatz der Rechnung (Beispiel)",
+                "condition": "Standardfall: 10 Stück zu 100,00 € netto, Steuersatz 19 %",
+                "note": "Kontennamen und Nummern kommen aus Ihrem Kontenplan und den Buchungsgruppen. Der Steuerbetrag hängt von Steuerfall und Lokalisierung ab."
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Hier können die Fehler beider Teile auftreten: Bestandsprobleme der Lieferung und fehlende Buchungseinrichtung der Rechnung."
+              },
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "There is nothing to post because the document does not contain any lines.",
+                    "exact": false,
+                    "cause": "Es gibt nichts zu buchen, zum Beispiel weil in den Zeilen keine zu liefernde bzw. zu fakturierende Menge steht.",
+                    "solution": "Prüfen Sie die Mengen in den Auftragszeilen und wählen Sie die passende Option im Buchen-Dialog."
+                  },
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Das Buchungsdatum liegt außerhalb des erlaubten Zeitraums (Finanzbuchhaltung Einrichtung oder Benutzereinrichtung).",
+                    "solution": "Passen Sie das Buchungsdatum an oder lassen Sie den zulässigen Buchungszeitraum von einer berechtigten Person ändern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Rechnung korrigieren Sie wie beschrieben über Stornieren oder Korrekturgutschrift ([Rechnung buchen](step:n5)). Kommt die Ware zurück, legen Sie eine Retoure an."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit der Zahlung: [Zahlung buchen](step:n7)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          },
+          {
+            "title": "Produkte verkaufen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-sell-products"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "type": "posting",
+      "title": "Zahlung buchen",
+      "description": "Den vollständigen Bankeingang erfassen, die offene Rechnung zuordnen und mit Ausgleich buchen.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "kind": "generalLedger",
+          "text": "Bankguthaben steigt, Forderung sinkt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Zahlungseingang wird erfasst, der Rechnung zugeordnet und mit dem Ausgleich gebucht. Danach ist die Forderung erledigt.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Zahlung verringert die Forderung und erhöht das Bankguthaben. Durch den **Ausgleich** verbindet Business Central Zahlung und Rechnung, sodass beide Posten geschlossen sind."
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie das **Zahlungseingangs Buch.-Blatt** und legen Sie eine Zeile an."
+                  },
+                  {
+                    "text": "Wählen Sie Kontoart **Debitor** und den Debitor, Belegart **Zahlung**, und tragen Sie den Zahlungsbetrag und das Datum ein."
+                  },
+                  {
+                    "text": "Ordnen Sie die Rechnung zu: im Feld für den Ausgleich mit der Belegnummer oder mit der Aktion **Posten ausgleichen**.",
+                    "detail": "Der Ausgleichsbetrag sollte dem Zahlungsbetrag entsprechen."
+                  },
+                  {
+                    "text": "Prüfen Sie das Gegenkonto (in der Regel das Bankkonto) und buchen Sie das Blatt."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Weg",
+                  "Geeignet für"
+                ],
+                "rows": [
+                  [
+                    "Ausgleich direkt in der Journalzeile",
+                    "Einzelne Zahlungen mit bekannter Rechnungsnummer"
+                  ],
+                  [
+                    "Aktion Posten ausgleichen",
+                    "Mehrere Rechnungen oder Teilbeträge"
+                  ],
+                  [
+                    "Zahlungsabstimmung mit Bankauszug",
+                    "Viele Zahlungen; Business Central schlägt Zuordnungen automatisch vor"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Bei Zahlungsbedingungen mit Skonto kann bei fristgerechter Zahlung ein Skonto berücksichtigt werden. Voraussetzung sind eingerichtete Skontokonten."
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "lines": [
+                  {
+                    "account": "Bankkonto",
+                    "debit": "1.190,00 €"
+                  },
+                  {
+                    "account": "Forderungen aus Lieferungen und Leistungen",
+                    "credit": "1.190,00 €"
+                  }
+                ],
+                "title": "Buchungssatz der Zahlung (Beispiel)",
+                "condition": "Der Kunde zahlt den vollständigen Rechnungsbetrag",
+                "note": "Die Konten stammen aus Bankkonto-Buchungsgruppe und Debitorenbuchungsgruppe."
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Was entsteht",
+                  "Wirkung"
+                ],
+                "rows": [
+                  [
+                    "Bankposten",
+                    "Zahlungseingang auf dem Bankkonto"
+                  ],
+                  [
+                    "Debitorenposten (Zahlung)",
+                    "Gegenposten zur Rechnung"
+                  ],
+                  [
+                    "Ausgleich",
+                    "Rechnung und Zahlung sind ausgeglichen: Restbetrag 0, nicht mehr offen"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "kind": "info",
+                "text": "Zahlt der Kunde nur einen Teil, bleibt die Rechnung mit dem Restbetrag offen. Beispiel: Rechnung 1.190,00 €, Zahlung 600,00 €, offen bleiben 590,00 €. Mehr dazu in [Zahlungseingang und OP-Ausgleich](process:finance-customer-payment)."
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Das Buchungsdatum liegt außerhalb des erlaubten Zeitraums (Finanzbuchhaltung Einrichtung oder Benutzereinrichtung).",
+                    "solution": "Passen Sie das Buchungsdatum an oder lassen Sie den zulässigen Buchungszeitraum von einer berechtigten Person ändern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wurde falsch zugeordnet, heben Sie den Ausgleich in den Debitorenposten auf (englisch: *Unapply Entries*) und gleichen Sie neu aus. Eine falsch gebuchte Zahlung insgesamt lässt sich über das Stornieren der Buchung (englisch: *Reverse Transaction*) zurücknehmen, sofern die Voraussetzungen dafür erfüllt sind."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie das Ergebnis: [Ausgleich prüfen](step:end)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitorenposten manuell ausgleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ausgleich prüfen",
+      "description": "Rechnung und Zahlung sind ausgeglichen. Der Restbetrag beider Posten beträgt 0 €.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Debitorenposten",
+      "knowledge": {
+        "lead": "Rechnung und Zahlung sind ausgeglichen. Die Forderung ist erledigt, der Restbetrag beider Posten beträgt 0 €.",
+        "scope": "Beschrieben ist der Standardablauf für einen Lagerartikel. Lagerort, Lagerlogistik, Kostenbuchung und Steuerfall hängen von Ihrer Einrichtung und Lokalisierung ab. Bezeichnungen in Ihrer BC-Version können abweichen; Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die **Debitorenposten** des Kunden."
+                  },
+                  {
+                    "text": "Suchen Sie Rechnung und Zahlung über Belegnummer oder Filter."
+                  },
+                  {
+                    "text": "Prüfen Sie, dass beide Posten nicht mehr **offen** sind und der **Restbetrag** 0 beträgt."
+                  },
+                  {
+                    "text": "Kontrollieren Sie zusätzlich den Saldo auf der Debitorenkarte."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pages",
+            "kind": "pages",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Offen",
+                    "text": "Zeigt, ob ein Posten noch ausgeglichen werden muss."
+                  },
+                  {
+                    "term": "Restbetrag",
+                    "text": "Noch nicht ausgeglichener Betrag des Postens."
+                  }
+                ],
+                "title": "Wichtige Felder der Debitorenposten (sinngemäß)"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Prozess ist abgeschlossen. Weiterführend:"
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zahlungseingang und OP-Ausgleich",
+                    "process": "finance-customer-payment"
+                  },
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Debitorenposten manuell ausgleichen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Getrennt",
+      "condition": "Rechnung erst später buchen"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "id": "e6",
+      "from": "n3",
+      "to": "n6",
+      "label": "Gemeinsam",
+      "condition": "Beide Belege in einem Buchungsvorgang"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "n7"
+    },
+    {
+      "id": "e8",
+      "from": "n6",
+      "to": "n7"
+    },
+    {
+      "id": "e9",
+      "from": "n7",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Getrennt",
+      "description": "Beispielpfad: Getrennt",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Gemeinsam",
+      "description": "Beispielpfad: Gemeinsam",
+      "decisions": {
+        "n3": "e6"
+      }
+    }
+  ]
+}

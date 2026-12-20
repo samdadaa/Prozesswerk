@@ -1,0 +1,497 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-invoice",
+  "version": "1.0.0",
+  "title": "Direkte Einkaufsrechnung",
+  "summary": "Lieferantenrechnung ohne vorgelagerten Bestellprozess erfassen.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Lieferantenrechnung ohne vorgelagerten Bestellprozess erfassen.",
+      "actor": "Kreditorenbuchhalter",
+      "knowledge": {
+        "lead": "Lieferantenrechnung ohne vorgelagerten Bestellprozess erfassen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lieferantenrechnung liegt vor",
+                  "kein vorgelagerter Bestellbeleg erforderlich"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen, ob bereits ein Wareneingang oder eine Bestellung existiert"
+                  },
+                  {
+                    "text": "bei vorhandenem Eingang diesen fakturieren statt neue Artikelmenge zu buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Direktrechnung nur für passenden Beschaffungsfall"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung bereits erfasst",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Externe Belegnummer und Kreditorenposten suchen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Doppelte Rechnung vor Buchung entfernen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Eingangsrechnung anlegen",
+      "description": "Kreditor und externe Belegnummer erfassen; Leistungs-, Sachkonto- oder Artikelzeilen hinzufügen.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Einkaufsrechnungen",
+      "document": "Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Ungebuchte Rechnung"
+        }
+      ],
+      "knowledge": {
+        "lead": "Kreditor und externe Belegnummer erfassen; Leistungs-, Sachkonto- oder Artikelzeilen hinzufügen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Nummernserie, Buchungsgruppen und Rechnung vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsrechnungen öffnen"
+                  },
+                  {
+                    "text": "Neu"
+                  },
+                  {
+                    "text": "Kreditor und Kreditorenrechnungsnummer eingeben"
+                  },
+                  {
+                    "text": "Zeilentyp, Nummer, Menge und direkte Kosten erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Einkaufsrechnung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Externe Rechnungsnummer fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Originalrechnung prüfen und Nummer erfassen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Zeilen korrigieren; keine zweite Rechnung anlegen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Rechnung prüfen",
+      "description": "Beträge, Buchungsdatum, Dimensionen und Steuer kontrollieren.",
+      "actor": "Kreditorenbuchhalter",
+      "bcPage": "Einkaufsrechnung",
+      "document": "Rechnungsdaten",
+      "effects": [
+        {
+          "text": "Buchungsreif"
+        }
+      ],
+      "knowledge": {
+        "lead": "Beträge, Buchungsdatum, Dimensionen und Steuer kontrollieren.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rechnung vollständig erfasst"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsdatum, Belegdatum, Fälligkeit, Dimensionen und MwSt. prüfen"
+                  },
+                  {
+                    "text": "Beträge mit Original vergleichen"
+                  },
+                  {
+                    "text": "Buchungsvorschau ausführen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geprüfte Rechnung; noch keine Posten"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchungsmatrix fehlt oder Datum unzulässig",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Buchungsgruppen-Kombination und zulässigen Buchungszeitraum prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlende Einrichtung fachlich freigeben lassen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Rechnung buchen; bei entsprechendem Artikelvorgang entsteht auch Artikelbewegung.",
+      "actor": "Business Central",
+      "bcPage": "Einkaufsrechnung",
+      "document": "Gebuchte Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Verbindlichkeit und zugehörige Sach-/ggf. Steuer- und Artikelposten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Rechnung buchen; bei entsprechendem Artikelvorgang entsteht auch Artikelbewegung.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rechnung geprüft und ggf. genehmigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchen wählen"
+                  },
+                  {
+                    "text": "gebuchte Einkaufsrechnung und Kreditorenposten öffnen"
+                  },
+                  {
+                    "text": "bei Lagerartikeln Artikel- und Wertposten prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verbindlichkeit und ggf. Vorsteuer; bei Lagerartikeln Zugang und Bewertung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchung wegen Lageranforderung nicht möglich",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Bestell- und Lagerwareneingangsprozess verwenden, sofern erforderlich",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unbezahlte Rechnung ggf. Korrigieren/Stornieren; sonst Gutschrift nach Sachverhalt"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Kreditorenbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rechnung gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fälligkeit und offenen Kreditorenposten prüfen"
+                  },
+                  {
+                    "text": "Rechnung zur Zahlung übergeben"
+                  },
+                  {
+                    "text": "Beleg archivieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rechnungserfassung abgeschlossen, Zahlung ggf. offen"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Offener Betrag unerwartet",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Ausgleich, Skonto und bereits gebuchte Zahlungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falsche Zuordnung kontrolliert korrigieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

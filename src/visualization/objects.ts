@@ -52,3 +52,6 @@ export function illustration(motif:Motif) {
   }
   return template.cloneNode(true) as SVGSVGElement;
 }
+
+/** Namen aller Illustrationen (Wissensblöcke referenzieren sie per Namen; Test gleicht mit core ab). */
+export const motifNames = Object.keys(scenes) as Motif[];

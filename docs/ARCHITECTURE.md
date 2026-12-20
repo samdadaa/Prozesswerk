@@ -60,3 +60,14 @@ Siehe [Fundament](decisions/0001-phase-1-grundlagen.md) und [Prozessansicht](dec
 | Oberfläche | `src/ui` und `src/styles` | Katalog, Arbeitsbereich, Details, Themes |
 
 Datenfluss: `ProcessSource → ProcessRepository (validiert) → WorkflowController → (WorkflowEvent: view + transition) → Renderer/Animation/Detailansicht`. Hosts sprechen nur `AppApi`/`AppEvent`.
+
+## Wissensbereich
+| Schicht | Ort | Aufgabe |
+| --- | --- | --- |
+| Vertrag | `src/core/types/knowledge.ts`, `data/schema` | Artikel, Abschnitte, 13 Blocktypen |
+| Inline/Links | `src/core/knowledge` | sichere Inline-Syntax, Linkziele |
+| Validierung | `src/core/validation/validate-knowledge.ts`, `cross-links.ts` | Struktur, Semantik, Links (auch prozessübergreifend) |
+| Rendering | `src/knowledge` | `blocks` (Registry), `diagram` (SVG), `article`, `fallback`, `sequencer`, `panel`, `settings` |
+| Stil | `src/styles/knowledge.css` | Panel, Artikel, Aufbau-Animation, Hell/Dunkel, Schmal |
+
+Der Wissensbereich ist ein Geschwister der Visualisierung in `workspace.ts`; Navigation läuft über `WorkflowController.goToNode`. Details: [ADR 0003](decisions/0003-wissensbereich.md), [KNOWLEDGE.md](KNOWLEDGE.md).

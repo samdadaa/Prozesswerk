@@ -1,0 +1,860 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-order-to-payment",
+  "version": "1.1.0",
+  "title": "Bestellung bis Zahlung",
+  "summary": "Beschaffung eines Lagerartikels mit getrennter oder gemeinsamer Rechnung.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Einkaufsbedarf",
+      "description": "Für das Lager werden zehn Stück benötigt. Der Einkauf prüft Lieferant und Konditionen.",
+      "actor": "Einkauf",
+      "prerequisites": [
+        "Kreditor, Artikel, Buchungsgruppen und ggf. Genehmigung."
+      ],
+      "notes": [
+        "Buchungen auf Zwischenkonten hängen u.a. von erwarteter Kostenbuchung und Einrichtung ab."
+      ],
+      "knowledge": {
+        "lead": "Für das Lager werden zehn Stück benötigt. Der Einkauf prüft Lieferant und Konditionen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikelbedarf, Lagerort und Lieferant bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestand, offene Bestellungen und Bedarf prüfen"
+                  },
+                  {
+                    "text": "Lieferant, Lieferzeit und Konditionen auswählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschaffungsbedarf bestätigt"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Doppelbestellung droht",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Offene Zugänge und Planung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bedarf vor Bestellung korrigieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Bestellung erstellen",
+      "description": "Lieferant, Artikel, Menge, Preis und Lagerort erfassen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Erwarteter Zugang"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferant, Artikel, Menge, Preis und Lagerort erfassen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Artikel, Nummernserie und Buchungsgruppen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsbestellungen öffnen"
+                  },
+                  {
+                    "text": "Neu"
+                  },
+                  {
+                    "text": "Kreditor, Lagerort, Artikel, Menge und direkte Kosten erfassen"
+                  },
+                  {
+                    "text": "Liefertermin und Freigabe prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Pflichtfeld oder Buchungsgruppe fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Stammdaten und Einrichtung prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellung nach ggf. Wiedereröffnen ändern"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "decision",
+      "title": "Rechnung vorhanden?",
+      "description": "Die Ware ist eingetroffen. Liegt die geprüfte Lieferantenrechnung bereits vor?",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellung",
+      "knowledge": {
+        "lead": "Die Ware ist eingetroffen. Liegt die geprüfte Lieferantenrechnung bereits vor?",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware eingetroffen",
+                  "Rechnungslage bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Liefermenge prüfen"
+                  },
+                  {
+                    "text": "bei fehlender Rechnung nur Erhalten wählen"
+                  },
+                  {
+                    "text": "bei geprüfter Rechnung kombinierte Buchung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entscheidung über getrennte oder gemeinsame Buchung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung weicht von Lieferung ab",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Nur bestätigte Mengen erhalten; Rechnung klären",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine fiktive Rechnung buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Wareneingang buchen",
+      "description": "Tatsächlich erhaltene Menge erfassen und buchen, bei Bedarf über Lagerbeleg.",
+      "actor": "Lager",
+      "bcPage": "Einkaufsbestellung / Wareneingang",
+      "document": "Gebuchter Einkaufslieferschein",
+      "effects": [
+        {
+          "kind": "itemLedger",
+          "text": "Der Bestand steigt um zehn Stück. Die Rechnung ist noch nicht gebucht."
+        }
+      ],
+      "knowledge": {
+        "lead": "Tatsächlich erhaltene Menge erfassen und buchen, bei Bedarf über Lagerbeleg.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware tatsächlich erhalten",
+                  "Lagerbeleg und Tracking falls nötig"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu erhalten auf Istmenge setzen"
+                  },
+                  {
+                    "text": "Buchen – Erhalten oder Lagerwareneingang buchen"
+                  },
+                  {
+                    "text": "gebuchten Wareneingang prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Artikelzugang und Wertposten; erwartete Kosten je Einrichtung; noch keine Kreditorenrechnung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerbeleg oder Charge fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Lageranforderungen und Artikelverfolgung vervollständigen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nicht fakturierten Eingang ggf. über gebuchten Wareneingang rückgängig machen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Eingangsrechnung buchen",
+      "description": "Lieferantenrechnung mit erhaltenen Mengen, Preis und Steuer abgleichen und buchen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Gebuchte Einkaufsrechnung",
+      "effects": [
+        {
+          "kind": "vendorLedger",
+          "text": "Ein offener Kreditorenposten zeigt die Verbindlichkeit."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferantenrechnung mit erhaltenen Mengen, Preis und Steuer abgleichen und buchen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchter Eingang",
+                  "geprüfte Lieferantenrechnung"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditorenrechnungsnummer erfassen"
+                  },
+                  {
+                    "text": "Zu fakturieren und Preise prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau"
+                  },
+                  {
+                    "text": "Fakturieren"
+                  },
+                  {
+                    "text": "alternativ Wareneingangszeilen in Einkaufsrechnung abrufen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kreditorenverbindlichkeit, tatsächliche Kosten und ggf. Vorsteuer; kein doppelter Zugang"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnungsmenge größer als erhaltene Menge",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Eingangs- und Rechnungszeilen abstimmen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Rechnung nach Status korrigieren oder Gutschrift erstellen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Erhalten und fakturieren",
+      "description": "Eingang und Rechnung gemeinsam buchen, sofern Prozess und Lagerkonfiguration dies zulassen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellung",
+      "document": "Gebuchter Einkaufslieferschein und Einkaufsrechnung",
+      "effects": [
+        {
+          "kind": "itemLedger",
+          "text": "Lagerzugang von zehn Stück."
+        },
+        {
+          "kind": "vendorLedger",
+          "text": "Ein offener Kreditorenposten zeigt die Verbindlichkeit."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Sachkonten folgen den Buchungsgruppen. Je nach Steuerfall entstehen MwSt.-Posten."
+        }
+      ],
+      "knowledge": {
+        "lead": "Eingang und Rechnung gemeinsam buchen, sofern Prozess und Lagerkonfiguration dies zulassen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware und Rechnung geprüft",
+                  "Lagerkonfiguration erlaubt gemeinsamen Vorgang"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu erhalten und Zu fakturieren prüfen"
+                  },
+                  {
+                    "text": "externe Rechnungsnummer erfassen"
+                  },
+                  {
+                    "text": "Buchungsvorschau"
+                  },
+                  {
+                    "text": "Erhalten und fakturieren wählen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchter Wareneingang und Einkaufsrechnung; Artikel- und Finanzposten"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Separater Lagerwareneingang vorgeschrieben",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Zuerst Lagerbeleg buchen, danach fakturieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine zusätzliche Direktrechnung für dieselbe Ware erstellen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "type": "posting",
+      "title": "Zahlung buchen",
+      "description": "Die ausgeführte Überweisung über den vollen Betrag erfassen, der Rechnung zuordnen und mit Ausgleich buchen.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Zahlungs Buch.-Blatt",
+      "document": "Kreditorenposten / Bankposten",
+      "effects": [
+        {
+          "kind": "generalLedger",
+          "text": "Bankguthaben und Verbindlichkeit sinken."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die ausgeführte Überweisung über den vollen Betrag erfassen, der Rechnung zuordnen und mit Ausgleich buchen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Rechnung",
+                  "Bankzahlung tatsächlich ausgeführt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsausgangs Buch.-Blatt öffnen"
+                  },
+                  {
+                    "text": "Kreditor und Zahlungsbetrag erfassen"
+                  },
+                  {
+                    "text": "Bankgegenkonto wählen"
+                  },
+                  {
+                    "text": "Posten ausgleichen"
+                  },
+                  {
+                    "text": "Buchungsvorschau und Buchen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verbindlichkeit und Bankguthaben sinken; Ausgleich der Rechnung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung nicht in Auswahlliste",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Kreditor, Währung, offene Posten und vorhandene Ausgleiche prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falschen Ausgleich aufheben; falsche Zahlung nach Standardverfahren korrigieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ausgleich prüfen",
+      "description": "Rechnung und Zahlung sind ausgeglichen. Der Restbetrag beider Posten beträgt 0 €.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Kreditorenposten",
+      "knowledge": {
+        "lead": "Rechnung und Zahlung sind ausgeglichen. Der Restbetrag beider Posten beträgt 0 €.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlung und Rechnung gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kreditorenposten öffnen"
+                  },
+                  {
+                    "text": "Restbetrag und Offen-Kennzeichen prüfen"
+                  },
+                  {
+                    "text": "Bankposten mit Kontoauszug abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei vollständigem Ausgleich Restbetrag null"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Restbetrag bleibt offen",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Teilzahlung, Skonto, Währungsdifferenz oder falschen Ausgleich prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Differenzen nicht ohne fachliche Prüfung ausbuchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3",
+      "label": "Getrennt",
+      "condition": "Rechnung erst später buchen"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n2",
+      "to": "n5",
+      "label": "Gemeinsam",
+      "condition": "Beide Belege in einem Buchungsvorgang"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "n6"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "n6"
+    },
+    {
+      "id": "e8",
+      "from": "n6",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Getrennt",
+      "description": "Beispielpfad: Getrennt",
+      "decisions": {
+        "n2": "e3"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Gemeinsam",
+      "description": "Beispielpfad: Gemeinsam",
+      "decisions": {
+        "n2": "e5"
+      }
+    }
+  ]
+}

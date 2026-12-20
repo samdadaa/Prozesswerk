@@ -1,5 +1,5 @@
 import type { ProcessDefinition, ProcessEdge } from '../core/types/index.ts';
-import { advance, back, choose, compileProcess, createInitialState, deriveView, fromSnapshot, jumpTo, reset, toSnapshot, type CompiledProcess } from './engine.ts';
+import { advance, back, choose, compileProcess, pathTo, createInitialState, deriveView, fromSnapshot, jumpTo, reset, toSnapshot, type CompiledProcess } from './engine.ts';
 import type { OpResult, StepTransition, WorkflowEvent, WorkflowSnapshot, WorkflowState, WorkflowView } from './types.ts';
 
 export type WorkflowListener = (event: WorkflowEvent) => void;
@@ -61,6 +61,19 @@ export class WorkflowController {
 
   goToStep(index: number): CommandResult {
     return this.#apply(jumpTo(this.#state, index));
+  }
+
+  /**
+   * Springt zu einem beliebigen Schritt: bevorzugt im bereits begangenen Pfad, sonst über den kürzesten
+   * Pfad vom Start (Entscheidungen werden dabei durch diesen Pfad festgelegt).
+   */
+  goToNode(nodeId: string): CommandResult {
+    const trail = this.#state.trail;
+    const known = trail.findIndex((s) => s.nodeId === nodeId);
+    if (known >= 0) return this.goToStep(known);
+    const edgeIds = pathTo(this.#cp, nodeId);
+    if (!edgeIds) return { ok: false, reason: `Schritt "${nodeId}" ist vom Start aus nicht erreichbar.` };
+    return this.restore({ processId: this.definition.id, scenarioId: this.#state.scenarioId, edgeIds, index: edgeIds.length });
   }
 
   /** Setzt auf den Start zurück; optional mit Szenario (null = ohne Vorgaben). */

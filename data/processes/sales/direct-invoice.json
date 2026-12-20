@@ -1,0 +1,734 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-direct-invoice",
+  "version": "1.1.0",
+  "title": "Direkte Verkaufsrechnung",
+  "summary": "Leistung oder direkt fakturierbaren Verkauf ohne Verkaufsauftrag abrechnen.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Leistung oder direkt fakturierbaren Verkauf ohne Verkaufsauftrag abrechnen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Eine direkte Verkaufsrechnung rechnet eine Leistung oder einen sofort fakturierbaren Verkauf ab, ohne Angebot und Auftrag.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Beleg eignet sich, wenn der Verkauf bereits abgeschlossen ist: Die Rechnung ist der erste und einzige Beleg. Das spart Schritte, bietet aber keine Teillieferungen und keine Auftragsverfolgung."
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "tree",
+                "nodes": [
+                  {
+                    "id": "q",
+                    "label": "Ist der Verkauf schon erbracht oder sofort abrechenbar?",
+                    "kind": "decision"
+                  },
+                  {
+                    "id": "inv",
+                    "label": "Direkte Verkaufsrechnung",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "ord",
+                    "label": "Verkaufsauftrag verwenden",
+                    "kind": "document"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "q",
+                    "to": "inv",
+                    "label": "Ja"
+                  },
+                  {
+                    "from": "q",
+                    "to": "ord",
+                    "label": "Nein, Teillieferung oder Freigabe nötig"
+                  }
+                ],
+                "title": "Welcher Beleg passt?"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Situation",
+                  "Beleg"
+                ],
+                "rows": [
+                  [
+                    "Beratung, Dienstleistung, Gebühr",
+                    "Verkaufsrechnung"
+                  ],
+                  [
+                    "Sofortverkauf eines Artikels",
+                    "Verkaufsrechnung"
+                  ],
+                  [
+                    "Lieferung in Teilmengen oder zu späterem Termin",
+                    "[Verkaufsauftrag](process:sales-order)"
+                  ],
+                  [
+                    "Mit Angebotsphase",
+                    "[Angebot bis Zahlung](process:sales-quote-to-cash)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "prereq",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Der **Debitor** ist angelegt und nicht gesperrt.",
+                  "Für Artikel oder Sachkonten sind **Buchungsgruppen** eingerichtet.",
+                  "Die **Nummernserien** für Rechnungen und gebuchte Rechnungen sind vorhanden."
+                ]
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  },
+                  {
+                    "label": "Buchungsgruppen einrichten",
+                    "process": "setup-posting-groups"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Rechnung erfassen](step:n1)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          },
+          {
+            "title": "Verkauf verwalten",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Rechnung erfassen",
+      "description": "Debitor und abrechenbare Leistungs- oder Artikelzeilen eingeben.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsrechnungen",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Ungebuchter Rechnungsbeleg"
+        }
+      ],
+      "knowledge": {
+        "lead": "Sie legen den Rechnungsbeleg an: Debitor und alle abrechenbaren Zeilen. Noch ist nichts gebucht.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Seite **Verkaufsrechnungen** und legen Sie einen neuen Beleg an."
+                  },
+                  {
+                    "text": "Wählen Sie den **Debitor**.",
+                    "detail": "Adresse, Zahlungsbedingungen und Buchungsgruppen kommen aus dem Debitorenstamm."
+                  },
+                  {
+                    "text": "Erfassen Sie die **Zeilen**: wählen Sie den Typ und die Nummer, tragen Sie Menge und Preis ein."
+                  },
+                  {
+                    "text": "Prüfen Sie Buchungsdatum, Belegdatum und Fälligkeit."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Zeilentyp",
+                  "Verwendung",
+                  "Wirkung beim Buchen"
+                ],
+                "rows": [
+                  [
+                    "Artikel",
+                    "Waren und Lagerartikel",
+                    "Artikelposten, Bestand sinkt"
+                  ],
+                  [
+                    "Sachkonto",
+                    "Gebühren, Pauschalen, sonstige Erlöse",
+                    "Direkte Buchung auf das Sachkonto"
+                  ],
+                  [
+                    "Ressource",
+                    "Arbeitszeit, Dienstleistung nach Stunden",
+                    "Ressourcenposten, Erlös nach Buchungsgruppe"
+                  ],
+                  [
+                    "Anlage",
+                    "Verkauf einer Anlage",
+                    "Anlagenabgang"
+                  ],
+                  [
+                    "Zu-/Abschlag (Artikel)",
+                    "Fracht oder Nachlass zu Artikeln",
+                    "Verteilung auf Artikelzeilen"
+                  ]
+                ],
+                "title": "Zeilentypen in der Verkaufsrechnung"
+              }
+            ]
+          },
+          {
+            "id": "pages",
+            "kind": "pages",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Verkaufsrechnungen",
+                    "text": "Liste und Karte der noch nicht gebuchten Verkaufsrechnungen."
+                  },
+                  {
+                    "term": "Buchungsdatum",
+                    "text": "Bestimmt Periode und Zeitraumprüfung der Buchung."
+                  },
+                  {
+                    "term": "Fälligkeitsdatum",
+                    "text": "Ergibt sich aus der Zahlungsbedingung und steuert die Überfälligkeit."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "info",
+                "text": "Ein ungebuchter Rechnungsbeleg erzeugt **keine Posten**. Erst die Buchung wirkt auf Debitoren, Sachkonten und ggf. Lager."
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Solange der Beleg ungebucht ist, können Sie ihn beliebig ändern oder löschen."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Weiter mit [Daten prüfen](step:n2)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Daten prüfen",
+      "description": "Menge, Preis, Dimensionen und Steuer prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Buchungsreife Daten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Vor dem Buchen kontrollieren Sie Menge, Preis, Dimensionen und Steuer. Gebuchte Rechnungen lassen sich nicht mehr ändern.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "**Debitor und Rechnungsempfänger** stimmen.",
+                  "**Menge, Preis und Rabatt** je Zeile sind korrekt.",
+                  "**Steuer:** Geschäfts- und Produktbuchungsgruppen für die MwSt. passen zum Sachverhalt.",
+                  "**Dimensionen** sind, wo erforderlich, ausgefüllt.",
+                  "**Buchungsdatum** liegt im erlaubten Zeitraum.",
+                  "**Zahlungsbedingung** und Fälligkeit stimmen."
+                ],
+                "title": "Prüfliste vor dem Buchen"
+              },
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Mit der **Buchungsvorschau** sehen Sie vorab, welche Posten entstehen würden, ohne zu buchen. So erkennen Sie fehlende Einrichtung früh."
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "There is nothing to post because the document does not contain any lines.",
+                    "exact": false,
+                    "cause": "Die Rechnung hat keine Zeilen oder keine Menge.",
+                    "solution": "Erfassen Sie mindestens eine Zeile mit Menge."
+                  },
+                  {
+                    "message": "Posting Date is not within your range of allowed posting dates.",
+                    "exact": false,
+                    "cause": "Das Buchungsdatum liegt außerhalb des erlaubten Zeitraums.",
+                    "solution": "Ändern Sie das Datum oder lassen Sie den Zeitraum in der Finanzbuchhaltung Einrichtung bzw. Benutzereinrichtung anpassen."
+                  },
+                  {
+                    "message": "Gen. Prod. Posting Group must have a value in Sales Line …",
+                    "exact": false,
+                    "cause": "Für den Artikel oder das Sachkonto fehlt die Produktbuchungsgruppe.",
+                    "solution": "Ergänzen Sie die Buchungsgruppe in den Stammdaten."
+                  },
+                  {
+                    "message": "The combination of dimensions used in … is blocked.",
+                    "exact": false,
+                    "cause": "Die Dimensionskombination ist laut Einrichtung gesperrt.",
+                    "solution": "Ändern Sie die Dimensionen im Beleg oder die Kombinationen in der Einrichtung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn alles stimmt: [Rechnung buchen](step:n3)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          },
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen",
+      "description": "Rechnung buchen; Artikelbewegung entsteht nur bei entsprechendem Artikelvorgang.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsrechnung",
+      "document": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "Forderung, Erlös und ggf. Steuer sowie Artikel-/Wertposten"
+        }
+      ],
+      "knowledge": {
+        "lead": "Mit dem Buchen wird die Rechnung unveränderlich. Es entstehen Forderung, Erlös, Steuer und bei Artikeln die Lagerbewegung.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie im Beleg **Buchen** (oder **Buchen und senden**, wenn Sie den Versand gleich auslösen wollen)."
+                  },
+                  {
+                    "text": "Bestätigen Sie. Die gebuchte Rechnung erhält ihre Belegnummer aus der Nummernserie für gebuchte Rechnungen."
+                  },
+                  {
+                    "text": "Öffnen Sie die gebuchte Rechnung über die Seite **Gebuchte Verkaufsrechnungen**."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Was entsteht",
+                  "Inhalt"
+                ],
+                "rows": [
+                  [
+                    "Gebuchte Verkaufsrechnung",
+                    "Unveränderlicher Beleg"
+                  ],
+                  [
+                    "Debitorenposten",
+                    "Offene Forderung in Höhe des Bruttobetrags"
+                  ],
+                  [
+                    "Sachposten",
+                    "Forderung, Erlös, Steuer nach Buchungsgruppen"
+                  ],
+                  [
+                    "Artikel- und Wertposten",
+                    "Nur bei Artikelzeilen: Bestandsabgang und Kosten"
+                  ]
+                ]
+              },
+              {
+                "type": "posting",
+                "lines": [
+                  {
+                    "account": "Forderungen aus Lieferungen und Leistungen",
+                    "debit": "1.190,00 €"
+                  },
+                  {
+                    "account": "Erlöse aus Dienstleistungen",
+                    "credit": "1.000,00 €"
+                  },
+                  {
+                    "account": "Umsatzsteuer",
+                    "credit": "190,00 €"
+                  }
+                ],
+                "title": "Buchungssatz bei Sachkonto-/Leistungszeile (Beispiel)",
+                "condition": "Leistung 1.000,00 € netto, Steuersatz 19 %",
+                "note": "Kontenbezeichnungen und Steuerbetrag hängen von Kontenplan, Buchungsgruppen, Steuerfall und Lokalisierung ab."
+              },
+              {
+                "type": "callout",
+                "kind": "info",
+                "text": "Bei **Artikelzeilen** bucht die Rechnung zusätzlich die Lieferung: Der Bestand sinkt, und es entstehen Artikel- und Wertposten. Die Kostenbuchung (Wareneinsatz an Bestand) folgt Ihrer Kostenbuchungseinrichtung."
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine gebuchte Rechnung bleibt unverändert. Korrigieren Sie sie auf der **gebuchten Verkaufsrechnung**:"
+              },
+              {
+                "type": "table",
+                "columns": [
+                  "Funktion",
+                  "Wirkung",
+                  "Geeignet für"
+                ],
+                "rows": [
+                  [
+                    "Stornieren",
+                    "Bucht automatisch eine Gutschrift und hebt die Rechnung vollständig auf",
+                    "Gesamte Rechnung falsch, noch nicht ausgeglichen"
+                  ],
+                  [
+                    "Korrekturgutschrift erstellen",
+                    "Erzeugt einen Gutschriftsbeleg zum Anpassen und Buchen",
+                    "Teilkorrektur oder Änderungen"
+                  ],
+                  [
+                    "Gutschrift manuell anlegen",
+                    "Eigener Beleg mit Verweis auf die Rechnung",
+                    "Wenn Stornieren nicht möglich ist"
+                  ]
+                ]
+              },
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Stornieren ist nicht immer möglich, zum Beispiel bei bereits ausgeglichener Rechnung oder wenn Buchungsdatum, Konten oder Dimensionen gesperrt sind."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Danach geht die Rechnung an den Kunden: [Rechnung übermitteln](step:n4)."
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsbelege buchen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales"
+          },
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          },
+          {
+            "title": "Verkaufsreklamationen und Stornierungen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          },
+          {
+            "title": "Buchungsgruppen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Rechnung übermitteln",
+      "description": "Gebuchten Beleg dem Kunden bereitstellen.",
+      "actor": "Vertrieb",
+      "bcPage": "Gebuchte Verkaufsrechnungen",
+      "document": "Rechnungsbeleg",
+      "effects": [
+        {
+          "text": "Kunde erhält Zahlungsgrundlage"
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Kunde erhält die gebuchte Rechnung als Zahlungsgrundlage, per E-Mail, PDF oder Ausdruck.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie **Gebuchte Verkaufsrechnungen** und wählen Sie die Rechnung."
+                  },
+                  {
+                    "text": "Wählen Sie **Senden** bzw. **Drucken** und das gewünschte Format."
+                  },
+                  {
+                    "text": "Prüfen Sie Empfänger und Anhang, dann senden Sie."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "options",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "definitions",
+                "items": [
+                  {
+                    "term": "Belegversandprofil",
+                    "text": "Legt je Debitor fest, wie Belege standardmäßig versendet werden, zum Beispiel per E-Mail mit PDF."
+                  },
+                  {
+                    "term": "Elektronische Rechnung",
+                    "text": "Formate und Pflichten hängen von Land und Lokalisierung sowie von installierten Erweiterungen ab."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "postings",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Versand verändert **keine Buchungen**. Er ist nur die Bereitstellung des Belegs."
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Kunde zahlt gemäß Zahlungsbedingung. Die Zahlung erfassen Sie im Prozess:"
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zahlungseingang und OP-Ausgleich",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Die Rechnung ist gebucht und beim Kunden. Sie steht als offener Debitorenposten, bis die Zahlung eingeht.",
+        "scope": "Beschrieben ist eine direkt fakturierbare Verkaufsrechnung ohne vorgelagerten Verkaufsauftrag. Steuerfall, Lagereinrichtung und Lokalisierung beeinflussen die Buchungen; Bezeichnungen in Ihrer BC-Version können abweichen. Beträge sind frei gewählte Beispielwerte.",
+        "reviewed": "2026-12-18",
+        "sections": [
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Rechnungen verfolgen Sie in den Debitorenposten. Eingehende Zahlungen werden ausgeglichen:"
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zahlungseingang und OP-Ausgleich",
+                    "process": "finance-customer-payment"
+                  },
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsrechnungen erstellen",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

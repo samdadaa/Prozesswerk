@@ -1,0 +1,157 @@
+/* Wissensbereich (Seitenpanel) und Wissenskomponenten. Nutzt die vorhandenen Design-Variablen aus base.css. */
+:root { --warn:#9a4a00; --warn-bg:#fff2e2; --info-bg:#e9f3fc; --tip-bg:#e8f6ee; }
+:root[data-theme=dark] { --warn:#ffbf80; --warn-bg:#3a2a18; --info-bg:#16304a; --tip-bg:#163a2c; }
+
+.work { --kw-width:440px; }
+.work[data-side=left] .knowledge { order:0 }
+.work[data-side=left] .kw-resizer { order:1 }
+.work[data-side=left] .main { order:2 }
+.work[data-side=right] .main { order:0 }
+.work[data-side=right] .kw-resizer { order:1 }
+.work[data-side=right] .knowledge { order:2 }
+
+.knowledge { flex:none; width:var(--kw-width); display:flex; flex-direction:column; min-height:0; min-width:0; background:var(--glass); }
+.work[data-side=right] .knowledge { border-left:1px solid var(--rule) }
+.work[data-side=left] .knowledge { border-right:1px solid var(--rule) }
+.kw-resizer { flex:none; width:10px; margin:0 -5px; position:relative; z-index:2; cursor:col-resize; touch-action:none; }
+.kw-resizer::after { content:''; position:absolute; inset:0 4px; border-radius:2px; background:transparent; transition:background .15s; }
+.kw-resizer:hover::after, .kw-resizer.dragging::after, .kw-resizer:focus-visible::after { background:var(--accent); }
+.pw .kw-resizer:focus-visible { outline:none; }
+
+.kw-bar { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--rule); flex:none; }
+.kw-bar-title { font-size:14px; flex:1; min-width:0; }
+.kw-tools { display:flex; gap:2px; }
+.kw-tools button { min-width:34px; min-height:34px; padding:6px; }
+.kw-tools [aria-pressed=true] { color:var(--accent); }
+.kw-tools :disabled { opacity:.45; }
+.kw-body { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; padding:18px 20px 40px; scrollbar-width:thin; }
+.kw-body:focus { outline:none; }
+.pw .kw-toggle { gap:7px; padding:6px 12px; border:1px solid var(--rule); font-size:14px; }
+.pw .kw-toggle[aria-expanded=true] { color:var(--accent); background:var(--sea); }
+
+/* Artikel */
+.kw-article { max-width:68ch; font-size:14.5px; line-height:1.6; overflow-wrap:break-word; }
+.kw-table th:first-child { min-width:7.5em; }
+.kw-h2 { font-size:21px; line-height:1.2; letter-spacing:-.4px; margin:4px 0 8px !important; }
+.kw-h2:focus { outline:none; }
+.kw-lead { font-size:15.5px; color:var(--ink); }
+.kw-head { margin-bottom:6px; }
+.kw-scope { margin:12px 0 2px; padding:8px 12px; border-left:3px solid var(--blue); background:var(--info-bg); border-radius:0 8px 8px 0; font-size:13px; color:var(--muted); }
+.kw-scope strong { color:var(--ink); }
+.kw-toc { display:flex; flex-wrap:wrap; gap:4px; margin:14px 0 0; }
+.pw .kw-chip { min-height:28px; padding:2px 10px; border:1px solid var(--rule); border-radius:14px; font-size:12.5px; color:var(--muted); }
+.kw-section { margin-top:26px; }
+.kw-h3 { font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:1.4px; color:var(--accent); margin:0 0 8px !important; padding-top:2px; }
+.kw-h3:focus { outline:none; }
+.kw-article p, .kw-article dd { color:var(--ink); }
+.kw-article p + p, .kw-section > * + * { margin-top:10px !important; }
+.kw-title, .kw-heading { font-size:14px; font-weight:650; margin:14px 0 6px !important; }
+.kw-article code { font:12.5px/1.4 ui-monospace,'Cascadia Code',Consolas,monospace; padding:1px 5px; border-radius:5px; background:var(--sea); }
+.pw .kw-link { display:inline; min-height:0; padding:0; color:var(--accent); text-decoration:underline; text-underline-offset:3px; text-align:left; border-radius:3px; }
+.kw-link .icon { width:13px; height:13px; margin-left:3px; vertical-align:-1px; }
+.kw-article small { color:var(--muted); display:block; font-size:13px; }
+
+.kw-steps { counter-reset:s; list-style:none; margin:0; padding:0; }
+.kw-steps li { counter-increment:s; position:relative; padding:0 0 12px 34px; }
+.kw-steps li::before { content:counter(s); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:650; color:var(--accent); border:1px solid var(--accent); }
+.kw-steps li:not(:last-child)::after { content:''; position:absolute; left:11.5px; top:28px; bottom:4px; width:1px; background:var(--rule); }
+.kw-step-detail { margin-top:2px; }
+.kw-checklist { list-style:none; margin:0; padding:0; }
+.kw-checklist label { display:flex; gap:10px; align-items:flex-start; padding:4px 0; cursor:pointer; }
+.kw-checklist input { margin-top:5px; accent-color:var(--accent); width:16px; height:16px; flex:none; }
+.kw-checklist input:checked + span { color:var(--muted); text-decoration:line-through; }
+
+.kw-scroll { overflow-x:auto; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+.kw-table { border-collapse:collapse; width:100%; font-size:13.5px; }
+.kw-table caption { text-align:left; color:var(--muted); padding:6px 0; font-size:12.5px; }
+.kw-table th, .kw-table td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--rule); }
+.kw-table tbody tr:last-child > * { border-bottom:0; }
+.kw-table thead th { font-size:12px; font-weight:650; color:var(--muted); }
+.kw-table tbody th { font-weight:600; }
+.kw-ledger .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:12px; width:1%; }
+.kw-ledger th.credit { padding-left:22px; }
+.kw-condition { font-size:13px; color:var(--muted); }
+.kw-note { font-size:13px; color:var(--muted); }
+
+.kw-callout { padding:10px 14px; border-left:3px solid var(--blue); background:var(--info-bg); border-radius:0 8px 8px 0; }
+.kw-callout.kw-tip { border-color:var(--green); background:var(--tip-bg); }
+.kw-callout.kw-warning { border-color:var(--warn); background:var(--warn-bg); }
+.kw-callout-title { display:block; font-size:12.5px; margin-bottom:2px; }
+.kw-warning .kw-callout-title { color:var(--warn); }
+
+.kw-trouble { padding:10px 0; border-top:1px solid var(--rule); }
+.kw-trouble:first-of-type { border-top:0; }
+.kw-label { display:block; font-size:11.5px; font-weight:650; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+.kw-message q { font-weight:600; quotes:'„' '“'; }
+.kw-trouble dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:6px 0 0; }
+.kw-trouble dt { font-size:12.5px; color:var(--muted); }
+.kw-trouble dd { margin:0; }
+
+.kw-details { border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+.kw-details summary { cursor:pointer; padding:9px 0; font-weight:600; }
+.kw-details summary:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.kw-details-body { padding:2px 0 12px; }
+.kw-details-body > * + * { margin-top:10px; }
+
+.kw-defs { margin:0; }
+.kw-defs > div { display:grid; grid-template-columns:minmax(120px,32%) 1fr; gap:12px; padding:6px 0; border-top:1px solid var(--rule); }
+.kw-defs > div:first-child { border-top:0; }
+.kw-defs dt { font-weight:600; }
+.kw-defs dd { margin:0; }
+.kw-links { list-style:none; margin:0; padding:0; }
+.kw-links li { padding:4px 0; }
+.kw-reviewed { margin-top:8px; }
+
+.kw-illustration { margin:0; width:150px; }
+.kw-illustration figcaption, .kw-diagram figcaption { font-size:12.5px; color:var(--muted); margin-top:4px; }
+.kw-diagram { margin:0; }
+.kw-svg { width:100%; height:auto; max-height:420px; overflow:visible; color:var(--muted); }
+.kw-node rect { fill:var(--bg); stroke:var(--rule); stroke-width:1.5; }
+.kw-node text { fill:var(--ink); font-size:12.5px; }
+.kw-k-decision rect { stroke:var(--blue); stroke-dasharray:5 3; }
+.kw-k-document rect { stroke:var(--blue); }
+.kw-k-posting rect { stroke:var(--green); }
+.kw-k-ledger rect { stroke:var(--teal); }
+.kw-k-end rect { fill:var(--sea); stroke:var(--accent); }
+.kw-edge { fill:none; stroke:currentColor; stroke-width:1.5; stroke-dasharray:1; }
+.kw-edge-label { fill:var(--muted); font-size:11.5px; paint-order:stroke; stroke:var(--bg); stroke-width:4px; }
+.kw-legend { margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-size:13px; }
+.kw-legend dt { font-weight:600; } .kw-legend dd { margin:0; color:var(--muted); }
+
+/* Animierter Aufbau (lokal, ohne KI): Einheiten steigen auf, Wörter erscheinen gestaffelt */
+@keyframes kw-rise { from { opacity:0; transform:translateY(8px); } }
+@keyframes kw-fade { from { opacity:0; } }
+@keyframes kw-draw { from { stroke-dashoffset:1; opacity:0; } 30% { opacity:1; } }
+.kw-in { animation:kw-rise .4s ease both; }
+.kw-in .kw-w { animation:kw-fade .35s ease both; animation-delay:calc(min(var(--i,0),60) * 22ms); }
+.kw-in .kw-part:not(svg *) { animation:kw-rise .4s ease both; animation-delay:calc(min(var(--p,0),10) * 90ms); }
+.kw-in .kw-node { animation:kw-fade .45s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms); }
+.kw-in .kw-edge { animation:kw-draw .7s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms); }
+.kw-in .kw-edge-label { animation:kw-fade .4s ease both; animation-delay:calc(min(var(--p,0),14) * 120ms + .3s); }
+.kw-static, .kw-static * { animation:none !important; }
+@media (prefers-reduced-motion:reduce) { .kw-article, .kw-article * { animation:none !important; } }
+
+/* Schmal (eingebettet/Mobil): Wissen unter der Visualisierung, Visualisierung bleibt sichtbar */
+@media (max-width:850px) {
+  .work { flex-direction:column; }
+  .work .main { order:0 !important; flex:1 1 0; min-height:0; }
+  .work .knowledge { order:1 !important; width:auto; flex:0 0 46%; border:0; border-top:1px solid var(--rule); }
+  .kw-resizer { display:none; }
+  .work[data-kw=open] .details { display:none; }
+  .kw-body { padding:14px 16px 32px; }
+  .kw-tools button { min-width:38px; }
+}
+
+/* Bei geöffnetem Wissensbereich ist der Hauptbereich schmaler: Zoom-Werkzeuge nach oben, Details untereinander */
+.work[data-kw=open] .tools { bottom:auto; top:8px; right:10px; background:var(--glass); border-radius:10px; }
+.work[data-kw=open] .details { display:block; }
+.work[data-kw=open] .details > * + * { margin-top:12px; }
+.work[data-kw=open] .details dl { grid-template-columns:auto 1fr; }
+
+/* Schmal (muss nach den allgemeinen Regeln stehen): Details entfallen, die Visualisierung behält Höhe */
+@media (max-width:850px) {
+  .work[data-kw=open] { min-height:0; }
+  .work[data-kw=open] .details { display:none; }
+  .work[data-kw=open] .main { min-height:300px; }
+  .work[data-kw=open] .tools { top:6px; right:6px; }
+}

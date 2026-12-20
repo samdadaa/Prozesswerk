@@ -1,0 +1,502 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-quote",
+  "version": "1.0.0",
+  "title": "Anfrage zur Bestellung",
+  "summary": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Einkaufsangebot eines Lieferanten in eine Bestellung überführen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bedarf, Spezifikation und potenzielle Lieferanten bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikelbedarf und Liefertermin ermitteln"
+                  },
+                  {
+                    "text": "Lieferanten auswählen"
+                  },
+                  {
+                    "text": "Anfrage statt verbindlicher Bestellung verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschaffungsentscheidung vorbereitet"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bedarf oder Lieferant unklar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Planungsbedarf und Kreditorenstamm prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anfrage vor Bestellung ändern"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Anfrage erstellen",
+      "description": "Lieferant, Artikel oder Leistung und Menge angeben.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsanfragen",
+      "document": "Einkaufsanfrage",
+      "effects": [
+        {
+          "text": "Ungebuchte Anfrage"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferant, Artikel oder Leistung und Menge angeben.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor und Nummernserie für Einkaufsanfragen eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Einkaufsanfragen öffnen"
+                  },
+                  {
+                    "text": "Neu"
+                  },
+                  {
+                    "text": "Kreditor, Artikel, Menge, Einheit und gewünschten Termin erfassen"
+                  },
+                  {
+                    "text": "Anfrage übermitteln"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Anfragebeleg"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kreditor gesperrt oder Artikel fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Stammdaten und Einkaufsfreigabe prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anfrage ändern oder verwerfen; keine Finanzbuchung"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Angebot bewerten",
+      "description": "Lieferantenangebot, Preis, Lieferzeit und Konditionen prüfen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsanfrage",
+      "document": "Angebotsdaten",
+      "effects": [
+        {
+          "text": "Bestellentscheidung getroffen"
+        }
+      ],
+      "knowledge": {
+        "lead": "Lieferantenangebot, Preis, Lieferzeit und Konditionen prüfen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Lieferantenangebot liegt vor"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Preis, Rabatte, Währung, Lieferzeit, Fracht und Zahlungsbedingungen vergleichen"
+                  },
+                  {
+                    "text": "Angebot in Anfrage nachpflegen"
+                  },
+                  {
+                    "text": "Freigabe einholen falls nötig"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgewählte Konditionen dokumentiert"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Angebote nicht vergleichbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Einheiten, Währung und Nebenkosten vereinheitlichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Keine Bestellung aus abgelaufenem Angebot ohne Bestätigung"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "document",
+      "title": "Bestellung erstellen",
+      "description": "Akzeptierte Anfrage in Einkaufsbestellung umwandeln.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "document": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Offene Beschaffung; noch keine Verbindlichkeit"
+        }
+      ],
+      "knowledge": {
+        "lead": "Akzeptierte Anfrage in Einkaufsbestellung umwandeln.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Konditionen akzeptiert und Genehmigung vorhanden falls erforderlich"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Anfrage öffnen"
+                  },
+                  {
+                    "text": "Bestellung erstellen (Make Order)"
+                  },
+                  {
+                    "text": "erzeugte Einkaufsbestellung prüfen"
+                  },
+                  {
+                    "text": "Lieferant und Termin bestätigen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchte Bestellung; noch keine Verbindlichkeit"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Umwandlung nicht möglich",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Pflichtfelder, Status und Nummernserie prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Erzeugte Bestellung korrigieren, solange ungebucht und zulässig"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bestellung erzeugt und geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestellnummer dokumentieren"
+                  },
+                  {
+                    "text": "Bestellung versenden"
+                  },
+                  {
+                    "text": "Wareneingang und Rechnung nachverfolgen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Anfrageprozess abgeschlossen"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestellung nicht auffindbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Bestellliste und Lieferant prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Doppelte Bestellung vermeiden; offene Bestellung ggf. stornieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Einkaufsübersicht",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

@@ -19,10 +19,12 @@ const check = (cond, m) => (cond ? ok(m) : fail(m));
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const read = (p) => readFileSync(p, 'utf8');
 
-// Externe Referenzen: absolute URLs außer XML-Namespaces (keine Netzwerkzugriffe).
+// Externe Referenzen: absolute URLs außer XML-Namespaces und Microsoft-Learn-Dokumentationslinks.
+// Letztere sind reine Navigationsziele (<a>, vom Validator auf https://learn.microsoft.com/ beschränkt);
+// die CSP erlaubt weiterhin keinerlei Ressourcen- oder Netzwerkzugriffe dorthin.
 function externalRefs(text) {
   return (text.match(/(?:https?:)?\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s"'`)<>]*/g) ?? []).filter(
-    (u) => !/^https?:\/\/(www\.w3\.org|json-schema\.org)\b/.test(u) && !u.startsWith('//#'),
+    (u) => !/^https?:\/\/(www\.w3\.org|json-schema\.org|learn\.microsoft\.com)\b/.test(u) && !u.startsWith('//#'),
   );
 }
 

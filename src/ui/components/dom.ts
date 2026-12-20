@@ -32,6 +32,12 @@ const paths = {
   decision: 'M12 2l10 10-10 10L2 12ZM10 10a2 2 0 1 1 3 2l-1 1m0 3h.1',
   end: 'M5 22V3h14l-3 5 3 5H5',
   check: 'M4 12l5 5L20 6',
+  book: 'M4 5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2ZM4 19a2 2 0 0 0 2 2h13v-4M9 7h6M9 11h4',
+  close: 'M5 5l14 14M19 5L5 19',
+  swap: 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',
+  skip: 'M5 4l10 8-10 8ZM19 4v16',
+  spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
 };
 export type Icon = keyof typeof paths;
 export function icon(name: Icon) {

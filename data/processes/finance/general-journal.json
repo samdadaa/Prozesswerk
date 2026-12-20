@@ -1,0 +1,760 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-general-journal",
+  "version": "1.0.0",
+  "title": "FiBu-Buchblatt",
+  "summary": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+      "actor": "Finanzbuchhalter",
+      "knowledge": {
+        "lead": "Geschäftsvorfall direkt auf Sachkonten buchen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geschäftsvorfall direkt auf Sachkonten buchen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontenplan, Buchblattvorlage und Buchblattname eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "FiBu-Buchblätter öffnen"
+                  },
+                  {
+                    "text": "passenden Buchblattnamen wählen"
+                  },
+                  {
+                    "text": "Geschäftsvorfall und Beleg bereithalten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchblatt fehlt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Einrichtung oder Berechtigung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Keine Buchung ohne nachvollziehbaren Beleg"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchblattzeile erfassen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Buchblattzeile erfassen",
+      "description": "Buchungsdatum, Belegnummer, Konto, Betrag und Gegenkonto erfassen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "FiBu Buch.-Blätter",
+      "document": "Buchblattzeile",
+      "effects": [
+        {
+          "text": "Ungebuchter Geschäftsvorfall"
+        }
+      ],
+      "knowledge": {
+        "lead": "Buchungsdatum, Belegnummer, Konto, Betrag und Gegenkonto erfassen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchungsdatum, Belegnummer, Konto, Betrag und Gegenkonto erfassen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Sachkonto erlaubt Direktbuchung",
+                  "Nummernserie und Datum verfügbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsdatum und Belegnummer erfassen"
+                  },
+                  {
+                    "text": "Kontoart und Kontonummer wählen"
+                  },
+                  {
+                    "text": "Betrag und Gegenkonto eingeben"
+                  },
+                  {
+                    "text": "Beschreibung ergänzen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Konto nicht direkt bebuchbar",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "vorgesehenen Nebenbuchprozess verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ungebuchte Zeile korrigieren; Direktbuchung nicht pauschal aktivieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontierung prüfen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Kontierung prüfen",
+      "description": "Dimensionen, zulässige Buchungsperiode und ggf. Steuer prüfen; Soll und Haben abstimmen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "FiBu Buch.-Blatt",
+      "document": "Buchungsvorschau",
+      "effects": [
+        {
+          "text": "Kontierung nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Dimensionen, zulässige Buchungsperiode und ggf. Steuer prüfen; Soll und Haben abstimmen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Dimensionen, zulässige Buchungsperiode und ggf. Steuer prüfen; Soll und Haben abstimmen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Dimensionen, Buchungsgruppen und zulässiger Zeitraum eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Dimensionen prüfen"
+                  },
+                  {
+                    "text": "Soll und Haben abstimmen"
+                  },
+                  {
+                    "text": "bei Steuerfall MwSt.-Einrichtung prüfen"
+                  },
+                  {
+                    "text": "Buchungsvorschau aufrufen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Dimensionskonflikt oder gesperrtes Datum",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Vorgaben und Belegdatum prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Kontierung fachlich korrigieren; Zeitraum nur autorisiert ändern"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Buchblatt buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Buchblatt buchen",
+      "description": "Geprüfte Zeilen buchen.",
+      "actor": "Business Central",
+      "bcPage": "FiBu Buch.-Blatt",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Salden werden aktualisiert"
+        }
+      ],
+      "knowledge": {
+        "lead": "Geprüfte Zeilen buchen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Geprüfte Zeilen buchen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Buchungsvorschau geprüft",
+                  "Beleg ausgeglichen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktion Buchen ausführen"
+                  },
+                  {
+                    "text": "Erfolgsmeldung prüfen"
+                  },
+                  {
+                    "text": "bei Fehler keine zweite Buchung ohne Statuskontrolle starten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "posting",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachtes Buchungsbeispiel",
+                "note": "Ohne Skonto, Währungsdifferenzen oder weitere Nebenbuchungen.",
+                "lines": [
+                  {
+                    "account": "Bankgebühren",
+                    "debit": "25 €"
+                  },
+                  {
+                    "account": "Bank",
+                    "credit": "25 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Buchblatt nicht ausgeglichen",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Beträge je Beleg und Datum prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ungebuchte Zeilen korrigieren; bereits gebuchte Transaktion separat berichtigen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sachposten kontrollieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Posten kontrollieren",
+      "description": "Gebuchte Sachposten anhand Belegnummer prüfen.",
+      "actor": "Finanzbuchhalter",
+      "bcPage": "Sachposten",
+      "document": "Sachposten",
+      "effects": [
+        {
+          "text": "Buchung nachvollziehbar"
+        }
+      ],
+      "knowledge": {
+        "lead": "Gebuchte Sachposten anhand Belegnummer prüfen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Gebuchte Sachposten anhand Belegnummer prüfen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Buchung erfolgreich"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Sachposten nach Belegnummer und Buchungsdatum filtern"
+                  },
+                  {
+                    "text": "Transaktion und Dimensionen prüfen"
+                  },
+                  {
+                    "text": "bei Bedarf Navigate/Find Entries verwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Posten fehlt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Filter, Mandant und Buchungsstatus prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Transaktion stornieren (Reverse Transaction), sofern zulässig; andernfalls dokumentierte Gegenbuchung"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Abstimmung und Bericht aktualisieren"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Finanzbuchhalter",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der dargestellte Geschäftsprozess ist abgeschlossen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Sachposten geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Belegnachweis sichern"
+                  },
+                  {
+                    "text": "Salden und gegebenenfalls Steuerposten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Abweichung im Bericht",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Datums- und Dimensionsfilter prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Korrekturbuchung mit Bezug zum Original dokumentieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Monatsabschluss vorbereiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – finance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance"
+          },
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          },
+          {
+            "title": "Microsoft Learn – receivables-apply-payments-auto-reconcile-bank-accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Microsoft Learn – year-close-income-statement",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

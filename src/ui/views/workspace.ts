@@ -2,19 +2,41 @@ import type { WorkflowController } from '../../workflows/controller.ts';
 import { graphRenderer } from '../../visualization/graph.ts';
 import { playback } from '../../animation/playback.ts';
 import { button, el, icon } from '../components/dom.ts';
+import type { LinkTarget } from '../../core/knowledge/inline.ts';
+import { createKnowledgePanel } from '../../knowledge/panel.ts';
 
-export function workspace(root: HTMLElement, wf: WorkflowController, reducedMotion: boolean) {
+export interface WorkspaceHost {
+  /** Wechselt zu einem anderen Prozess (und optional Schritt). */
+  openProcess(processId: string, stepId?: string): void;
+}
+
+export function workspace(root: HTMLElement, wf: WorkflowController, reducedMotion: boolean, host: WorkspaceHost = { openProcess() {} }) {
+  const main = el('div', 'main');
   const panel = el('aside', 'details');
   const stage = el('section', 'stage');
   const bar = el('div', 'transport');
   const live = el('div', 'sr');
   live.setAttribute('role', 'status');
-  root.replaceChildren(stage, bar, panel, live);
+  main.append(stage, bar, panel, live);
   const player = playback(wf);
   function manual(action: () => void) {
     player.pause();
     action();
   }
+  function navigate(target: LinkTarget) {
+    player.pause();
+    if (target.type === 'external') return;
+    if (target.type === 'step') wf.goToNode(target.stepId);
+    else if (target.processId === wf.definition.id) {
+      if (target.stepId) wf.goToNode(target.stepId);
+    } else host.openProcess(target.processId, target.stepId);
+  }
+  const knowledge = createKnowledgePanel(root, {
+    navigate,
+    onOpen: () => player.pause(),
+    speed: () => Number(speed.value) || 1,
+    reducedMotion,
+  });
   const graph = graphRenderer.mount(stage, wf.definition, {
     reducedMotion,
     callbacks: {
@@ -41,7 +63,8 @@ export function workspace(root: HTMLElement, wf: WorkflowController, reducedMoti
     player.setSpeed(Number(speed.value));
     graph.setSpeed(Number(speed.value));
   };
-  bar.append(reset, back, play, next, speed);
+  bar.append(reset, back, play, next, speed, knowledge.toggleButton);
+  root.replaceChildren(...[main, ...knowledge.elements]);
   const offPlayer = player.subscribe(state => {
     const playing = state === 'playing';
     play.title = playing ? 'Pause' : 'Abspielen';
@@ -59,6 +82,7 @@ export function workspace(root: HTMLElement, wf: WorkflowController, reducedMoti
     next.disabled = play.disabled = !view.canNext;
     back.disabled = !view.canBack;
     graph.update(view, wf.lastTransition);
+    knowledge.setStep(node, view.stepIndex + 1);
     const heading = el('h2', '', node.title);
     const intro = el('div','intro');
     intro.append(el('div', 'eyebrow', step + (view.status === 'completed' ? ' · Ende' : '')), heading, el('p', '', node.description));
@@ -101,7 +125,7 @@ export function workspace(root: HTMLElement, wf: WorkflowController, reducedMoti
   const off = wf.subscribe(render);
   render();
   return {
-    setReducedMotion: graph.setReducedMotion,
-    destroy() { off(); offPlayer(); player.stop(); graph.destroy(); },
+    setReducedMotion(value: boolean) { graph.setReducedMotion(value); knowledge.setReducedMotion(value); },
+    destroy() { knowledge.destroy(); off(); offPlayer(); player.stop(); graph.destroy(); },
   };
 }

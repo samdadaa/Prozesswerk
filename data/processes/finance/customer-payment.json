@@ -1,0 +1,991 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-customer-payment",
+  "version": "1.1.0",
+  "title": "Zahlungseingang und OP-Ausgleich",
+  "summary": "Eine Rechnung über 1.000 € vollständig oder teilweise ausgleichen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Offene Rechnung",
+      "description": "Für Rechnung RE-1042 sind noch 1.000 € offen. Auf dem Bankkonto ist eine Zahlung eingegangen.",
+      "actor": "Debitorenbuchhalter",
+      "prerequisites": [
+        "Gebuchte offene Debitorenrechnung und tatsächlicher Zahlungseingang."
+      ],
+      "notes": [
+        "Beispiel ohne Skonto, Toleranzen oder Kursdifferenzen."
+      ],
+      "bcPage": "Debitorenposten",
+      "knowledge": {
+        "lead": "Für Rechnung RE-1042 sind noch 1.000 € offen. Auf dem Bankkonto ist eine Zahlung eingegangen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für Rechnung RE-1042 sind noch 1.000 € offen. Auf dem Bankkonto ist eine Zahlung eingegangen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Rechnung RE-1042 mit 1.000 € Restbetrag",
+                  "Bankeingang vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitorenposten öffnen"
+                  },
+                  {
+                    "text": "Rechnungsnummer, Restbetrag und Währung prüfen"
+                  },
+                  {
+                    "text": "Bankreferenz vergleichen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung nicht gefunden",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Debitor, Mandant und Belegnummer prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Keine Zuordnung allein anhand gleicher Beträge"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlung erfassen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Zahlung erfassen",
+      "description": "Debitor, Zahlungsbetrag, Bankgegenkonto und Belegreferenz angeben.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Zahlungszeile",
+      "effects": [
+        {
+          "text": "Zahlungsbuchung vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Debitor, Zahlungsbetrag, Bankgegenkonto und Belegreferenz angeben.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Debitor, Zahlungsbetrag, Bankgegenkonto und Belegreferenz angeben."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlungseingangs-Buchblatt und Bankkonto eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungseingangs-Buchblatt öffnen"
+                  },
+                  {
+                    "text": "Kontoart Debitor und Debitorennummer wählen"
+                  },
+                  {
+                    "text": "Buchungsdatum, Belegnummer und Bankgegenkonto erfassen"
+                  },
+                  {
+                    "text": "Zahlung als negativen Debitorenbetrag erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Vorzeichen falsch",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Buchungsvorschau auf Soll Bank und Haben Debitor prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ungebuchte Zeile korrigieren"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Offene Posten auswählen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Offene Posten auswählen",
+      "description": "RE-1042 über die Belegreferenz identifizieren und für den Ausgleich auswählen.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Debitorenpostenausgleich",
+      "document": "Ausgleichszuordnung",
+      "effects": [
+        {
+          "text": "Vor der Buchung bleiben 1.000 € offen."
+        }
+      ],
+      "knowledge": {
+        "lead": "RE-1042 über die Belegreferenz identifizieren und für den Ausgleich auswählen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "RE-1042 über die Belegreferenz identifizieren und für den Ausgleich auswählen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Rechnung und Zahlung im Buchblatt vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Posten ausgleichen (Apply Entries) öffnen"
+                  },
+                  {
+                    "text": "RE-1042 wählen"
+                  },
+                  {
+                    "text": "Ausgleichs-ID und Ausgleichsbetrag kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung nicht auswählbar",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "bereits geschlossen, falscher Debitor oder Währung prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ausgleichs-ID vor Buchung entfernen und korrekt setzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Zahlungsbetrag vergleichen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "decision",
+      "title": "Wie viel wurde bezahlt?",
+      "description": "Kontoauszug und Ausgleichsbetrag vergleichen. Welcher Betrag ist eingegangen?",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "knowledge": {
+        "lead": "Kontoauszug und Ausgleichsbetrag vergleichen. Welcher Betrag ist eingegangen?",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontoauszug und Ausgleichsbetrag vergleichen. Welcher Betrag ist eingegangen?"
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bankbetrag und Rechnungsrestbetrag bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zahlungsbetrag mit 1.000 € vergleichen"
+                  },
+                  {
+                    "text": "bei 600 € Teilzahlung wählen"
+                  },
+                  {
+                    "text": "Skonto und Toleranz separat prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "choice",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "table",
+                "columns": [
+                  "Zahlung",
+                  "Restforderung"
+                ],
+                "rows": [
+                  [
+                    "1.000 €",
+                    "0 €"
+                  ],
+                  [
+                    "600 €",
+                    "400 €"
+                  ],
+                  [
+                    "Mehr als 1.000 €",
+                    "Überzahlung separat klären"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Differenz fälschlich als Skonto behandelt",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Zahlungsbedingungen und Toleranz prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Keine automatische Ausbuchung ohne fachliche Grundlage"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Voll- oder Teilzahlung buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Vollständig ausgleichen",
+      "description": "Die Zahlung von 1.000 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "kind": "customerLedger",
+          "text": "Zahlung ausgeglichen. Die Rechnung ist geschlossen."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Bankguthaben steigt um 1.000 €, Forderung sinkt um denselben Betrag."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Zahlung von 1.000 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Zahlung von 1.000 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlung 1.000 €",
+                  "Ausgleichsbetrag 1.000 €"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchungsvorschau prüfen"
+                  },
+                  {
+                    "text": "Zahlung buchen"
+                  },
+                  {
+                    "text": "Rechnung und Zahlung auf Restbetrag null kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "posting",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachtes Buchungsbeispiel",
+                "note": "Ohne Skonto, Währungsdifferenzen oder weitere Nebenbuchungen.",
+                "lines": [
+                  {
+                    "account": "Bank",
+                    "debit": "1.000 €"
+                  },
+                  {
+                    "account": "Forderungen",
+                    "credit": "1.000 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung bleibt offen",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Ausgleichs-ID oder Ausgleichsbetrag prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ausgleich aufheben und korrekt erneut anwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bankposten abstimmen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "type": "posting",
+      "title": "Teilzahlung buchen",
+      "description": "Die Zahlung von 600 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen.",
+      "actor": "Business Central",
+      "bcPage": "Zahlungseingangs Buch.-Blatt",
+      "document": "Debitorenposten / Bankposten",
+      "effects": [
+        {
+          "kind": "customerLedger",
+          "text": "Zahlung ausgeglichen. Die Rechnung bleibt mit 400 € offen."
+        },
+        {
+          "kind": "generalLedger",
+          "text": "Bankguthaben steigt um 600 €, Forderung sinkt um denselben Betrag."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Zahlung von 600 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Zahlung von 600 € gegen das Bankkonto buchen und vollständig auf RE-1042 anrechnen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlung 600 €",
+                  "Rechnung 1.000 € offen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Ausgleichsbetrag 600 € setzen"
+                  },
+                  {
+                    "text": "Buchungsvorschau prüfen"
+                  },
+                  {
+                    "text": "Zahlung buchen"
+                  },
+                  {
+                    "text": "Rechnungsrestbetrag 400 € kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "posting",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachtes Buchungsbeispiel",
+                "note": "Ohne Skonto, Währungsdifferenzen oder weitere Nebenbuchungen.",
+                "lines": [
+                  {
+                    "account": "Bank",
+                    "debit": "600 €"
+                  },
+                  {
+                    "account": "Forderungen",
+                    "credit": "600 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Rechnung vollständig geschlossen",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Skonto, Toleranz oder weitere Ausgleiche prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Unberechtigten Ausgleich aufheben und korrekt neu anwenden"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Restforderung überwachen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Rechnung ausgeglichen",
+      "description": "RE-1042 · 1.000 € abzüglich 1.000 € ergibt 0 € Restbetrag. Beide Posten sind geschlossen.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Debitorenposten",
+      "knowledge": {
+        "lead": "RE-1042 · 1.000 € abzüglich 1.000 € ergibt 0 € Restbetrag. Beide Posten sind geschlossen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "RE-1042 · 1.000 € abzüglich 1.000 € ergibt 0 € Restbetrag. Beide Posten sind geschlossen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Vollzahlung gebucht und ausgeglichen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Debitorenposten einschließlich geschlossener Posten anzeigen"
+                  },
+                  {
+                    "text": "Restbetrag null prüfen"
+                  },
+                  {
+                    "text": "Bankposten abstimmen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zahlung offen trotz Rechnungsausgleich",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "weitere Zuordnungen prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Ausgleich bei Fehlzuordnung aufheben und neu setzen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vorgang abschließen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "partial",
+      "type": "end",
+      "title": "400 € offen",
+      "description": "RE-1042 · 1.000 € abzüglich 600 € ergibt 400 € Restbetrag. Bei der nächsten Zahlung nur den Rest zuordnen.",
+      "actor": "Debitorenbuchhalter",
+      "bcPage": "Debitorenposten",
+      "knowledge": {
+        "lead": "RE-1042 · 1.000 € abzüglich 600 € ergibt 400 € Restbetrag. Bei der nächsten Zahlung nur den Rest zuordnen.",
+        "scope": "BC-Standard; Aktionsbezeichnungen, Berechtigungen und Buchungen können je Version, Lokalisierung und Einrichtung abweichen. Beispiele sind vereinfacht.",
+        "sections": [
+          {
+            "id": "purpose",
+            "kind": "background",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "RE-1042 · 1.000 € abzüglich 600 € ergibt 400 € Restbetrag. Bei der nächsten Zahlung nur den Rest zuordnen."
+              }
+            ]
+          },
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Teilzahlung gebucht",
+                  "400 € Restforderung"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Offene Debitorenposten prüfen"
+                  },
+                  {
+                    "text": "Restbetrag 400 € in Fälligkeitsüberwachung berücksichtigen"
+                  },
+                  {
+                    "text": "nächste Zahlung nur auf Restbetrag anwenden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Mahnung über ursprünglichen Betrag",
+                    "exact": false,
+                    "cause": "Mögliches Problem im beschriebenen Schritt.",
+                    "solution": "Bericht und Ausgleich prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "warning",
+                "text": "Fehlerhaften Ausgleich korrigieren; keine neue Rechnung für Restbetrag erzeugen"
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Restzahlung oder Mahnprozess bearbeiten"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Microsoft Learn – receivables-how-apply-sales-transactions-manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4",
+      "label": "Vollzahlung",
+      "condition": "1.000 € eingegangen"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n5",
+      "label": "Teilzahlung",
+      "condition": "600 € eingegangen"
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "end"
+    },
+    {
+      "id": "e7",
+      "from": "n5",
+      "to": "partial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "title": "Vollzahlung",
+      "description": "Beispielpfad: Vollzahlung",
+      "decisions": {
+        "n3": "e4"
+      }
+    },
+    {
+      "id": "scenario-2",
+      "title": "Teilzahlung",
+      "description": "Beispielpfad: Teilzahlung",
+      "decisions": {
+        "n3": "e5"
+      }
+    }
+  ]
+}

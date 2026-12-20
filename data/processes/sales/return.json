@@ -1,0 +1,611 @@
+{
+  "$schema": "../../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-return",
+  "version": "1.0.0",
+  "title": "Verkaufsretoure",
+  "summary": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Start",
+      "description": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+      "actor": "Vertrieb",
+      "prerequisites": [
+        "Gebuchte Ausgangsrechnung bzw. nachvollziehbarer Bezug; gültige Rückgaberegeln."
+      ],
+      "notes": [
+        "Preisnachlass ohne Warenrückgabe kann als Gutschrift ohne physische Artikelbewegung abgebildet werden."
+      ],
+      "knowledge": {
+        "lead": "Physische Warenrückgabe und Gutschrift auf Basis eines Verkaufs.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ursprungsverkauf und Rückgabegrund bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Gebuchte Verkaufsrechnung und Lieferung suchen"
+                  },
+                  {
+                    "text": "Rückgabeumfang vereinbaren"
+                  },
+                  {
+                    "text": "zwischen Gutschrift und Verkaufsreklamation entscheiden"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rückgabe ist noch nicht gebucht"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Originalbeleg nicht auffindbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Debitor, Belegnummer und Artikelposten recherchieren",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reine Preisreduktion ohne Warenbewegung nicht als physische Retoure buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "document",
+      "title": "Retoure anlegen",
+      "description": "Debitor und ursprüngliche Verkaufspositionen übernehmen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsreklamationen",
+      "document": "Verkaufsreklamation",
+      "effects": [
+        {
+          "text": "Rückgabeauftrag erfasst"
+        }
+      ],
+      "knowledge": {
+        "lead": "Debitor und ursprüngliche Verkaufspositionen übernehmen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Debitor, Originalbeleg, Retourengrund und Nummernserie"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Verkaufsreklamationen öffnen"
+                  },
+                  {
+                    "text": "Neu"
+                  },
+                  {
+                    "text": "Gebuchte Belegzeilen zum Stornieren abrufen (Get Posted Document Lines to Reverse)"
+                  },
+                  {
+                    "text": "Rückgabemenge und Grund erfassen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ungebuchter Retourenbeleg mit Bezug zum ursprünglichen Verkauf"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zeile nicht mehr stornierbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Bereits retournierte Mengen und Artikelposten prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vor Buchung Menge korrigieren; exakte Kostenumkehr sicherstellen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Rückware prüfen",
+      "description": "Menge, Zustand, Artikelverfolgung und Bezug zur ursprünglichen Lieferung prüfen.",
+      "actor": "Vertrieb",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Retourenposition",
+      "effects": [
+        {
+          "text": "Rücknahme vorbereitet"
+        }
+      ],
+      "knowledge": {
+        "lead": "Menge, Zustand, Artikelverfolgung und Bezug zur ursprünglichen Lieferung prüfen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ware eingetroffen",
+                  "Artikelverfolgung und Lagerort bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel, Zustand, Menge und Serien-/Chargennummer abgleichen"
+                  },
+                  {
+                    "text": "Rücknahmelagerplatz bestimmen"
+                  },
+                  {
+                    "text": "ggf. Wareneingang vorbereiten"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Freigegebene Rücknahmemenge; noch keine Finanzkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Seriennummer stimmt nicht überein",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Originalverfolgung und physische Ware abgleichen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beschädigte Ware getrennt behandeln; ggf. Umlagerung oder genehmigte Bestandskorrektur"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rücklieferung buchen",
+      "description": "Eingegangene Rückware buchen, ggf. über Lagerprozesse.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Gebuchte Rücklieferung",
+      "effects": [
+        {
+          "text": "Positiver Artikelposten für Lagerartikel"
+        }
+      ],
+      "knowledge": {
+        "lead": "Eingegangene Rückware buchen, ggf. über Lagerprozesse.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rücknahmemenge bestätigt",
+                  "erforderlicher Lagerbeleg bereit"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu erhalten auf tatsächliche Menge setzen"
+                  },
+                  {
+                    "text": "Buchen – Erhalten bzw. Lagerwareneingang buchen"
+                  },
+                  {
+                    "text": "gebuchten Rücknahmebeleg prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Positiver Artikelposten bei Lagerartikeln; Kostenumkehr gemäß Zuordnung"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Lagerbeleg oder Artikelverfolgung fehlt",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Lagerprozess und Tracking vervollständigen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Fehlerhafte gebuchte Rücknahme anhand verfügbarer Standardkorrektur prüfen; keine doppelte Rücknahme"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Gutschrift buchen",
+      "description": "Retourenbetrag fakturieren und ggf. gegen Originalrechnung ausgleichen.",
+      "actor": "Business Central",
+      "bcPage": "Verkaufsreklamation",
+      "document": "Gebuchte Verkaufsgutschrift",
+      "effects": [
+        {
+          "text": "Forderungs- und Erlöskorrektur; ggf. Steuerkorrektur"
+        }
+      ],
+      "knowledge": {
+        "lead": "Retourenbetrag fakturieren und ggf. gegen Originalrechnung ausgleichen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rücknahme gebucht oder kombinierte Buchung zulässig",
+                  "Gutschriftsbetrag vereinbart"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Zu fakturieren prüfen"
+                  },
+                  {
+                    "text": "Ausgleich mit Originalrechnung vorbereiten"
+                  },
+                  {
+                    "text": "Buchungsvorschau"
+                  },
+                  {
+                    "text": "Fakturieren"
+                  },
+                  {
+                    "text": "gebuchte Verkaufsgutschrift prüfen"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Forderung und Erlös sinken; ggf. Steuerkorrektur"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Gutschrift nicht mit Rechnung ausgleichbar",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Offene Posten, Währung und bereits erfolgte Zahlungen prüfen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei bezahlter Rechnung ggf. Rückzahlung separat buchen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Abgeschlossen",
+      "description": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+      "actor": "Vertrieb",
+      "knowledge": {
+        "lead": "Der dargestellte Geschäftsprozess ist abgeschlossen.",
+        "scope": "BC-Standard; deutsche Aktionsbezeichnungen können je Version und Lokalisierung abweichen. Lager-, Steuer- und Buchungseinrichtung beeinflussen den Ablauf. Fehlerbilder sind sinngemäß, nicht wörtliche Systemmeldungen.",
+        "sections": [
+          {
+            "id": "pre",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Rücknahme und Gutschrift vollständig gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "howto",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Artikel- und Wertposten sowie Debitorenposten prüfen"
+                  },
+                  {
+                    "text": "Restbetrag und ggf. Rückzahlung kontrollieren"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "impact",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Retourenprozess abgeschlossen, sofern alle Folgearbeiten erledigt"
+              }
+            ]
+          },
+          {
+            "id": "errors",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Bestand oder Restbetrag stimmt nicht",
+                    "cause": "Die für diesen Vorgang erforderlichen Daten oder Prozessbedingungen sind nicht erfüllt beziehungsweise stimmen nicht überein.",
+                    "solution": "Belegkette und Ausgleich nachvollziehen",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "corrections",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ausgleich bei falscher Zuordnung kontrolliert aufheben und neu zuordnen"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "Verkaufsretouren",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

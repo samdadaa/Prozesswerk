@@ -190,3 +190,30 @@ export function fromSnapshot(cp: CompiledProcess, snap: WorkflowSnapshot): Workf
   const j = jumpTo(state, snap.index);
   return j.ok ? j.state : null;
 }
+
+/** Kürzester Kantenpfad vom Start zum Knoten (ohne Rückkanten); null, wenn nicht erreichbar. */
+export function pathTo(cp: CompiledProcess, nodeId: string): string[] | null {
+  const start = cp.definition.startNodeId;
+  if (!cp.nodes.has(nodeId)) return null;
+  const prev = new Map<string, { from: string; edgeId: string }>();
+  const queue = [start];
+  const seen = new Set([start]);
+  while (queue.length) {
+    const id = queue.shift()!;
+    if (id === nodeId) break;
+    for (const e of outOf(cp, id)) {
+      if (e.loop || seen.has(e.to)) continue;
+      seen.add(e.to);
+      prev.set(e.to, { from: id, edgeId: e.id });
+      queue.push(e.to);
+    }
+  }
+  if (!seen.has(nodeId)) return null;
+  const edges: string[] = [];
+  for (let at = nodeId; at !== start; ) {
+    const p = prev.get(at)!;
+    edges.unshift(p.edgeId);
+    at = p.from;
+  }
+  return edges;
+}

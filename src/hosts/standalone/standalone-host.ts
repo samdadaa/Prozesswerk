@@ -9,12 +9,41 @@ export interface StandaloneEnv {
   prefersDark(): boolean;
   prefersReducedMotion(): boolean;
   getSize(): { width: number; height: number };
+  /** Optional: gespeicherte Themenwahl (z. B. gemeinsam mit einer Einbettungsseite derselben Domain). */
+  readTheme?(): ThemeName | null;
+  saveTheme?(theme: ThemeName): void;
   onHashChange(cb: () => void): () => void;
   onResize(cb: () => void): () => void;
 }
 
-export function browserEnv(): StandaloneEnv {
+/**
+ * @param themeStorageKey Optional (Deployment-Konfiguration): localStorage-Schlüssel, unter dem die Themenwahl gelesen und
+ * gespeichert wird. Ohne Schlüssel gilt nur die Systemeinstellung. Fehler/Sperre von localStorage werden ignoriert.
+ */
+export function browserEnv(themeStorageKey?: string): StandaloneEnv {
+  const storage = (): Storage | null => {
+    try {
+      return themeStorageKey ? globalThis.localStorage : null;
+    } catch {
+      return null;
+    }
+  };
   return {
+    readTheme: () => {
+      try {
+        const v = themeStorageKey ? storage()?.getItem(themeStorageKey) : null;
+        return v === 'light' || v === 'dark' ? v : null;
+      } catch {
+        return null;
+      }
+    },
+    saveTheme: (t) => {
+      try {
+        if (themeStorageKey) storage()?.setItem(themeStorageKey, t);
+      } catch {
+        /* Speicher gesperrt: Wahl gilt nur für diese Sitzung */
+      }
+    },
     getHash: () => location.hash,
     setHash: (h) => {
       if (location.hash !== h) location.hash = h;
@@ -66,7 +95,7 @@ export class StandaloneHost implements HostAdapter {
     const theme = query.get('theme');
     const route = parseHashRoute(this.#env.getHash());
     const options: HostInitOptions = {
-      theme: theme === 'light' || theme === 'dark' ? theme : this.#env.prefersDark() ? 'dark' : 'light',
+      theme: theme === 'light' || theme === 'dark' ? theme : (this.#env.readTheme?.() ?? (this.#env.prefersDark() ? 'dark' : 'light')),
       reducedMotion: this.#env.prefersReducedMotion(),
     };
     const pid = route?.processId ?? query.get('process');
@@ -86,12 +115,20 @@ export class StandaloneHost implements HostAdapter {
       }
       else if (cur.processId) app.clearSelection();
     });
+    // Themenwahl des Benutzers merken (nur wenn die Umgebung Speichern unterstützt).
+    let lastTheme = app.getState().theme;
+    const offTheme = app.subscribe((s) => {
+      if (s.theme === lastTheme) return;
+      lastTheme = s.theme;
+      this.#env.saveTheme?.(s.theme);
+    });
     const offResize = this.#env.onResize(() => {
       const s = this.#env.getSize();
       app.resize(s.width, s.height);
     });
     return () => {
       offHash();
+      offTheme();
       offResize();
       this.#app = null;
     };

@@ -1,6 +1,6 @@
 import '../styles/base.css';
 import '../styles/knowledge.css';
-import { StandaloneHost } from '../hosts/standalone/standalone-host.ts';
+import { StandaloneHost, browserEnv } from '../hosts/standalone/standalone-host.ts';
 import { mountShell } from '../ui/shell.ts';
 import { createApp } from './app.ts';
 import { createDefaultSource } from './data-source.ts';
@@ -21,7 +21,7 @@ async function main(): Promise<void> {
     ? new URL('tests/fixtures/data/', document.baseURI).href
     : undefined;
   const source = createDefaultSource(dataBase);
-  const app = createApp({ source, host: new StandaloneHost() });
+  const app = createApp({ source, host: new StandaloneHost(browserEnv(import.meta.env.VITE_THEME_STORAGE_KEY)) });
   // Optionaler Rücklink (nur Deployment-Konfiguration, z. B. GitHub Pages): VITE_PORTFOLIO_URL beim Build setzen.
   const portfolio = import.meta.env.VITE_PORTFOLIO_URL;
   mountShell(root, app, portfolio ? { backLink: { label: 'Portfolio', url: portfolio } } : {});

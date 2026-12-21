@@ -56,6 +56,18 @@ describe('StandaloneHost', () => {
     expect(app2.getState().theme).toBe('light');
   });
 
+  it('gespeicherte Themenwahl hat Vorrang vor dem System und wird bei Änderung gespeichert', async () => {
+    const f = fakeEnv({ dark: true });
+    let stored: 'light' | 'dark' | null = 'light';
+    f.env.readTheme = () => stored;
+    f.env.saveTheme = (t) => { stored = t; };
+    const app = createApp({ source: fixtureSource(), host: new StandaloneHost(f.env) });
+    await settle();
+    expect(app.getState().theme).toBe('light');
+    app.setTheme('dark');
+    expect(stored).toBe('dark');
+  });
+
   it('Deep-Link im Hash wählt Prozess vor; Auswahl schreibt Hash zurück', async () => {
     const f = fakeEnv({ hash: '#/process/fixture-branching/via-y' });
     const app = createApp({ source: fixtureSource(), host: new StandaloneHost(f.env) });

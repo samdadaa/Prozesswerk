@@ -35,8 +35,8 @@ body {margin:0}
 .pw header {border-bottom:1px solid var(--rule);padding:11px 3%;gap:16px}
 .pw header>:last-child {margin-left:auto}
 .pw .brand {padding:0 4px;font-size:19px;letter-spacing:-.6px}
-.brand .icon,.transport .primary {background:linear-gradient(120deg,#07898d,#246bbc 65%,#188473);color:white;box-shadow:0 5px 16px #05738a30}
-.brand .icon {width:34px;height:34px;padding:7px;border-radius:10px}
+.transport .primary {background:linear-gradient(120deg,#07898d,#246bbc 65%,#188473);color:white;box-shadow:0 5px 16px #05738a30}
+.brand .logo {width:34px;height:34px;flex:none;object-fit:contain}
 .pw nav {flex:1;min-width:0;border-left:1px solid var(--rule);padding-left:12px}
 .pw nav h1 {font-size:17px;line-height:1.2}
 .pw select,.search {padding:0 12px;border:1px solid var(--rule);border-radius:8px}

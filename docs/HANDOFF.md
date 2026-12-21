@@ -100,3 +100,8 @@ Voraussetzung: Node ≥ 22.18 (getestet 24.18.1, npm 11.16.0). Browser-Smokes: C
 - Lizenzdokumentation der Abhängigkeiten: noch offen (Phase 3, PW-019); aktuell nur Dev-Abhängigkeiten, keine Laufzeit-Bibliotheken im Bundle.
 - Standalone-Host: postMessage-Einbettung (iframe-Steuerung) nicht implementiert; falls gewünscht, als eigener Adapter mit Origin-Allowlist.
 - `npm ci` meldet eine Warnung zu `fsevents`-Installskripten (`allow-scripts`); ohne Auswirkung auf Build/Tests.
+
+
+## Logo (2026-12-20)
+- Quelle: `assets/icons/Logo.png` (unverändert). Daraus zugeschnitten: `src/assets/logo.png` (112 px, Header), `src/assets/favicon.png` (64 px), `docs/readme/logo.png` (512 px, README).
+- Einbindung per `?inline` (Data-URL): funktioniert in pages/offline/bc ohne Zusatzdatei und CSP-konform (`img-src data:`). Favicon wird in `src/app/main-web.ts` gesetzt, Header-Logo in `src/ui/shell.ts`.

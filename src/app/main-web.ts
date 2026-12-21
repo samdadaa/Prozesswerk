@@ -4,11 +4,18 @@ import { StandaloneHost } from '../hosts/standalone/standalone-host.ts';
 import { mountShell } from '../ui/shell.ts';
 import { createApp } from './app.ts';
 import { createDefaultSource } from './data-source.ts';
+import faviconUrl from '../assets/favicon.png?inline';
 
 /** Einstieg für GitHub Pages und Offline-Lokal (gleicher Code). */
 async function main(): Promise<void> {
   const root = document.getElementById('app');
   if (!root) throw new Error('Mount-Element #app fehlt.');
+  // Favicon als eingebettete Data-URL: funktioniert in allen Zielen ohne zusätzliche Datei.
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.type = 'image/png';
+  link.href = faviconUrl;
+  document.head.append(link);
   // Nur im Dev-Server: ?fixture lädt die Test-Fixture. Wird im Produktionsbuild entfernt.
   const dataBase = import.meta.env.DEV && new URLSearchParams(location.search).has('fixture')
     ? new URL('tests/fixtures/data/', document.baseURI).href

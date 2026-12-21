@@ -1,12 +1,18 @@
 import type { AppApi, AppState } from '../app/types.ts';
 import { button, el, icon } from './components/dom.ts';
 import { workspace } from './views/workspace.ts';
+import logoUrl from '../assets/logo.png?inline';
 
 export function mountShell(root: HTMLElement, app: AppApi): () => void {
   root.classList.add('pw');
   const header = el('header');
   const brand = button('Prozessübersicht', () => app.clearSelection(), 'flow');
   brand.className = 'brand';
+  const logo = el('img', 'logo');
+  logo.src = logoUrl;
+  logo.alt = '';
+  logo.setAttribute('aria-hidden', 'true');
+  brand.querySelector('.icon')?.replaceWith(logo);
   brand.append(el('strong', '', 'Prozesswerk'));
   const theme = button('Dunkles Design', () => app.setTheme(app.getState().theme === 'dark' ? 'light' : 'dark'), 'moon');
   const title = el('h1');

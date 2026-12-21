@@ -244,7 +244,7 @@ Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängi
 
 | Ziel | Ergebnis |
 |---|---|
-| GitHub Pages | `dist/pages/` – statische Website mit relativen Assetpfaden; Deploy per `.github/workflows/pages.yml` nach `https://samdadaa.github.io/prozesswerk/` (Details: `platform/github-pages/README.md`) |
+| GitHub Pages | `dist/pages/` – statische Website mit relativen Assetpfaden; Deploy per `.github/workflows/pages.yml` nach `https://samdadaa.github.io/Prozesswerk/` (Details: `platform/github-pages/README.md`) |
 | Offline/Lokal | `dist/offline/prozesswerk.html` – eine eigenständige HTML-Datei |
 | Business Central | `dist/bc/prozesswerk.{js,css}` → `platform/business-central/resources/` plus AL Control Add-in ([Anleitung](platform/business-central/README.md)) |
 

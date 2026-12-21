@@ -12,6 +12,6 @@ Ziel: statische Website unter einem Repository-Unterpfad (`https://<user>.github
 ## Notwendige GitHub-Einstellungen
 
 1. Repository → Settings → Pages → **Source: GitHub Actions**.
-2. Zieladresse ist `https://samdadaa.github.io/prozesswerk/`. GitHub Pages bildet den Pfad aus dem **Repository-Namen** (aktuell `Prozesswerk`): Für genau diese Adresse das Repository in `prozesswerk` umbenennen (Settings → General) oder die Adresse `…/Prozesswerk/` verwenden. Die App selbst ist pfadunabhängig (relative Pfade).
+2. Zieladresse ist `https://samdadaa.github.io/Prozesswerk/`. GitHub Pages bildet den Pfad aus dem **Repository-Namen** und unterscheidet Groß-/Kleinschreibung: `…/prozesswerk/` liefert 404. Die Adresse ändert sich nur, wenn das Repository umbenannt wird (dann `app.url` im Portfolio anpassen). Die App selbst ist pfadunabhängig (relative Pfade).
 3. Das Repository muss für den kostenlosen Pages-Betrieb öffentlich sein (oder der Plan Pages für private Repos erlauben).
 4. Optional Settings → Environments → `github-pages`: Branch-Regel `main` ist Standard.

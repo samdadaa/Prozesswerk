@@ -107,7 +107,7 @@ Voraussetzung: Node ≥ 22.18 (getestet 24.18.1, npm 11.16.0). Browser-Smokes: C
 - Einbindung per `?inline` (Data-URL): funktioniert in pages/offline/bc ohne Zusatzdatei und CSP-konform (`img-src data:`). Favicon wird in `src/app/main-web.ts` gesetzt, Header-Logo in `src/ui/shell.ts`.
 
 ## Portfolio-Integration (2026-12-21)
-- **Prozesswerk bleibt eigenständig**, kein Quellcode im Portfolio. Neu: `.github/workflows/pages.yml` (Deploy von `dist/pages` nach GitHub Pages, Ziel `https://samdadaa.github.io/prozesswerk/`).
+- **Prozesswerk bleibt eigenständig**, kein Quellcode im Portfolio. Neu: `.github/workflows/pages.yml` (Deploy von `dist/pages` nach GitHub Pages, Ziel `https://samdadaa.github.io/Prozesswerk/`).
 - **Rücklink:** `ShellOptions.backLink` in `src/ui/shell.ts` (optional, nur `http(s)`), befüllt in `src/app/main-web.ts` aus `VITE_PORTFOLIO_URL` (Deployment-Konfiguration, im Workflow gesetzt). Ohne Variable: kein Link (lokal, Offline, BC unverändert). `scripts/verify-dist.mjs` erlaubt `samdadaa.github.io` als Navigationsziel und prüft den Link, wenn die Variable gesetzt ist.
 - **Portfolio (`AL/samdadaa.github.io`):** `Product.app` in `src/products.ts`, Button „App starten“ im Kopf der Produktseite (`src/main.ts`, `src/styles.css`). Logo war dort bereits das aktuelle.
 - **Nötige GitHub-Einstellungen:** siehe `platform/github-pages/README.md` (Pages-Source „GitHub Actions“; Repo-Name bestimmt den Pfad – `Prozesswerk` vs. `prozesswerk`).

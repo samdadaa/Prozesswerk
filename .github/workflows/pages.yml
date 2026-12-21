@@ -1,5 +1,5 @@
 # Veröffentlicht die Standalone-Web-App (dist/pages) auf GitHub Pages.
-# Ziel: https://samdadaa.github.io/prozesswerk/ (Einstellung: Settings > Pages > Source = "GitHub Actions").
+# Ziel: https://samdadaa.github.io/Prozesswerk/ (Einstellung: Settings > Pages > Source = "GitHub Actions").
 name: Deploy to GitHub Pages
 
 on:

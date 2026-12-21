@@ -34,6 +34,10 @@ body {margin:0}
 .pw header,.pw nav,.filters,.search,.transport,.tools {display:flex;align-items:center;gap:10px}
 .pw header {border-bottom:1px solid var(--rule);padding:11px 3%;gap:16px}
 .pw header>:last-child {margin-left:auto}
+.pw .backlink {display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--muted);font-size:13px;text-decoration:none;padding:6px 8px;border-radius:8px}
+.pw .backlink .icon {width:15px;height:15px}
+.pw .backlink:hover {background:var(--sea);color:var(--accent)}
+@media (max-width:640px){.pw .backlink span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .pw .brand {padding:0 4px;font-size:19px;letter-spacing:-.6px}
 .transport .primary {background:linear-gradient(120deg,#07898d,#246bbc 65%,#188473);color:white;box-shadow:0 5px 16px #05738a30}
 .brand .logo {width:34px;height:34px;flex:none;object-fit:contain}

@@ -22,7 +22,9 @@ async function main(): Promise<void> {
     : undefined;
   const source = createDefaultSource(dataBase);
   const app = createApp({ source, host: new StandaloneHost() });
-  mountShell(root, app);
+  // Optionaler Rücklink (nur Deployment-Konfiguration, z. B. GitHub Pages): VITE_PORTFOLIO_URL beim Build setzen.
+  const portfolio = import.meta.env.VITE_PORTFOLIO_URL;
+  mountShell(root, app, portfolio ? { backLink: { label: 'Portfolio', url: portfolio } } : {});
 }
 
 main().catch((e: unknown) => {

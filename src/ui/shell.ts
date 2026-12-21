@@ -3,7 +3,23 @@ import { button, el, icon } from './components/dom.ts';
 import { workspace } from './views/workspace.ts';
 import logoUrl from '../assets/logo.png?inline';
 
-export function mountShell(root: HTMLElement, app: AppApi): () => void {
+/** Host-/Deployment-spezifische Optionen. Der Kern kennt kein Portfolio; die URL kommt aus der Build-Konfiguration. */
+export interface ShellOptions {
+  /** Dezenter Rücklink im Header (nur https-Ziele werden akzeptiert). */
+  backLink?: { label: string; url: string };
+}
+
+function safeUrl(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    const u = new URL(url, document.baseURI);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function mountShell(root: HTMLElement, app: AppApi, options: ShellOptions = {}): () => void {
   root.classList.add('pw');
   const header = el('header');
   const brand = button('Prozessübersicht', () => app.clearSelection(), 'flow');
@@ -45,7 +61,18 @@ export function mountShell(root: HTMLElement, app: AppApi): () => void {
   document.addEventListener('fullscreenchange',syncFull);
   document.addEventListener('keydown',escape);
   nav.append(overview, title, switcher, full);
-  header.append(brand, nav, theme);
+  header.append(brand, nav);
+  const backUrl = safeUrl(options.backLink?.url);
+  if (options.backLink && backUrl) {
+    const back = el('a', 'backlink');
+    back.href = backUrl;
+    back.rel = 'noopener';
+    back.title = options.backLink.label;
+    back.setAttribute('aria-label', options.backLink.label);
+    back.append(el('span', '', options.backLink.label), icon('external'));
+    header.append(back);
+  }
+  header.append(theme);
   const alert = el('div', 'error');
   alert.setAttribute('role', 'alert');
   const home = el('main', 'home');

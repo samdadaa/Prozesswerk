@@ -20,11 +20,12 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.is
 const read = (p) => readFileSync(p, 'utf8');
 
 // Externe Referenzen: absolute URLs außer XML-Namespaces und Microsoft-Learn-Dokumentationslinks.
-// Letztere sind reine Navigationsziele (<a>, vom Validator auf https://learn.microsoft.com/ beschränkt);
+// samdadaa.github.io ist der optionale Rücklink zum Portfolio (Pages-Build, VITE_PORTFOLIO_URL).
+// Beide sind reine Navigationsziele (<a>, vom Validator auf https://learn.microsoft.com/ beschränkt);
 // die CSP erlaubt weiterhin keinerlei Ressourcen- oder Netzwerkzugriffe dorthin.
 function externalRefs(text) {
   return (text.match(/(?:https?:)?\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s"'`)<>]*/g) ?? []).filter(
-    (u) => !/^https?:\/\/(www\.w3\.org|json-schema\.org|learn\.microsoft\.com)\b/.test(u) && !u.startsWith('//#'),
+    (u) => !/^https?:\/\/(www\.w3\.org|json-schema\.org|learn\.microsoft\.com|samdadaa\.github\.io)\b/.test(u) && !u.startsWith('//#'),
   );
 }
 
@@ -83,6 +84,10 @@ console.log('\n[pages]');
       const { dom } = await dumpDom(base);
       check(/class="count"[^>]*>\d+ Prozesse?</.test(dom), 'Browser unter Unterpfad: App startet, Katalog per fetch geladen');
       check(!served.some((u) => !u.startsWith(prefix) && u !== '/favicon.ico'), 'Browser unter Unterpfad: keine Requests außerhalb des Unterpfads');
+      // Rücklink nur, wenn der Build mit VITE_PORTFOLIO_URL erzeugt wurde (Pages-Deployment); sonst darf er nicht erscheinen.
+      const portfolio = process.env.VITE_PORTFOLIO_URL;
+      const hasBack = /class="backlink"/.test(dom);
+      check(portfolio ? hasBack && dom.includes(`href="${portfolio}"`) : !hasBack, portfolio ? `Browser: Rücklink zeigt auf ${portfolio}` : 'Browser: ohne VITE_PORTFOLIO_URL kein Rücklink');
     } else skipped.push('pages-Browser-Smoke (kein Chrome gefunden)');
   } finally {
     server.close();

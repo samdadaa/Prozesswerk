@@ -1,0 +1,377 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-item-charge",
+  "version": "1.0.0",
+  "title": "Frachtkosten einem Wareneingang zuordnen",
+  "summary": "Die Buchung erhöht die Artikelkosten ohne neuen Mengenzugang.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Die Ware wurde bereits empfangen. Eine Artikelzu-/abschlagsnummer für Fracht ist eingerichtet.",
+      "actor": "Kreditorenbuchhaltung",
+      "prerequisites": [
+        "Die Ware wurde bereits empfangen. Eine Artikelzu-/abschlagsnummer für Fracht ist eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Ein Artikelzu-/abschlag verbindet einen späteren Nebenkostenbeleg mit dem bereits gebuchten Artikelzugang.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Wareneingangszeilen verfügbar",
+                  "Nummer für Artikelzu-/abschlag mit Buchungsgruppen vorhanden",
+                  "Frachtbeleg und Verteilungsgrundlage geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Liegt die Fracht zeitgleich mit der Warenrechnung vor, kann der Zuschlag in deren Zeilen stehen. Für eine später eintreffende Frachtrechnung verwenden Sie einen eigenen Einkaufsbeleg mit Bezug auf den gebuchten Wareneingang."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Direkte Einkaufsrechnung",
+                    "process": "purchase-invoice"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item charges to account for extra trade costs",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Frachtrechnung erfassen",
+      "description": "Erstellen Sie die Rechnung für den Frachtlieferanten und erfassen Sie eine Zeile der Art Artikelzu-/abschlag mit dem Frachtbetrag.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Die Rechnung enthält den zu verteilenden Nebenkostenbetrag."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Rechnung erfasst den Betrag des Frachtlieferanten. Die Zuordnung zu den Artikeln erfolgt separat.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Legen Sie die Einkaufsrechnung für den Frachtlieferanten an und erfassen Sie die externe Rechnungsnummer."
+                  },
+                  {
+                    "text": "Wählen Sie in der Zeile die Art Artikelzu-/abschlag und die eingerichtete Frachtnummer."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Beleg würde Ware erneut ins Lager buchen",
+                    "cause": "Die Fracht wurde als Artikelzeile erfasst.",
+                    "solution": "Verwenden Sie eine Artikelzu-/abschlagszeile und ordnen Sie diese dem vorhandenen Zugang zu.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Wareneingänge zuordnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item charges to account for extra trade costs",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Wareneingänge zuordnen",
+      "description": "Holen Sie die gebuchten Wareneingangszeilen und wählen Sie eine passende Verteilung.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Artikelzu-/abschlagszuweisung",
+      "effects": [
+        {
+          "text": "Die Nebenkosten sind den betroffenen Artikelposten zugeordnet."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Zuordnung legt fest, welche Wertposten später den Frachtbetrag tragen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Zuordnung für die Zuschlagszeile und holen Sie die gebuchten Wareneingangszeilen."
+                  },
+                  {
+                    "text": "Wählen Sie die vorgesehenen Zeilen und prüfen Sie die vorgeschlagene Verteilung einschließlich Rundung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei 120 € und Verteilung zu gleichen Teilen entfallen je 60 € auf zwei Zeilen. Eine wertabhängige Verteilung kann andere Beträge ergeben."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Rechnung buchen und Werte prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item charges to account for extra trade costs",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Rechnung buchen und Werte prüfen",
+      "description": "Buchen Sie erst bei vollständiger Zuordnung.",
+      "actor": "Kreditorenbuchhaltung",
+      "bcPage": "Einkaufsrechnung",
+      "effects": [
+        {
+          "text": "Die Buchung erhöht die Artikelkosten ohne neuen Mengenzugang."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Buchung erzeugt einen Wertposten zum bestehenden Artikelposten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Buchen Sie die Rechnung nach vollständiger Zuordnung."
+                  },
+                  {
+                    "text": "Öffnen Sie die Wertposten des Wareneingangs und prüfen Sie bei zuvor verkauftem Bestand die Kostenregulierung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der bestehende Zugang erhält zusätzliche Wertposten ohne weiteren Mengenzugang. Bei Standardkosten bleibt der Standardpreis bestehen und BC erfasst eine Einkaufsabweichung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item charges to account for extra trade costs",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Buchung erhöht die Artikelkosten ohne neuen Mengenzugang.",
+      "actor": "Kreditorenbuchhaltung",
+      "knowledge": {
+        "lead": "Frachtrechnung, Wertposten und Wareneingang ergeben einen prüfbaren Belegzusammenhang.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gesamte Fracht ist dem gewünschten Zugang zugeordnet",
+                  "Bestandsmenge entspricht dem ursprünglichen Wareneingang",
+                  "Wertposten und gegebenenfalls Kostenregulierung sind geprüft"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für andere Nebenkosten wie Versicherung können getrennte Zuschlagsnummern die spätere Auswertung erleichtern."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Direkte Einkaufsrechnung",
+                    "process": "purchase-invoice"
+                  },
+                  {
+                    "label": "Bestellung bis Zahlung",
+                    "process": "purchase-order-to-payment"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item charges to account for extra trade costs",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

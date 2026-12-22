@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "warehouse-basic-pick",
@@ -548,6 +548,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beim Buchen der Lagerkommissionierung für einen Verkaufsauftrag wird die Lieferung im Quellbeleg mitgebucht. Prüfen Sie anschließend die gebuchte Verkaufslieferung und die offene Auftragsmenge."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

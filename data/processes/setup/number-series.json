@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "setup-number-series",
@@ -316,6 +316,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie Startdatum sowie Start- und Endnummer jeder Zeile. Wenn die automatische Nummerierung beim Jahreswechsel nicht greift, kontrollieren Sie die zum Arbeitsdatum gültige Serienzeile."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

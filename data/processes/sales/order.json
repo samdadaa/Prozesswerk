@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "sales-order",
@@ -341,6 +341,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Pflegen Sie für eine Teillieferung die jetzt zu liefernde Menge und prüfen Sie die Vorgabe zur Lieferart des Auftrags. Über die fakturierte und gelieferte Menge verfolgen Sie nach der Buchung die beiden Restmengen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestand für einen Verkaufsauftrag reservieren",
+                    "process": "inventory-reservation"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

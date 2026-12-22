@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "finance-bank-reconciliation",
@@ -403,6 +403,26 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontrollieren Sie automatisch zugeordnete Zeilen und prüfen Sie Differenzen am Auszugssaldo. Bei noch fehlenden Bankgebühren muss zunächst der fehlende Bankposten erfasst werden."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bankzahlungen importieren und offenen Posten zuordnen",
+                    "process": "finance-payment-reconciliation"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "guide",
             "kind": "howto",
             "blocks": [
@@ -480,6 +500,10 @@
           {
             "title": "Microsoft Learn – year-close-income-statement",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          },
+          {
+            "title": "Reconcile bank accounts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately"
           }
         ]
       }

@@ -44,6 +44,26 @@
       "definition": "processes/setup/number-series.json"
     },
     {
+      "processId": "setup-configuration-package",
+      "name": "Stammdaten per Konfigurationspaket übernehmen",
+      "category": "Einrichtung",
+      "summary": "Die Zieltabellen enthalten die übernommenen Datensätze.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/configuration-package.json"
+    },
+    {
+      "processId": "setup-permissions",
+      "name": "Mandantenbezogene Berechtigungen vergeben",
+      "category": "Einrichtung",
+      "summary": "Der Zugriff ist anhand konkreter Rollenaufgaben kontrolliert.",
+      "tags": [
+        "setup"
+      ],
+      "definition": "processes/setup/permissions.json"
+    },
+    {
       "processId": "master-data-customer",
       "name": "Debitor anlegen",
       "category": "Stammdaten",
@@ -72,6 +92,26 @@
         "master-data"
       ],
       "definition": "processes/master-data/item.json"
+    },
+    {
+      "processId": "master-data-item-reference",
+      "name": "Kunden- und Lieferantenartikelnummern hinterlegen",
+      "category": "Stammdaten",
+      "summary": "Die Belegzeile verwendet den internen Artikel und die Daten der Referenz.",
+      "tags": [
+        "master-data"
+      ],
+      "definition": "processes/master-data/item-reference.json"
+    },
+    {
+      "processId": "master-data-stockkeeping-unit",
+      "name": "Artikel je Lagerort und Variante planen",
+      "category": "Stammdaten",
+      "summary": "Beschaffungsart und Planungsmenge sind nachvollziehbar.",
+      "tags": [
+        "master-data"
+      ],
+      "definition": "processes/master-data/stockkeeping-unit.json"
     },
     {
       "processId": "sales-quote-to-cash",
@@ -116,6 +156,26 @@
       "definition": "processes/sales/order.json"
     },
     {
+      "processId": "sales-prepayment",
+      "name": "Verkaufsanzahlung abrechnen",
+      "category": "Verkauf",
+      "summary": "Der Anzahlungsbetrag wird bei der Schlussabrechnung berücksichtigt.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/prepayment.json"
+    },
+    {
+      "processId": "sales-invoice-correction",
+      "name": "Gebuchte Verkaufsrechnung korrigieren",
+      "category": "Verkauf",
+      "summary": "Kontrollieren Sie den Korrekturbeleg und den verbleibenden Debitorensaldo.",
+      "tags": [
+        "sales"
+      ],
+      "definition": "processes/sales/invoice-correction.json"
+    },
+    {
       "processId": "purchase-quote",
       "name": "Anfrage zur Bestellung",
       "category": "Einkauf",
@@ -158,6 +218,26 @@
       "definition": "processes/purchase/return.json"
     },
     {
+      "processId": "purchase-blanket-order",
+      "name": "Rahmenbestellung in Teilmengen abrufen",
+      "category": "Einkauf",
+      "summary": "Die Bestellung bildet den einzelnen Abruf ab.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/blanket-order.json"
+    },
+    {
+      "processId": "purchase-item-charge",
+      "name": "Frachtkosten einem Wareneingang zuordnen",
+      "category": "Einkauf",
+      "summary": "Die Buchung erhöht die Artikelkosten ohne neuen Mengenzugang.",
+      "tags": [
+        "purchase"
+      ],
+      "definition": "processes/purchase/item-charge.json"
+    },
+    {
       "processId": "inventory-transfer",
       "name": "Umlagerung",
       "category": "Lagerbestand",
@@ -198,6 +278,26 @@
       "definition": "processes/inventory/tracking.json"
     },
     {
+      "processId": "inventory-reservation",
+      "name": "Bestand für einen Verkaufsauftrag reservieren",
+      "category": "Lagerbestand",
+      "summary": "Reservierte und freie Menge entsprechen dem aktuellen Bedarf.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/reservation.json"
+    },
+    {
+      "processId": "inventory-physical-inventory-documents",
+      "name": "Inventur mit Auftrag und Zählbelegen durchführen",
+      "category": "Lagerbestand",
+      "summary": "Für bestätigte Mengendifferenzen entstehen Artikelposten.",
+      "tags": [
+        "inventory"
+      ],
+      "definition": "processes/inventory/physical-inventory-documents.json"
+    },
+    {
       "processId": "warehouse-inbound",
       "name": "Wareneingang und Einlagerung",
       "category": "Lagerlogistik",
@@ -226,6 +326,16 @@
         "warehouse"
       ],
       "definition": "processes/warehouse/basic-pick.json"
+    },
+    {
+      "processId": "warehouse-bin-movement",
+      "name": "Ware zwischen Lagerplätzen bewegen",
+      "category": "Lagerlogistik",
+      "summary": "Die Lagerplatzmengen ändern sich innerhalb desselben Lagerorts.",
+      "tags": [
+        "warehouse"
+      ],
+      "definition": "processes/warehouse/bin-movement.json"
     },
     {
       "processId": "finance-general-journal",
@@ -280,6 +390,26 @@
       "definition": "processes/finance/year-close.json"
     },
     {
+      "processId": "finance-payment-reconciliation",
+      "name": "Bankzahlungen importieren und offenen Posten zuordnen",
+      "category": "Finanzbuchhaltung",
+      "summary": "Zahlungen sind gebucht und der gewählte Abstimmungsumfang ist abgeschlossen.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/payment-reconciliation.json"
+    },
+    {
+      "processId": "finance-currency-adjustment",
+      "name": "Offene Fremdwährungsposten zum Stichtag regulieren",
+      "category": "Finanzbuchhaltung",
+      "summary": "Die Mandantenwährungswerte berücksichtigen die Neubewertung.",
+      "tags": [
+        "finance"
+      ],
+      "definition": "processes/finance/currency-adjustment.json"
+    },
+    {
       "processId": "crm-contact",
       "name": "Geschäftskontakt entwickeln",
       "category": "CRM",
@@ -308,6 +438,16 @@
         "crm"
       ],
       "definition": "processes/crm/interaction.json"
+    },
+    {
+      "processId": "crm-segment",
+      "name": "Kontaktsegment bilden und Interaktion protokollieren",
+      "category": "CRM",
+      "summary": "Die Interaktion kann anhand der protokollierten Segmentdaten nachvollzogen werden.",
+      "tags": [
+        "crm"
+      ],
+      "definition": "processes/crm/segment.json"
     },
     {
       "processId": "manufacturing-master-data",
@@ -340,6 +480,16 @@
       "definition": "processes/manufacturing/consumption-output.json"
     },
     {
+      "processId": "manufacturing-subcontracting",
+      "name": "Fremdarbeitsgang bestellen und abrechnen",
+      "category": "Fertigung",
+      "summary": "Die berechnete Fremdleistung fließt in die Fertigungskosten ein.",
+      "tags": [
+        "manufacturing"
+      ],
+      "definition": "processes/manufacturing/subcontracting.json"
+    },
+    {
       "processId": "planning-mrp",
       "name": "Bedarfsplanung mit MPS/MRP",
       "category": "Produktionsplanung",
@@ -368,6 +518,16 @@
         "planning"
       ],
       "definition": "processes/planning/order-planning.json"
+    },
+    {
+      "processId": "planning-reorder-policy",
+      "name": "Wiederbeschaffungsverfahren mit Testbedarf prüfen",
+      "category": "Produktionsplanung",
+      "summary": "Abweichende Vorschläge können auf die tatsächlich wirksamen Parameter zurückgeführt werden.",
+      "tags": [
+        "planning"
+      ],
+      "definition": "processes/planning/reorder-policy.json"
     },
     {
       "processId": "assembly-bom",
@@ -400,6 +560,16 @@
       "definition": "processes/assembly/to-order.json"
     },
     {
+      "processId": "assembly-undo-posting",
+      "name": "Gebuchte Lagermontage rückgängig machen",
+      "category": "Montage",
+      "summary": "Montagebestand und Komponentenverbrauch entsprechen dem korrigierten Stand.",
+      "tags": [
+        "assembly"
+      ],
+      "definition": "processes/assembly/undo-posting.json"
+    },
+    {
       "processId": "projects-setup",
       "name": "Projekt planen",
       "category": "Projektmanagement",
@@ -430,6 +600,16 @@
       "definition": "processes/projects/invoice.json"
     },
     {
+      "processId": "projects-wip",
+      "name": "Unfertige Projektleistungen bewerten und buchen",
+      "category": "Projektmanagement",
+      "summary": "Die Projektbewertung ist im Hauptbuch berücksichtigt.",
+      "tags": [
+        "projects"
+      ],
+      "definition": "processes/projects/wip.json"
+    },
+    {
       "processId": "service-order",
       "name": "Serviceauftrag",
       "category": "Service",
@@ -448,6 +628,16 @@
         "service"
       ],
       "definition": "processes/service/contract.json"
+    },
+    {
+      "processId": "service-service-item",
+      "name": "Serviceartikel aus verkaufter Ausrüstung anlegen",
+      "category": "Service",
+      "summary": "Der Serviceartikel steht für spätere Aufträge und Verträge zur Verfügung.",
+      "tags": [
+        "service"
+      ],
+      "definition": "processes/service/service-item.json"
     },
     {
       "processId": "fixed-assets-acquire",
@@ -480,6 +670,16 @@
       "definition": "processes/fixed-assets/disposal.json"
     },
     {
+      "processId": "fixed-assets-reclassification",
+      "name": "Anlage auf eine andere Abteilung umbuchen",
+      "category": "Anlagenbuchhaltung",
+      "summary": "Der Abteilungswechsel ist über Anlagen- und Sachposten dokumentiert.",
+      "tags": [
+        "fixed-assets"
+      ],
+      "definition": "processes/fixed-assets/reclassification.json"
+    },
+    {
       "processId": "approval-configure",
       "name": "Genehmigungsworkflow einrichten",
       "category": "Genehmigungen",
@@ -498,6 +698,16 @@
         "approval"
       ],
       "definition": "processes/approval/purchase.json"
+    },
+    {
+      "processId": "approval-delegation",
+      "name": "Überfällige Genehmigung delegieren",
+      "category": "Genehmigungen",
+      "summary": "Die Entscheidung oder erneute Einreichung ist im Ablauf nachvollziehbar.",
+      "tags": [
+        "approval"
+      ],
+      "definition": "processes/approval/delegation.json"
     },
     {
       "processId": "controlling-financial-report",
@@ -528,6 +738,16 @@
         "controlling"
       ],
       "definition": "processes/controlling/analysis-view.json"
+    },
+    {
+      "processId": "controlling-cash-flow",
+      "name": "Liquiditätsvorschau aktualisieren",
+      "category": "Controlling",
+      "summary": "Die Cashflow-Posten aktualisieren die Vorschau ohne Hauptbuchbuchung.",
+      "tags": [
+        "controlling"
+      ],
+      "definition": "processes/controlling/cash-flow.json"
     }
   ]
 }

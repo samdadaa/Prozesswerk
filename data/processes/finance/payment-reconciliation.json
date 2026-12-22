@@ -1,0 +1,417 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-payment-reconciliation",
+  "version": "1.0.0",
+  "title": "Bankzahlungen importieren und offenen Posten zuordnen",
+  "summary": "Zahlungen sind gebucht und der gewählte Abstimmungsumfang ist abgeschlossen.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Bankkonto und Importformat sind eingerichtet. Die Transaktionen wurden noch nicht gebucht.",
+      "actor": "Finanzbuchhaltung",
+      "prerequisites": [
+        "Bankkonto und Importformat sind eingerichtet. Die Transaktionen wurden noch nicht gebucht."
+      ],
+      "knowledge": {
+        "lead": "Das Zahlungsabstimmungsbuchblatt importiert Bankumsätze, gleicht offene Posten aus und kann die Bank gleichzeitig abstimmen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bankkonto und Auszugsformat sind eingerichtet",
+                  "Abzudeckender Zeitraum ist bekannt",
+                  "Zu erwartende offene Rechnungen und Gutschriften sind gebucht"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn Bankposten schon vollständig gebucht sind und nur gegen den Auszug abgeglichen werden sollen, passt eine Bankkontoabstimmung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bankabstimmung",
+                    "process": "finance-bank-reconciliation"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reconcile bank accounts and apply payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Umsätze importieren",
+      "description": "Wählen Sie das Bankkonto und importieren Sie die Banktransaktionen.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Zahlungsabstimmungsbuchblatt",
+      "effects": [
+        {
+          "text": "Noch zu buchende Bankbewegungen stehen als Buchblattzeilen bereit."
+        }
+      ],
+      "knowledge": {
+        "lead": "Beim Import übernimmt BC die Auszugstransaktionen in das Buchblatt des gewählten Bankkontos.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie das Zahlungsabstimmungsbuchblatt für das Zielkonto und importieren Sie die Bankdatei."
+                  },
+                  {
+                    "text": "Vergleichen Sie Zeitraum, Beträge und Anzahl der Zeilen mit dem Auszug."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Umsätze erscheinen erneut",
+                    "cause": "Die importierte Datei überschneidet sich zeitlich mit einem früheren Auszug.",
+                    "solution": "Vergleichen Sie bereits gebuchte oder importierte Transaktionen, bevor Sie die Datei weiterverarbeiten.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vorschläge überprüfen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reconcile bank accounts and apply payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Vorschläge überprüfen",
+      "description": "Kontrollieren Sie den automatischen Ausgleich anhand Betrag, Referenz und Geschäftspartner.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Zahlungsanwendung",
+      "effects": [
+        {
+          "text": "Bankbewegungen sind den passenden offenen Posten zugewiesen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Trefferwahrscheinlichkeit bewertet die Zuordnung. Sie bestätigt nicht, dass die Zahlung fachlich zum Beleg gehört.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie im Zuordnungsvorschlag Referenz, Betrag, Partner und Restbetrag."
+                  },
+                  {
+                    "text": "Öffnen Sie bei zweifelhaften Treffern die manuelle Zahlungsanwendung und ordnen Sie den gewünschten Posten und Betrag zu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein Eingang von 600 € zu einer Rechnung über 1.000 € kann als Teilzahlung zugeordnet werden. Bei einem Eingang für zwei Rechnungen prüfen Sie den Betrag je Posten."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchen und abstimmen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reconcile bank accounts and apply payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Reconcile payments using automatic application",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-auto-application"
+          },
+          {
+            "title": "Review and apply payments manually",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-review-apply-payments-auto-application"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Buchen und abstimmen",
+      "description": "Wählen Sie nach Prüfung je nach Bedarf die reine Buchung oder die Buchung mit Bankabstimmung.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Zahlungsabstimmungsbuchblatt",
+      "effects": [
+        {
+          "text": "Zahlungen sind gebucht und der gewählte Abstimmungsumfang ist abgeschlossen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Buchungsmodus bestimmt, ob die verbleibenden Bankposten gleichzeitig abgestimmt werden.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontrollieren Sie offene Prüfzeilen und Differenzen. Prüfen Sie den erwarteten Banksaldo gegen den Auszug."
+                  },
+                  {
+                    "text": "Wählen Sie nur Zahlungen buchen oder Zahlungen buchen und Bankkonten abstimmen entsprechend dem gewünschten Abschluss."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Buchung verarbeitet die als Zahlungen erfassten Bankbewegungen und zugeordneten offenen Posten. Der kombinierte Modus schließt auch die zugehörigen Bankposten als abgestimmt."
+              }
+            ]
+          },
+          {
+            "id": "comparison",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Buchungsoption im Zahlungsabstimmungsbuchblatt",
+                "columns": [
+                  "Option",
+                  "Zahlungen",
+                  "Bankabstimmung"
+                ],
+                "rows": [
+                  [
+                    "Zahlungen buchen und Bankkonten abstimmen",
+                    "Gebucht mit geprüftem Ausgleich",
+                    "Zugehörige Bankposten abgeschlossen"
+                  ],
+                  [
+                    "Nur Zahlungen buchen",
+                    "Gebucht mit geprüftem Ausgleich",
+                    "Abstimmung separat erforderlich"
+                  ],
+                  [
+                    "Testbericht",
+                    "Noch keine Buchung",
+                    "Vorschau der Salden"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reconcile bank accounts and apply payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          },
+          {
+            "title": "Reconcile payments using automatic application",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-auto-application"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Zahlungen sind gebucht und der gewählte Abstimmungsumfang ist abgeschlossen.",
+      "actor": "Finanzbuchhaltung",
+      "knowledge": {
+        "lead": "Der Abschluss ist an offenen Posten und Banksaldo erkennbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Erwartete Rechnungen sind ganz oder teilweise ausgeglichen",
+                  "Banksaldo und Auszug stimmen für die Abstimmung überein",
+                  "Ungeklärte Beträge wurden geprüft"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wurden nur die Zahlungen gebucht, führen Sie die Bankkontoabstimmung separat durch."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bankabstimmung",
+                    "process": "finance-bank-reconciliation"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reconcile bank accounts and apply payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

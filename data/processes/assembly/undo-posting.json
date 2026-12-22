@@ -1,0 +1,380 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "assembly-undo-posting",
+  "version": "1.0.0",
+  "title": "Gebuchte Lagermontage rückgängig machen",
+  "summary": "Montagebestand und Komponentenverbrauch entsprechen dem korrigierten Stand.",
+  "module": "assembly",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Der Montageartikel aus der Buchung ist noch im Bestand, nicht reserviert und am ursprünglichen Ausgabeplatz.",
+      "actor": "Montageleitung",
+      "prerequisites": [
+        "Der Montageartikel aus der Buchung ist noch im Bestand, nicht reserviert und am ursprünglichen Ausgabeplatz."
+      ],
+      "knowledge": {
+        "lead": "Das Rückgängigmachen der Lagermontage korrigiert die Montageausbringung und den Komponentenverbrauch mit Bezug auf die ursprüngliche Buchung.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchter Lagermontageauftrag identifiziert",
+                  "Montageartikel noch im Bestand und ohne Reservierung",
+                  "Ware liegt am ursprünglichen Ausgabeplatz"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Lagermontage wird am gebuchten Montageauftrag rückgängig gemacht. Bei Auftragsmontage wird die verbundene Verkaufslieferung rückgängig gemacht, sofern die Lieferung dafür zulässig ist."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montage für Lager",
+                    "process": "assembly-to-stock"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Montagebeleg und Bestand prüfen",
+      "description": "Öffnen Sie den konkreten Lager-Montagebeleg.",
+      "actor": "Montageleitung",
+      "bcPage": "Gebuchte Montageaufträge",
+      "effects": [
+        {
+          "text": "Die Umkehrbarkeit des gebuchten Zugangs ist geklärt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Korrektur setzt voraus, dass der gebuchte Montagezugang noch vollständig für die Umkehr verfügbar ist.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie den gebuchten Montageauftrag und prüfen Sie die Artikelposten des Montagezugangs."
+                  },
+                  {
+                    "text": "Vergleichen Sie verfügbare Menge und Platz. Prüfen Sie Ausgänge und Reservierungen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Montage kann nicht rückgängig gemacht werden",
+                    "cause": "Der Zugang ist beispielsweise bereits für einen Auftrag reserviert oder wurde verkauft.",
+                    "solution": "Klären Sie die Reservierung oder den nachgelagerten Vorgang vor der Montagekorrektur.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montage rückgängig machen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Montage rückgängig machen",
+      "description": "Führen Sie Montage rückgängig machen aus.",
+      "actor": "Montageleitung",
+      "bcPage": "Gebuchter Montageauftrag",
+      "effects": [
+        {
+          "text": "Negative Istmeldung und positiver Komponentenverbrauch kehren die ursprünglichen Artikelposten um."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Aktion erzeugt Gegenposten und kann den ursprünglichen Auftrag wieder verfügbar machen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Starten Sie Montage rückgängig machen am gebuchten Lagermontageauftrag."
+                  },
+                  {
+                    "text": "Entscheiden Sie bei vollständiger Buchung, ob Sie den ursprünglichen Auftrag neu erstellen wollen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein negativer Montagezugang und positive Gegenposten zu den Komponenten korrigieren die Menge. Die feste Kostenzuordnung kehrt die ursprünglichen Kosten um."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mengen und Kosten prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Mengen und Kosten prüfen",
+      "description": "Kontrollieren Sie die Gegenposten und ihre feste Kostenzuordnung.",
+      "actor": "Montageleitung",
+      "bcPage": "Artikelposten",
+      "effects": [
+        {
+          "text": "Montagebestand und Komponentenverbrauch entsprechen dem korrigierten Stand."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Nachkontrolle umfasst Artikelposten und verbleibende Mengen auf dem Montageauftrag.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vergleichen Sie ursprüngliche und korrigierende Artikelposten einschließlich ihrer Kostenzuordnung."
+                  },
+                  {
+                    "text": "Prüfen Sie bei einer Teilbuchung die wiederhergestellte Restmenge und die Verbrauchsmengen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der ursprüngliche Auftrag kann nicht wiederhergestellt werden",
+                    "cause": "Anzahl oder Reihenfolge der ursprünglichen Auftragszeilen wurde geändert.",
+                    "solution": "Vergleichen Sie die Zeilen mit dem ursprünglichen Stand und klären Sie die Wiederherstellung vor einer weiteren Buchung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Montagebestand und Komponentenverbrauch entsprechen dem korrigierten Stand.",
+      "actor": "Montageleitung",
+      "knowledge": {
+        "lead": "Nach der Korrektur stimmen Bestände und Auftragsrestmengen mit dem physischen Zustand überein.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Montagezugang und Komponentenabgänge sind ausgeglichen",
+                  "Wiederhergestellte Auftragsmengen stimmen",
+                  "Ein erneuter Montagevorgang wird bei Bedarf getrennt gebucht"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Werden 2 gebuchte Baugruppen mit insgesamt 6 verbrauchten Komponenten rückgängig gemacht, sinkt der Baugruppenbestand um 2 und der Komponentenbestand steigt um 6."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Montage für Lager",
+                    "process": "assembly-to-stock"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

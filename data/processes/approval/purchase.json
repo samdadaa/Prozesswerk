@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "approval-purchase",
@@ -294,6 +294,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Muss der Beleg nach der Anforderung geändert werden, brechen Sie die Genehmigungsanforderung ab. Übermitteln Sie den geänderten Beleg erneut, damit die Entscheidung den aktuellen Daten gilt."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Überfällige Genehmigung delegieren",
+                    "process": "approval-delegation"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

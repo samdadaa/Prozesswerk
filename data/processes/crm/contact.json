@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "crm-contact",
@@ -247,6 +247,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verwenden Sie den Firmenkontakt als Bezug für die Personen. Prüfen Sie vor dem Anlegen auf vorhandene Kontakte und verknüpfen Sie einen bestehenden Debitor, wenn der Kundenstamm schon vorhanden ist."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontaktsegment bilden und Interaktion protokollieren",
+                    "process": "crm-segment"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

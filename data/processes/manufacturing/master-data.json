@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "manufacturing-master-data",
@@ -504,6 +504,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Pflegen Sie Rüst- und Bearbeitungszeit getrennt und zertifizieren Sie den Arbeitsplan zur Verwendung. Bei arbeitsgangbezogenem Verbrauch prüfen Sie die Zuordnung der Arbeitsplanverbindungscodes zu Komponenten."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

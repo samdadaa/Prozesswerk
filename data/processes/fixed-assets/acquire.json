@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "fixed-assets-acquire",
@@ -375,6 +375,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie je AfA-Buch die FiBu-Integration und die Anlagenbuchungsgruppe. Davon hängt ab, ob der Zugang über einen FiBu-integrierten Beleg oder über ein Anlagenbuchblatt gebucht wird."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlage auf eine andere Abteilung umbuchen",
+                    "process": "fixed-assets-reclassification"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

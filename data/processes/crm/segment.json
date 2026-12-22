@@ -1,0 +1,414 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "crm-segment",
+  "version": "1.0.0",
+  "title": "Kontaktsegment bilden und Interaktion protokollieren",
+  "summary": "Die Interaktion kann anhand der protokollierten Segmentdaten nachvollzogen werden.",
+  "module": "crm",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Kontaktstamm und Interaktionsvorlage sind eingerichtet.",
+      "actor": "Marketing",
+      "prerequisites": [
+        "Kontaktstamm und Interaktionsvorlage sind eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Ein Segment fasst Kontakte für eine gemeinsame Interaktion zusammen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kontaktstamm und Interaktionsvorlage vorhanden",
+                  "Zielgruppe als nachvollziehbare Filter beschrieben",
+                  "Sprache und Kommunikationsdaten der Empfänger geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für eine Veranstaltung können Sie Firmenkontakte einer Branche auswählen und die zugehörigen Ansprechpartner gezielt ergänzen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontaktinteraktion",
+                    "process": "crm-interaction"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create Marketing Segments for Contacts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment"
+          },
+          {
+            "title": "Add Contacts to Marketing Segments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment"
+          },
+          {
+            "title": "Track Segments and Their Contact Interactions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Segment erstellen",
+      "description": "Erstellen Sie ein Segment mit aussagekräftigem Namen und fügen Sie Kontakte anhand der Zielgruppenfilter hinzu.",
+      "actor": "Marketing",
+      "bcPage": "Segmente",
+      "effects": [
+        {
+          "text": "Die Zielgruppe liegt als Liste von Segmentzeilen vor."
+        }
+      ],
+      "knowledge": {
+        "lead": "Das Segment speichert die ausgewählten Kontakte als einzelne Zeilen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Legen Sie das Segment an und wählen Sie Kontakte hinzufügen."
+                  },
+                  {
+                    "text": "Grenzen Sie die Auswahl anhand der gewünschten Filter ein und prüfen Sie das Ergebnis in den Segmentzeilen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verwenden Sie Filter für wiederholbare Kriterien. Ergänzen oder entfernen Sie einzelne Kontakte gezielt bei fachlichen Ausnahmen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Empfänger kontrollieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create Marketing Segments for Contacts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment"
+          },
+          {
+            "title": "Add Contacts to Marketing Segments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment"
+          },
+          {
+            "title": "Track Segments and Their Contact Interactions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Empfänger kontrollieren",
+      "description": "Prüfen Sie Stichproben und entfernen Sie unpassende Kontakte.",
+      "actor": "Marketing",
+      "bcPage": "Segment",
+      "effects": [
+        {
+          "text": "Die Segmentzeilen entsprechen dem geplanten Empfängerkreis."
+        }
+      ],
+      "knowledge": {
+        "lead": "Eine Empfängerkontrolle verhindert, dass unpassende oder unvollständige Kontaktdaten in die Interaktion eingehen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie bei Firmen- und Personenkontakten, wer die Nachricht tatsächlich erhalten soll."
+                  },
+                  {
+                    "text": "Klären Sie fehlende Adressen und kontrollieren Sie die Sprachwahl vor dem Protokollieren."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Betrifft ein Fehler viele Zeilen, korrigieren Sie die Kriterien und bauen Sie die Auswahl neu auf. Prüfen Sie danach Stichproben."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Interaktion protokollieren",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create Marketing Segments for Contacts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment"
+          },
+          {
+            "title": "Add Contacts to Marketing Segments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment"
+          },
+          {
+            "title": "Track Segments and Their Contact Interactions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Interaktion protokollieren",
+      "description": "Wählen Sie eine geeignete Interaktionsvorlage und protokollieren Sie das Segment.",
+      "actor": "Marketing",
+      "bcPage": "Segment",
+      "effects": [
+        {
+          "text": "Die Interaktion kann anhand der protokollierten Segmentdaten nachvollzogen werden."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Interaktionsvorlage steuert, welchen Vorgang BC protokolliert und welche Dokumente gegebenenfalls verwendet werden.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie die Interaktionsvorlage im Segment und prüfen Sie Beschreibung, Sprache und gegebenenfalls Anlagen."
+                  },
+                  {
+                    "text": "Protokollieren Sie das Segment. Entscheiden Sie bewusst über den Versand, wenn die gewählte Variante ihn unterstützt."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Interaktion hat die falsche Sprache",
+                    "cause": "Vorlage oder Empfängerinformationen passen nicht zur Auswahl.",
+                    "solution": "Prüfen Sie die Sprach- und Vorlagendaten vor dem Protokollieren oder Versand.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create Marketing Segments for Contacts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment"
+          },
+          {
+            "title": "Add Contacts to Marketing Segments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment"
+          },
+          {
+            "title": "Track Segments and Their Contact Interactions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Interaktion kann anhand der protokollierten Segmentdaten nachvollzogen werden.",
+      "actor": "Marketing",
+      "knowledge": {
+        "lead": "Die protokollierte Interaktion ist je Empfänger nachvollziehbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Protokolliertes Segment enthält den beabsichtigten Kreis",
+                  "Interaktion und Datum sind am Kontakt nachvollziehbar",
+                  "Ein eventueller Versand ist organisatorisch abgestimmt"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für die nächste Aktion können Sie die Auswahl als Ausgangspunkt verwenden und die Empfänger neu prüfen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontaktinteraktion",
+                    "process": "crm-interaction"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create Marketing Segments for Contacts",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment"
+          },
+          {
+            "title": "Add Contacts to Marketing Segments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment"
+          },
+          {
+            "title": "Track Segments and Their Contact Interactions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

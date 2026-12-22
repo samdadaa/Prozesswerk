@@ -1,0 +1,502 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-physical-inventory-documents",
+  "version": "1.0.0",
+  "title": "Inventur mit Auftrag und Zählbelegen durchführen",
+  "summary": "Für bestätigte Mengendifferenzen entstehen Artikelposten.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Zählumfang, Stichtag und Verantwortliche sind abgestimmt.",
+      "actor": "Lagerleitung",
+      "prerequisites": [
+        "Zählumfang, Stichtag und Verantwortliche sind abgestimmt."
+      ],
+      "knowledge": {
+        "lead": "Der Inventurauftrag hält die Sollmengen fest. Zählteams erfassen ihre Ergebnisse auf separaten Inventuraufzeichnungen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zählorte und Stichtag abgestimmt",
+                  "Lagerbewegungen während der Zählung sind organisatorisch geregelt",
+                  "Bei gesteuerter Einlagerung den vorgesehenen Lagerinventurablauf prüfen"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftrag mit Aufzeichnungen eignet sich für getrennte Zähllisten. Bei Lagerorten mit gesteuerter Einlagerung und Kommissionierung zählen Sie die Lagerposten über das Lagerinventurbuchblatt."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Inventur",
+                    "process": "inventory-count"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Sollzeilen berechnen",
+      "description": "Berechnen Sie die Zeilen mit Filtern für die zu zählenden Artikel und Lagerorte.",
+      "actor": "Lagerleitung",
+      "bcPage": "Inventurauftrag",
+      "effects": [
+        {
+          "text": "Der Auftrag hält den erwarteten Bestand fest."
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei der Zeilenberechnung entsteht der Sollbestand für den abgegrenzten Zählbereich.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erstellen Sie den Inventurauftrag und führen Sie Zeilen berechnen mit dem passenden Artikel- und Lagerortfilter aus."
+                  },
+                  {
+                    "text": "Prüfen Sie die erwarteten Mengen und bei verfolgten Artikeln die erwarteten Nummern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Ist der Zählumfang falsch, berichtigen Sie die Auswahl, bevor Sie daraus Aufzeichnungen an die Teams verteilen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zählung verteilen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zählung verteilen",
+      "description": "Erstellen Sie Aufzeichnungen für die Zählteams und grenzen Sie den Umfang so ab, dass Artikelzeilen nicht versehentlich mehrfach erfasst werden.",
+      "actor": "Lagerleitung",
+      "bcPage": "Inventuraufzeichnung",
+      "effects": [
+        {
+          "text": "Teams können ihre Zählergebnisse getrennt erfassen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Getrennte Zähllisten ermöglichen Arbeitsteilung ohne doppelte Erfassung derselben Zeile.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erstellen Sie Inventuraufzeichnungen für die vorgesehenen Teams."
+                  },
+                  {
+                    "text": "Verwenden Sie für weitere Listen den Filter auf Zeilen ohne vorhandene Aufzeichnung, wenn dieselben Positionen nicht erneut gezählt werden sollen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Zwei Zählergebnisse treffen auf dieselbe Sollzeile",
+                    "cause": "Die Aufzeichnungen wurden für überlappende Bereiche angelegt.",
+                    "solution": "Klären Sie die gültige Zählung, bevor Sie den Auftrag abschließen.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zählergebnisse abschließen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Zählergebnisse abschließen",
+      "description": "Erfassen Sie tatsächliche Mengen, einschließlich einer ausdrücklich gezählten Nullmenge.",
+      "actor": "Lagerleitung",
+      "bcPage": "Inventuraufzeichnung",
+      "effects": [
+        {
+          "text": "Die gezählten Mengen können mit dem Soll verglichen werden."
+        }
+      ],
+      "knowledge": {
+        "lead": "Eine gezählte Null ist ein Zählergebnis. Eine unbearbeitete Zeile steht für fehlende Erfassung.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Tragen Sie die gezählten Mengen und erforderlichen Verfolgungsnummern in das Zählprotokoll ein."
+                  },
+                  {
+                    "text": "Schließen Sie die Aufzeichnung ab und prüfen Sie im Inventurauftrag die übernommenen Istwerte."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Auftrag kann die Zählzeile nicht eindeutig zuordnen",
+                    "cause": "Die Zählzeile stimmt nicht genau mit einer Auftragszeile überein.",
+                    "solution": "Vergleichen Sie Artikel, Variante, Lagerort und Lagerplatz vor dem erneuten Abschluss.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Inventurauftrag buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Inventurauftrag buchen",
+      "description": "Klären Sie offene oder doppelte Zählzeilen und prüfen Sie Differenzen.",
+      "actor": "Lagerleitung",
+      "bcPage": "Inventurauftrag",
+      "effects": [
+        {
+          "text": "Für bestätigte Mengendifferenzen entstehen Artikelposten."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Buchung überführt die bestätigten Differenzen in den Artikelbestand.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Schließen Sie den Inventurauftrag erst nach Prüfung aller Aufzeichnungen ab."
+                  },
+                  {
+                    "text": "Kontrollieren Sie die berechneten Differenzen samt Verfolgungsnummern und buchen Sie den Auftrag."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Soll 24 und Ist 21 ergeben einen Abgang von 3 Einheiten. Die zugehörigen Artikelposten dokumentieren die Differenz."
+              }
+            ]
+          },
+          {
+            "id": "sequence",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "diagram",
+                "title": "Von der Zählung zu den Artikelposten",
+                "variant": "chain",
+                "nodes": [
+                  {
+                    "id": "order",
+                    "label": "Inventurauftrag",
+                    "kind": "document"
+                  },
+                  {
+                    "id": "count",
+                    "label": "Inventuraufzeichnung",
+                    "kind": "document"
+                  },
+                  {
+                    "id": "finish",
+                    "label": "Differenz prüfen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "ledger",
+                    "label": "Inventurauftrag buchen",
+                    "kind": "posting"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "order",
+                    "to": "count"
+                  },
+                  {
+                    "from": "count",
+                    "to": "finish"
+                  },
+                  {
+                    "from": "finish",
+                    "to": "ledger"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Für bestätigte Mengendifferenzen entstehen Artikelposten.",
+      "actor": "Lagerleitung",
+      "knowledge": {
+        "lead": "Gebuchter Inventurbeleg, Zählergebnisse und Artikelposten lassen sich zusammen abstimmen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Keine ungeklärten Zählzeilen oder Differenzen",
+                  "Artikelposten enthalten die bestätigten positiven und negativen Mengen",
+                  "Chargen- oder Seriennummern entsprechen dem Zählergebnis"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn eine Stichprobe nach der Buchung erneut abweicht, prüfen Sie zuerst Bewegungen seit der Zählung und klären Sie die Ursache vor einer Korrektur."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Inventur",
+                    "process": "inventory-count"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Count and adjust inventory",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

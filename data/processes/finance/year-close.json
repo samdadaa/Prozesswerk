@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "finance-year-close",
@@ -401,6 +401,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontrollieren Sie das Zielkonto für das Jahresergebnis und den Umfang der Dimensionsübernahme. Nach späteren GuV-Nachbuchungen berechnen Sie die GuV-Nullstellung erneut für die restlichen Salden."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Offene Fremdwährungsposten zum Stichtag regulieren",
+                    "process": "finance-currency-adjustment"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "guide",

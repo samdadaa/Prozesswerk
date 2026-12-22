@@ -1,0 +1,378 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "warehouse-bin-movement",
+  "version": "1.0.0",
+  "title": "Ware zwischen Lagerplätzen bewegen",
+  "summary": "Die Lagerplatzmengen ändern sich innerhalb desselben Lagerorts.",
+  "module": "warehouse",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Beispiel mit gesteuerter Einlagerung und Kommissionierung innerhalb eines Lagerorts.",
+      "actor": "Lagerlogistik",
+      "prerequisites": [
+        "Beispiel mit gesteuerter Einlagerung und Kommissionierung innerhalb eines Lagerorts."
+      ],
+      "knowledge": {
+        "lead": "Eine Lagerbewegung verlegt Bestand zwischen Plätzen desselben erweiterten Lagerorts.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Der Standort verwendet gesteuerte Einlagerung und Kommissionierung.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gesteuerte Einlagerung und Kommissionierung eingerichtet",
+                  "Quell- und Zielplatz gehören zum selben Lagerort",
+                  "Lagerpersonal hat Zugriff auf die Plätze"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für Bestandsverschiebung zwischen Lagerorten verwenden Sie einen Umlagerungsauftrag. Dieser Ablauf betrifft die Lagerplätze innerhalb eines Lagerorts."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kommissionierung und Warenausgang",
+                    "process": "warehouse-outbound"
+                  },
+                  {
+                    "label": "Umlagerung zwischen Lagerorten",
+                    "process": "inventory-transfer"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Move items in warehouses that use directed put-away and pick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Zielplatz und Bedarf wählen",
+      "description": "Prüfen Sie den verfügbaren Bestand und die Eignung des Zielplatzes.",
+      "actor": "Lagerlogistik",
+      "bcPage": "Lagerplatzinhalte",
+      "effects": [
+        {
+          "text": "Quellplatz, Zielplatz und Zielmenge stehen fest."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die sichtbare Platzmenge kann größer sein als die tatsächlich entnehmbare Menge.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Der Standort verwendet gesteuerte Einlagerung und Kommissionierung.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie auf Lagerplatzinhalte den Artikelbestand und vorhandene Lageraktivitäten am Quellplatz."
+                  },
+                  {
+                    "text": "Prüfen Sie die Eignung des Zielplatzes etwa für Nachschub im Kommissionierbereich."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Bestand ist sichtbar, aber nicht verfügbar",
+                    "cause": "Eine andere Aktivität oder Reservierung bindet die Menge.",
+                    "solution": "Wählen Sie freie Bestände oder stimmen Sie die laufende Aktivität ab.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bewegung erzeugen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Move items in warehouses that use directed put-away and pick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Bewegung erzeugen",
+      "description": "Erfassen Sie die Bewegung oder holen Sie Lagerplatzinhalte in das Arbeitsblatt.",
+      "actor": "Lagerlogistik",
+      "bcPage": "Umlagerungsarbeitsblatt (Movement Worksheet)",
+      "effects": [
+        {
+          "text": "Der Bewegungsbeleg enthält Entnahme- und Einlagerungszeilen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Aus dem Arbeitsblatt entsteht ein Beleg mit Entnahme- und Einlagerungszeilen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Der Standort verwendet gesteuerte Einlagerung und Kommissionierung.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Holen Sie den Lagerplatzinhalt in das Umlagerungsarbeitsblatt oder erfassen Sie die benötigte Bewegung."
+                  },
+                  {
+                    "text": "Prüfen Sie Zielplatz und Menge. Erstellen Sie anschließend die Bewegung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei wiederkehrendem Platznachschub kann die Berechnung des Lagerplatznachschubs einen Vorschlag auf Basis der Platzrangfolge bilden."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bewegung registrieren",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Move items in warehouses that use directed put-away and pick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Bewegung registrieren",
+      "description": "Führen Sie beide Aktivitäten physisch aus und registrieren Sie die bestätigten Mengen.",
+      "actor": "Lagerlogistik",
+      "bcPage": "Lagerbewegung (Warehouse Movement)",
+      "effects": [
+        {
+          "text": "Die Lagerplatzmengen ändern sich innerhalb desselben Lagerorts."
+        }
+      ],
+      "knowledge": {
+        "lead": "Registrieren schreibt die tatsächlich ausgeführte Bewegung in Lagerposten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Der Standort verwendet gesteuerte Einlagerung und Kommissionierung.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Bestätigen Sie am Beleg die physische Entnahme und Ablage auf den jeweiligen Plätzen."
+                  },
+                  {
+                    "text": "Registrieren Sie die Bewegung und kontrollieren Sie Quell- und Zielbestand."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei 12 bewegten Einheiten sinkt der Quellplatz um 12 und der Zielplatz steigt um 12. Der gesamte Artikelbestand des Lagerorts bleibt gleich."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Move items in warehouses that use directed put-away and pick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Lagerplatzmengen ändern sich innerhalb desselben Lagerorts.",
+      "actor": "Lagerlogistik",
+      "knowledge": {
+        "lead": "Die Bewegung ist erfolgreich, wenn Sollplatz und physischer Standort übereinstimmen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Der Standort verwendet gesteuerte Einlagerung und Kommissionierung.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Quellmenge wurde um die bestätigte Menge entlastet",
+                  "Zielmenge ist entsprechend gestiegen",
+                  "Bei verfolgter Ware stimmen die Nummern"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Befindet sich die Ware auf einem anderen Platz, klären Sie die tatsächliche Bewegung und erzeugen Sie eine passende Korrekturbewegung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kommissionierung und Warenausgang",
+                    "process": "warehouse-outbound"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Move items in warehouses that use directed put-away and pick",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

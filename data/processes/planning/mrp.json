@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "planning-mrp",
@@ -246,6 +246,26 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie vor der Berechnung die gültigen Lagerhaltungsdaten für den Bedarfsort. Standortbezogene Parameter können abweichende Beschaffungsarten oder Losgrößen auslösen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Wiederbeschaffungsverfahren mit Testbedarf prüfen",
+                    "process": "planning-reorder-policy"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "impact",
             "kind": "postings",
             "blocks": [
@@ -310,6 +330,10 @@
           {
             "title": "Automatisches Planungsbeispiel",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically"
+          },
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
           }
         ]
       }

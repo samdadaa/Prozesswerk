@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "finance-customer-payment",
@@ -263,6 +263,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei einem Ausgleich über mehrere Rechnungen pflegen Sie die Ausgleichs-ID und die anzuwendenden Beträge je Posten. Prüfen Sie vor der Buchung, ob eine Teilzahlung offen bleiben soll."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "guide",

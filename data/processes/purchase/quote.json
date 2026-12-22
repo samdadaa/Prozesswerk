@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "purchase-quote",
@@ -150,6 +150,26 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Halten Sie die angefragten Konditionen in der Einkaufsanfrage fest. Prüfen Sie nach dem Umwandeln in die Bestellung nochmals Menge, Preis und Liefertermin vor der Freigabe."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Rahmenbestellung in Teilmengen abrufen",
+                    "process": "purchase-blanket-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "impact",
             "kind": "postings",
             "blocks": [
@@ -191,6 +211,10 @@
           {
             "title": "Einkaufsübersicht",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
+          },
+          {
+            "title": "Create a purchase quote to request an offer",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-request-quotes"
           }
         ]
       }

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "crm-interaction",
@@ -294,6 +294,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wählen Sie eine Interaktionsvorlage zur Art des Kontakts. Prüfen Sie Sprache und gegebenenfalls Anlage vor dem Abschluss des Assistenten."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kontaktsegment bilden und Interaktion protokollieren",
+                    "process": "crm-segment"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

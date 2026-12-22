@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "controlling-analysis-view",
@@ -349,6 +349,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Überprüfen Sie nach neuen Buchungen den Aktualisierungsstand der Analyseansicht. Verwenden Sie Aktualisieren, wenn die Ansicht nicht bei jeder Buchung aktualisiert wird."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

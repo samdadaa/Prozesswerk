@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "setup-company",
@@ -288,6 +288,30 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entscheiden Sie beim Assistenten für den neuen Mandanten bewusst zwischen Einrichtung mit Demodaten, reinen Einrichtungsdaten und einem leeren Mandanten. Prüfen Sie direkt danach den aktiven Mandanten, bevor Sie Stammdaten übernehmen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Stammdaten per Konfigurationspaket übernehmen",
+                    "process": "setup-configuration-package"
+                  },
+                  {
+                    "label": "Mandantenbezogene Berechtigungen vergeben",
+                    "process": "setup-permissions"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "postings",

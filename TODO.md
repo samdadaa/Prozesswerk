@@ -84,6 +84,17 @@ Reihenfolge: Claude (Phase 1) → GPT (Phase 2) → Integration und Abnahme (Pha
 - Alle MVP-Workflows auf Desktop und schmalem eingebettetem Viewport prüfen. Light/Dark, Tastatur, Reduced Motion, Fokus, Labels und Lesbarkeit optimieren.
 - Abnahme: visuelle Prüfung sämtlicher Prozesse, reproduzierbare Browser-Tests und keine bekannten blockierenden UI-Fehler.
 
+### ☑ PW-020 | GPT – Prozesskatalog und Wissensartikel fachlich erweitern
+- Die 16 vorhandenen Module gegen Microsoft Learn für Business Central abgleichen und wichtige fehlende Standardabläufe als Prozessdefinitionen ergänzen.
+- Bestehende Wissensartikel um konkrete BC-Felder, Prüfpunkte, Buchungsgrenzen oder Korrekturmöglichkeiten erweitern. Abdeckung und Geltungsgrenzen dokumentieren.
+- Abnahme: Katalog, Wissensartikel, Quellen, Szenarien und alle Web-Builds prüfen. Eine BC-Sandbox separat ausweisen.
+- Ergebnis: 74 Prozesse und 447 Wissensartikel. `npm run check` bestanden, beide neuen Szenarien in Chrome geprüft, 149 Microsoft-Learn-Zielseiten erreichbar. BC-Sandbox und AL-Kompilierung bleiben offen.
+
+### ☑ PW-021 | GPT – Wissensartikel der 22 neuen Abläufe vertiefen
+- Alle 118 Wissensartikel der neuen Prozesse mit konkreten Voraussetzungen, BC-Aktionen, Prüfungen und relevanten Fehlern, Korrekturen und Buchungsfolgen ausarbeiten.
+- Abnahme: Artikel in Schema und Laufzeit prüfen, Entscheidungsdiagramm und Buchungsbeispiel in Chrome testen. Nur Microsoft Learn für Business Central als fachliche Quelle verwenden.
+- Ergebnis: 118 Artikel vertieft. `npm run check` bestanden. Entscheidungsdiagramm und Buchungsbeispiel in Chrome bei 1366 und 390 px geprüft.
+
 ## Phase 3 – Integration und finale Abnahme
 
 ### ☐ PW-017 | Claude – Integrieren und Ziel-Builds validieren

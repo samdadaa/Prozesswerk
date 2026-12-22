@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "sales-return",
@@ -156,6 +156,17 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Übernehmen Sie die zu stornierenden gebuchten Belegzeilen in die Reklamation. Prüfen Sie bei erforderlicher Einstandspreisrückverfolgung den Bezug zum ursprünglichen Artikelposten, bevor Sie die Rücknahme buchen."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "impact",
             "kind": "postings",
             "blocks": [
@@ -197,6 +208,10 @@
           {
             "title": "Verkaufsretouren",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
           }
         ]
       }

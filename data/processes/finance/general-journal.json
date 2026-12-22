@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "finance-general-journal",
@@ -282,6 +282,17 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie Konto, Gegenkonto, Belegnummer und Buchungsdatum gemeinsam. Bei mehreren zusammengehörigen Zeilen muss der Buchungssatz im Buchblatt ausgeglichen sein, bevor er gebucht werden kann."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "guide",
             "kind": "howto",
             "blocks": [
@@ -359,6 +370,10 @@
           {
             "title": "Microsoft Learn – year-close-income-statement",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          },
+          {
+            "title": "Working with general journals to post directly to G/L",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-work-general-journals"
           }
         ]
       }

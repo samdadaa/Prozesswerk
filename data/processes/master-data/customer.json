@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "master-data-customer",
@@ -175,6 +175,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Übernehmen Sie beim Anlegen eine passende Debitorenvorlage und prüfen Sie die dadurch vorbelegten Buchungsgruppen, Zahlungsbedingungen und Pflichtfelder. Je nach Land und Geschäftsfall sind abweichende Werte nötig."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

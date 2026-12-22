@@ -1,0 +1,526 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "projects-wip",
+  "version": "1.0.0",
+  "title": "Unfertige Projektleistungen bewerten und buchen",
+  "summary": "Die Projektbewertung ist im Hauptbuch berücksichtigt.",
+  "module": "projects",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Projektposten sind bis zum Stichtag vollständig. WIP-Methode und Buchungsmatrix sind abgestimmt.",
+      "actor": "Projektcontrolling",
+      "prerequisites": [
+        "Projektposten sind bis zum Stichtag vollständig. WIP-Methode und Buchungsmatrix sind abgestimmt."
+      ],
+      "knowledge": {
+        "lead": "Die WIP-Bewertung ermittelt, welche Projektwerte für die Periode in der Finanzbuchhaltung zu berücksichtigen sind.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Projektverbrauch und Rechnungen bis zum Stichtag gebucht",
+                  "WIP-Methode und Aufgaben einbezogen",
+                  "WIP-Konten der Projektbuchungsgruppe eingerichtet"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Je nach gewählter Methode verwendet BC beispielsweise Verbrauchskosten, abrechenbare Beträge oder den Fertigstellungsgrad. Stimmen Sie die Methode vor dem periodischen Lauf ab."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projektabrechnung",
+                    "process": "projects-invoice"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "WIP-Methode und Aufgaben prüfen",
+      "description": "Kontrollieren Sie die WIP-Methode auf der Projektkarte und welche Aufgaben in die Berechnung einfließen.",
+      "actor": "Projektcontrolling",
+      "bcPage": "Projektkarte / Projektaufgaben",
+      "effects": [
+        {
+          "text": "Bewertungslogik und Umfang sind festgelegt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Projektmethode bestimmt die Berechnungslogik. Aufgaben können den Umfang der Bewertung ändern.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie WIP-Methode und Projektbuchungsgruppe auf der Projektkarte."
+                  },
+                  {
+                    "text": "Vergleichen Sie die WIP-Behandlung der Aufgaben und deren Planwerte mit Verbrauch und Fakturierung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Eine Aufgabe trägt unerwartet nichts zur Bewertung bei",
+                    "cause": "Die Aufgabe ist von WIP ausgeschlossen oder Planwerte fehlen.",
+                    "solution": "Prüfen Sie die WIP-Einstellung der Aufgabe und die Planungszeilen.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "WIP berechnen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "WIP berechnen",
+      "description": "Grenzen Sie das Projekt und den Buchungsstichtag ein und starten Sie die Berechnung.",
+      "actor": "Projektcontrolling",
+      "bcPage": "Projekt – WIP berechnen",
+      "effects": [
+        {
+          "text": "Berechnete WIP-Posten stehen zur Kontrolle zur Verfügung."
+        }
+      ],
+      "knowledge": {
+        "lead": "Berechnen erzeugt WIP-Posten zur Kontrolle. Sachposten entstehen beim gesonderten Buchen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Führen Sie Projekt – WIP berechnen mit Buchungsdatum, Belegnummer und Projektfilter aus."
+                  },
+                  {
+                    "text": "Öffnen Sie die berechneten Posten und vergleichen Sie den Zeitraum mit dem fachlichen Abschlussstichtag."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Berechnete WIP-Posten stehen zur Prüfung bereit. Die Hauptbuchwerte ändern sich erst nach Projekt – WIP in Sachposten buchen."
+              }
+            ]
+          },
+          {
+            "id": "sequence",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "diagram",
+                "title": "Projektbewertung vom Projektposten zum Hauptbuch",
+                "variant": "chain",
+                "nodes": [
+                  {
+                    "id": "usage",
+                    "label": "Verbrauch und Fakturierung",
+                    "kind": "ledger"
+                  },
+                  {
+                    "id": "calc",
+                    "label": "WIP berechnen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "review",
+                    "label": "Im Cockpit prüfen",
+                    "kind": "step"
+                  },
+                  {
+                    "id": "post",
+                    "label": "WIP in Sachposten buchen",
+                    "kind": "posting"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "usage",
+                    "to": "calc"
+                  },
+                  {
+                    "from": "calc",
+                    "to": "review"
+                  },
+                  {
+                    "from": "review",
+                    "to": "post"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Warnungen und Beträge prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Warnungen und Beträge prüfen",
+      "description": "Klären Sie Warnungen, beispielsweise fehlende Planwerte bei einer Methode mit Fertigstellungsgrad.",
+      "actor": "Projektcontrolling",
+      "bcPage": "Projekt-WIP-Cockpit",
+      "effects": [
+        {
+          "text": "Die Bewertungsdifferenz ist fachlich erklärt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Das WIP-Cockpit zeigt Warnungen und die Unterschiede zwischen berechneten und gebuchten Werten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Warnungen im Projekt-WIP-Cockpit und prüfen Sie die betroffene Aufgabe."
+                  },
+                  {
+                    "text": "Korrigieren Sie die Ursache und berechnen Sie WIP erneut. Vergleichen Sie die Beträge mit der letzten Buchung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Bewertung zeigt eine unerwartet hohe Abweichung",
+                    "cause": "Verbrauch, Fakturierung oder Projektbudget haben sich verändert.",
+                    "solution": "Vergleichen Sie die Projektposten und Planwerte und prüfen Sie die zur Methode passende Berechnung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "WIP in der FiBu buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "WIP in der FiBu buchen",
+      "description": "Buchen Sie die geprüften WIP-Werte.",
+      "actor": "Projektcontrolling",
+      "bcPage": "Projekt – WIP in Sachposten buchen",
+      "effects": [
+        {
+          "text": "Die Projektbewertung ist im Hauptbuch berücksichtigt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die gebuchten WIP-Sachposten berücksichtigen die periodengerechte Bewertung nach Projektbuchungsgruppe.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Starten Sie Projekt – WIP in Sachposten buchen für den geprüften Stichtag und Projektumfang."
+                  },
+                  {
+                    "text": "Prüfen Sie die gebuchten WIP-Sachposten gegen Cockpit und zuvor berechnete Beträge."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Bei späteren Verbrauchs- oder Rechnungsbuchungen prüfen Sie den Stichtag, berechnen WIP erneut und buchen das geprüfte Ergebnis."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Projektbewertung ist im Hauptbuch berücksichtigt.",
+      "actor": "Projektcontrolling",
+      "knowledge": {
+        "lead": "Der Abschluss umfasst sowohl den Bewertungsbetrag als auch dessen Buchung ins Hauptbuch.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Keine ungeklärten WIP-Warnungen",
+                  "Berechnete und gebuchte Werte sind abgestimmt",
+                  "Buchungsdatum und Projektumfang entsprechen der Periode"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Setzen Sie beim Projektabschluss den Status auf abgeschlossen und führen Sie WIP-Berechnung und Buchung für die Abschlusswerte erneut aus."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Projektabrechnung",
+                    "process": "projects-invoice"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Monitor project progress and performance",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
+          },
+          {
+            "title": "WIP methods for calculating and recording project progress",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

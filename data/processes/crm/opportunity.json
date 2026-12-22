@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "crm-opportunity",
@@ -296,6 +296,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktualisieren Sie Verkaufsphase, voraussichtlichen Wert und Abschlussdatum, wenn sich die Einschätzung ändert. Prüfen Sie bei einer neuen Phase die im Verkaufszyklus erforderlichen Schritte."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

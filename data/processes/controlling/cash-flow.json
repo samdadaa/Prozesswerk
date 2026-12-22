@@ -1,0 +1,413 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "controlling-cash-flow",
+  "version": "1.0.0",
+  "title": "Liquiditätsvorschau aktualisieren",
+  "summary": "Die Cashflow-Posten aktualisieren die Vorschau ohne Hauptbuchbuchung.",
+  "module": "controlling",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Cashflow-Kontenplan, Cashflow-Einrichtung und eine Vorschau sind vorhanden.",
+      "actor": "Controlling",
+      "prerequisites": [
+        "Cashflow-Kontenplan, Cashflow-Einrichtung und eine Vorschau sind vorhanden."
+      ],
+      "knowledge": {
+        "lead": "Die Liquiditätsvorschau betrachtet erwartete Ein- und Auszahlungen nach Termin.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Cashflow-Kontenplan und Einrichtung vorhanden",
+                  "Passende Vorschau angelegt",
+                  "Relevante Datenquellen für den Zeitraum festgelegt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nutzen Sie die Vorschau für erwartete Zahlungen. Für gebuchte Erlöse und Aufwendungen dient der Finanzbericht."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Finanzbericht erstellen",
+                    "process": "controlling-financial-report"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyze cash flows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow"
+          },
+          {
+            "title": "Setting up cash flow analysis",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses"
+          },
+          {
+            "title": "Cash Flow Overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Datenquellen festlegen",
+      "description": "Prüfen Sie die Zuordnung der Cashflow-Konten für Forderungen, Verbindlichkeiten und die weiteren benötigten Datenquellen.",
+      "actor": "Controlling",
+      "bcPage": "Cashflow-Einrichtung",
+      "effects": [
+        {
+          "text": "Die Herkunft der erwarteten Zu- und Abflüsse ist festgelegt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Cashflow-Konten ordnen die erwarteten Zahlungsströme ihren fachlichen Quellen zu.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Cashflow-Einrichtung und vergleichen Sie die Zuordnung für Forderungen und Verbindlichkeiten."
+                  },
+                  {
+                    "text": "Prüfen Sie weitere benötigte Quellen wie offene Aufträge oder geplante Anlagenzahlungen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Eine Datenquelle fehlt in der Vorschau",
+                    "cause": "Das passende Cashflow-Konto ist nicht zugeordnet oder die Quelle wurde nicht gewählt.",
+                    "solution": "Prüfen Sie Kontenzuordnung und die Optionen für den Vorschlagslauf.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vorschlagszeilen erzeugen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyze cash flows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow"
+          },
+          {
+            "title": "Setting up cash flow analysis",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses"
+          },
+          {
+            "title": "Cash Flow Overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Vorschlagszeilen erzeugen",
+      "description": "Lassen Sie Zeilen für die passende Vorschau und die gewählten Quellen vorschlagen.",
+      "actor": "Controlling",
+      "bcPage": "Cashflow-Arbeitsblatt",
+      "effects": [
+        {
+          "text": "Die Vorschlagszeilen bilden den erwarteten Zahlungsstrom ab."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Vorschlagslauf macht voraussichtliche Zahlungstermine und Beträge vor der Registrierung sichtbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie das Cashflow-Arbeitsblatt aus der Vorschau und lassen Sie Zeilen für die relevanten Quellen vorschlagen."
+                  },
+                  {
+                    "text": "Prüfen Sie Fälligkeiten und ergänzen Sie erforderliche manuell geplante Zahlungen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine fällige Forderung über 8.000 € und eine fällige Verbindlichkeit über 5.000 € ergeben in derselben Woche vereinfacht einen positiven Nettozufluss von 3.000 €."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vorschau registrieren und auswerten",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyze cash flows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow"
+          },
+          {
+            "title": "Setting up cash flow analysis",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses"
+          },
+          {
+            "title": "Cash Flow Overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vorschau registrieren und auswerten",
+      "description": "Registrieren Sie die geprüften Zeilen aus dem Arbeitsblatt.",
+      "actor": "Controlling",
+      "bcPage": "Cashflow-Vorschau",
+      "effects": [
+        {
+          "text": "Die Cashflow-Posten aktualisieren die Vorschau ohne Hauptbuchbuchung."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Registrierung übernimmt die geprüften Zeilen in die Cashflow-Posten der Vorschau.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Registrieren Sie die geprüften Arbeitsblattzeilen und öffnen Sie die Vorschau in der geeigneten Zeitansicht."
+                  },
+                  {
+                    "text": "Verfolgen Sie auffällige Werte bis zum zugrunde liegenden Cashflow-Posten und seiner Quelle."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Registrierung verändert Cashflow-Posten. Sie erzeugt keine erneute Debitoren-, Kreditoren- oder Hauptbuchbuchung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyze cash flows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow"
+          },
+          {
+            "title": "Setting up cash flow analysis",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses"
+          },
+          {
+            "title": "Cash Flow Overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Cashflow-Posten aktualisieren die Vorschau ohne Hauptbuchbuchung.",
+      "actor": "Controlling",
+      "knowledge": {
+        "lead": "Die Vorschau lässt sich anhand von Zahlungszeitpunkten und Datenquellen erklären.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Fälligkeiten entsprechen dem betrachteten Zeitraum",
+                  "Wesentliche Zu- und Abflüsse sind einzelnen Quellen zuzuordnen",
+                  "Bei Auffälligkeiten ist der zugrunde liegende Posten geprüft"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Aktualisieren Sie die Vorschau erneut, wenn größere Zahlungstermine oder der Bestand offener Aufträge sich ändern."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Finanzbericht erstellen",
+                    "process": "controlling-financial-report"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Analyze cash flows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow"
+          },
+          {
+            "title": "Setting up cash flow analysis",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses"
+          },
+          {
+            "title": "Cash Flow Overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

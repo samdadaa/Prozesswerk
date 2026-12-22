@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "sales-direct-invoice",
@@ -486,6 +486,26 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei einer unbezahlten, direkt erfassten Rechnung kann die Aktion Korrigieren einen Ersatzbeleg erstellen. Bei Teilzahlung ist eine separate Gutschrift mit Ausgleich erforderlich."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Gebuchte Verkaufsrechnung korrigieren",
+                    "process": "sales-invoice-correction"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "corrections",
             "kind": "corrections",
             "blocks": [
@@ -561,6 +581,10 @@
           {
             "title": "Buchungsgruppen",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+          },
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
           }
         ]
       }

@@ -1,0 +1,378 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-stockkeeping-unit",
+  "version": "1.0.0",
+  "title": "Artikel je Lagerort und Variante planen",
+  "summary": "Beschaffungsart und Planungsmenge sind nachvollziehbar.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Artikel, Lagerorte und gegebenenfalls Varianten sind vorhanden.",
+      "actor": "Disposition",
+      "prerequisites": [
+        "Artikel, Lagerorte und gegebenenfalls Varianten sind vorhanden."
+      ],
+      "knowledge": {
+        "lead": "Lagerhaltungsdaten erlauben eigene Beschaffungsparameter je Artikel, Lagerort und Variante.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikel und betroffene Lagerorte vorhanden",
+                  "Varianten sind im Artikel gepflegt, falls erforderlich",
+                  "Beschaffungsweg je Zielort steht fest"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Dasselbe Sortiment kann im Hauptlager eingekauft und in einem Außenlager per Umlagerung nachgefüllt werden."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to set up stockkeeping units",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Lagerhaltungsdaten anlegen",
+      "description": "Rufen Sie Lagerhaltungsdaten erstellen auf und grenzen Sie Lagerorte und gegebenenfalls Varianten ein.",
+      "actor": "Disposition",
+      "bcPage": "Artikelkarte",
+      "effects": [
+        {
+          "text": "Für die gewählten Kombinationen liegen eigene Datensätze vor."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Kombination aus Artikel, Lagerort und Variante identifiziert den Lagerhaltungsdatensatz.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie auf der Artikelkarte die Aktion zum Erstellen von Lagerhaltungsdaten."
+                  },
+                  {
+                    "text": "Grenzen Sie die Lagerorte und gegebenenfalls Varianten ein und prüfen Sie die erzeugten Datensätze."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Planung verwendet weiterhin Artikelwerte",
+                    "cause": "Für den Lagerort oder die Variante der Bedarfszeile fehlt der passende Datensatz.",
+                    "solution": "Vergleichen Sie die Schlüssel und ergänzen Sie die fehlende Kombination.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Beschaffungsweg hinterlegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to set up stockkeeping units",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Beschaffungsweg hinterlegen",
+      "description": "Pflegen Sie für den Zielort das passende Beschaffungssystem.",
+      "actor": "Disposition",
+      "bcPage": "Lagerhaltungsdatenkarte",
+      "effects": [
+        {
+          "text": "Die Beschaffung am Zielort wird separat gesteuert."
+        }
+      ],
+      "knowledge": {
+        "lead": "Das Beschaffungssystem steuert, welchen Beleg die Planung für den Zielort vorschlagen kann.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Hinterlegen Sie bei externer Beschaffung Einkauf."
+                  },
+                  {
+                    "text": "Wählen Sie bei interner Beschaffung Umlagerung und prüfen Sie den Quelllagerort sowie die Umlagerungsverbindung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Einkauf deckt den Bedarf über einen Lieferanten. Umlagerung setzt voraus, dass der Bestand oder die Versorgung am Quelllagerort bereitsteht."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Parameter und Vorschlag prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to set up stockkeeping units",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Parameter und Vorschlag prüfen",
+      "description": "Erzeugen Sie einen Testbedarf mit genau dem Lagerort und der Variante.",
+      "actor": "Disposition",
+      "bcPage": "Planungsarbeitsblatt",
+      "effects": [
+        {
+          "text": "Beschaffungsart und Planungsmenge sind nachvollziehbar."
+        }
+      ],
+      "knowledge": {
+        "lead": "Ein Planungstest zeigt die Wirkung der tatsächlich verwendeten Parameter.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erzeugen Sie einen Bedarf am Zielort und führen Sie die Planung für den Artikel aus."
+                  },
+                  {
+                    "text": "Prüfen Sie Beschaffungsart, vorgeschlagene Menge und Termin, bevor Sie den Vorschlag ausführen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Bei unerwarteten Vorschlägen kontrollieren Sie zuerst Lagerort und Variante der Bedarfszeile und dann die lagerortbezogenen Parameter."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to set up stockkeeping units",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Beschaffungsart und Planungsmenge sind nachvollziehbar.",
+      "actor": "Disposition",
+      "knowledge": {
+        "lead": "Die Lagerhaltungsdaten sind bestätigt, wenn der Vorschlag zum Zielort und Beschaffungsweg passt.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Der Bedarf trägt Lagerort und Variante wie vorgesehen",
+                  "Der Beschaffungsweg entspricht dem Datensatz",
+                  "Menge und Termine sind erklärbar"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn Mengen oder Termine abweichen, prüfen Sie das Wiederbeschaffungsverfahren und die Laufzeiten."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  },
+                  {
+                    "label": "Wiederbeschaffungsverfahren prüfen",
+                    "process": "planning-reorder-policy"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to set up stockkeeping units",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

@@ -3,6 +3,25 @@
 ## Aktueller Status
 Phase 2 abgeschlossen am 18.12.2026. PW-008 bis PW-016 sind geprüft. [Prüfprotokoll mit Screenshots](PHASE-2.md) und [Entscheidungen](decisions/0002-phase-2.md). Als Nächstes folgt PW-017 bei Claude. Phase 3 ist offen.
 
+## PW-021 – Wissensartikel der neuen Abläufe vertieft (GPT, 2026-12-22)
+
+- Alle 118 Artikel der 22 neuen Abläufe unter `data/processes/` wurden ausgebaut. Einstiege enthalten fachlichen Kontext und Voraussetzungen, Arbeitsschritte konkrete Aktionen mit Fehlerbildern, Korrekturen oder Buchungsfolgen und Abschlüsse Prüflisten.
+- Ergänzt wurden unter anderem Entscheidungsdiagramme zur Rechnungskorrektur, Belegketten für Inventur und Projekt-WIP und ausgeglichene Soll-/Haben-Beispiele für Anzahlung, Zahlung und Fremdwährungsregulierung.
+- Weitere Dateien sind `data/sources.json`, `scripts/verify-dev.mjs`, `README.md`, `TODO.md`, `docs/KNOWLEDGE.md` und `docs/PROCESS-COVERAGE.md`. Datenvertrag v1 und Prozessgraphen bleiben gültig. Eine Migration ist nicht erforderlich.
+- Die 36 in den vertieften Artikeln verlinkten Microsoft-Learn-Seiten lieferten HTTP 200. Beim Start mit `npm start` sind die Inhalte über **Wissen** am jeweiligen Schritt erreichbar. `npm run build` aktualisiert die Zielartefakte.
+- Qualitätssicherung: `npm run check` bestanden mit 157 Vitest-Tests, allen drei Web-Builds und Chrome. Geprüft wurden das Entscheidungsdiagramm, das Soll-/Haben-Beispiel, die Quellen im Wissensbereich und das Layout aller 74 Prozesse bei 390 und 1366 px.
+- Die BC-Sandbox-Prüfung sowie die vollständige redaktionelle Einzelprüfung älterer Artikel bleiben offen.
+
+## PW-020 – Fachliche Erweiterung des Prozesskatalogs (GPT, 2026-12-22)
+
+- 22 neue Abläufe in allen 16 Modulen und je eine gezielte Praxisprüfung in 52 bestehenden Workflows. Der Katalog umfasst 74 Prozesse, 447 Schritte mit Wissensartikeln, 380 Kanten und 15 Szenarien. Die [Abdeckung je Modul](PROCESS-COVERAGE.md) enthält Links zu den neuen Definitionen und offene Vertiefungen.
+- Geändert wurden `data/processes/`, `data/catalog/catalog.json`, `data/sources.json`, `data/INTEGRATION.md`, `docs/PROCESS-COVERAGE.md`, `README.md`, `TODO.md` und `scripts/verify-dev.mjs`.
+- Prozessvertrag v1, bestehende Prozess- und Szenario-IDs sowie Host-Schnittstellen bleiben gültig. Die relativen JSON-Schema-Verweise zeigen aus den Modulverzeichnissen auf `data/schema`. Eine Datenmigration ist nicht erforderlich.
+- Ausschließlich Microsoft Learn für Business Central verwendet. Alle 149 verlinkten Zielseiten antworteten zum Prüfzeitpunkt mit HTTP 200. Der Abgleich betrifft die neuen Abläufe und die ergänzten Praxisprüfungen. Ältere Wissensabschnitte wurden nicht vollständig neu redigiert.
+- Start mit `npm start`, Datenprüfung mit `npm run validate:data`, alle Zielartefakte mit `npm run build`, vollständige Prüfung mit `npm run check`.
+- Qualitätssicherung: `npm run check` vollständig bestanden. 157 Vitest-Tests, Schema- und Laufzeitprüfung für alle 74 Definitionen, Builds für Pages, Offline und BC, Artefaktprüfung mit BC-Mock und Chrome-Layoutprüfung bei 390 und 1366 px. Der Browser-Test prüft beide neuen Rechnungskorrektur-Szenarien und den Verweis zur Verkaufsretoure.
+- PW-017 (Claude), PW-018 (GPT) und PW-019 (Claude) bleiben separat offen. AL-Kompilierung und echte BC-Sandbox wurden nicht durchgeführt.
+
 ## UI-/Interaktions-Optimierung (Claude, auf ausdrückliche Benutzeranweisung, 2026-12-20)
 Konzept, Illustrationen, Prozessdaten und Datenvertrag unverändert; keine Migration nötig.
 - **Auswahl ≠ Fortschritt**: `workspace.ts` führt `played` (nur sequenziell verlassene Schritte: Abspielen/Weiter/Zweigwahl) getrennt vom ausgewählten Schritt (`wf.view.currentNode`). Direktes Anklicken (`select()`) pausiert, springt sofort (`goToNode`) und markiert nichts als abgespielt; Zurück entfernt, Reset leert; Ende erreicht markiert den letzten Schritt. Abspielen läuft ab dem gewählten Schritt weiter.

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "assembly-to-stock",
@@ -416,6 +416,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei einer Teilmontage prüfen Sie die zu montierende Menge und die tatsächlich verbrauchten Mengen vor dem Buchen. Vergleichen Sie danach Montagezugang und Komponentenabgänge."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Gebuchte Lagermontage rückgängig machen",
+                    "process": "assembly-undo-posting"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

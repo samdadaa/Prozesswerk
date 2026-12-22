@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "fixed-assets-depreciation",
@@ -324,6 +324,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Grenzen Sie den Lauf auf das vorgesehene AfA-Buch und den Stichtag ein. Kontrollieren Sie die erzeugten Abschreibungszeilen und die letzte Abschreibungsbuchung vor dem Buchen."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

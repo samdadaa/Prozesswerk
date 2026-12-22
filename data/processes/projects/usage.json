@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "projects-usage",
@@ -501,6 +501,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie Projektnummer, Aufgabennummer und Verbrauchsart im Projektbuchblatt. Vergleichen Sie nach der Buchung die entstandenen Projektposten mit der genehmigten Zeit oder Artikelmenge."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

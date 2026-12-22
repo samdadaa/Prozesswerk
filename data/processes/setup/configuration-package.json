@@ -1,0 +1,463 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-configuration-package",
+  "version": "1.0.0",
+  "title": "Stammdaten per Konfigurationspaket übernehmen",
+  "summary": "Die Zieltabellen enthalten die übernommenen Datensätze.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Zielmandant, Tabellenumfang und Abhängigkeiten sind festgelegt.",
+      "actor": "Implementierung",
+      "prerequisites": [
+        "Zielmandant, Tabellenumfang und Abhängigkeiten sind festgelegt."
+      ],
+      "knowledge": {
+        "lead": "Konfigurationspakete übernehmen tabellarische Stammdaten in einen vorbereiteten Mandanten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zielmandant und Paket identifiziert",
+                  "Datenverantwortliche haben Feldumfang und Codes abgeglichen",
+                  "Berechtigungen zum Anwenden der betroffenen Tabellen vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein Paket eignet sich für strukturierte Stammdaten. Für eine laufende Buchung verwenden Sie den vorgesehenen Beleg oder das Buchblatt."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mandant einrichten",
+                    "process": "setup-company"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Tabellen auswählen",
+      "description": "Nehmen Sie nur die erforderlichen Tabellen und Felder in das Paket auf.",
+      "actor": "Implementierung",
+      "bcPage": "Konfigurationspakete",
+      "effects": [
+        {
+          "text": "Der Importumfang ist festgelegt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Ein Paket definiert, welche Tabellen und Felder Excel abbildet.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Fügen Sie beispielsweise zuerst Zahlungsbedingungen und danach Debitoren als Tabellen hinzu."
+                  },
+                  {
+                    "text": "Prüfen Sie unter Felder, welche Spalten enthalten sind und wo Feldvalidierung benötigt wird."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Unbekannter Code beim Anwenden",
+                    "cause": "Der referenzierte Stammdatensatz fehlt im Ziel.",
+                    "solution": "Legen Sie die Referenzdaten vor den davon abhängigen Datensätzen an.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Excel-Vorlage befüllen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Excel-Vorlage befüllen",
+      "description": "Exportieren Sie die Vorlage aus dem Zielpaket.",
+      "actor": "Implementierung",
+      "bcPage": "Konfigurationspakete",
+      "effects": [
+        {
+          "text": "Die Quelldaten liegen im Format des Pakets vor."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Excel-Datei transportiert Daten in der vom Paket erwarteten Tabellenstruktur.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Exportieren Sie Excel aus dem konkreten Paket des Zielmandanten."
+                  },
+                  {
+                    "text": "Füllen Sie die vorhandenen Spalten und kontrollieren Sie führende Nullen bei Schlüsseln wie Debitorennummern."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Bei einer fehlenden Spalte ergänzen Sie das Feld zuerst im Paket und exportieren Sie eine neue Vorlage."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Importfehler bereinigen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Importfehler bereinigen",
+      "description": "Importieren und validieren Sie die Paketdaten.",
+      "actor": "Implementierung",
+      "bcPage": "Konfigurationspakete",
+      "effects": [
+        {
+          "text": "Die Daten bleiben bis zur Anwendung im Paket."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Paketprüfung macht Fehler vor der Übernahme in die Stammtabelle sichtbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Importieren Sie die Datei in das Paket und wählen Sie die Validierung der Paketdaten."
+                  },
+                  {
+                    "text": "Öffnen Sie die fehlerhaften Paketdatensätze und prüfen Sie Feld, Wert und betroffene Referenz."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Ein Datensatz lässt sich nicht prüfen",
+                    "cause": "Schlüssel, Datenformat oder referenzierter Code passt nicht zur Tabelle.",
+                    "solution": "Korrigieren Sie die Daten im Paket oder in der Vorlage und validieren Sie erneut.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Paket anwenden und prüfen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Paket anwenden und prüfen",
+      "description": "Wenden Sie das validierte Paket im vorgesehenen Mandanten an.",
+      "actor": "Implementierung",
+      "bcPage": "Konfigurationspakete",
+      "effects": [
+        {
+          "text": "Die Zieltabellen enthalten die übernommenen Datensätze."
+        }
+      ],
+      "knowledge": {
+        "lead": "Erst das Anwenden schreibt die Paketdaten in die Zieltabelle.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Kontrollieren Sie vor dem Anwenden den aktiven Mandanten und den Umfang der Paketdaten."
+                  },
+                  {
+                    "text": "Prüfen Sie danach das Verarbeitungsresultat sowie Stichproben auf den Zielkarten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Das Anwenden legt Datensätze an oder aktualisiert sie. Die Übernahme eines Debitorenstamms erzeugt keine Forderung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Zieltabellen enthalten die übernommenen Datensätze.",
+      "actor": "Implementierung",
+      "knowledge": {
+        "lead": "Der Import ist fachlich abgeschlossen, wenn Zielkarten und Referenzen übereinstimmen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Stichproben nach Schlüssel, Name und Pflichtfeldern stimmen",
+                  "Referenzen wie Zahlungsbedingungen sind gültig",
+                  "Fehlerhafte Datensätze wurden nachbearbeitet"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Testen Sie mit einem übernommenen Geschäftspartner die Vorbelegung eines ungebuchten Belegs."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mandant einrichten",
+                    "process": "setup-company"
+                  },
+                  {
+                    "label": "Debitor anlegen",
+                    "process": "master-data-customer"
+                  },
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Import Business Data into Business Central with Excel",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

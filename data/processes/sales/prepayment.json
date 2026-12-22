@@ -1,0 +1,526 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-prepayment",
+  "version": "1.0.0",
+  "title": "Verkaufsanzahlung abrechnen",
+  "summary": "Der Anzahlungsbetrag wird bei der Schlussabrechnung berücksichtigt.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Anzahlungskonten, Nummernserien und Steuereinrichtung sind gepflegt.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "prerequisites": [
+        "Anzahlungskonten, Nummernserien und Steuereinrichtung sind gepflegt."
+      ],
+      "knowledge": {
+        "lead": "Die Anzahlung erzeugt eine eigene Forderung vor der Schlussrechnung.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Anzahlungskonto in der Buchungsmatrix kontrolliert",
+                  "Nummernserien für Anzahlungsrechnung und Anzahlungs-Gutschrift eingerichtet",
+                  "Anzahlung für den Kunden vereinbart"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nutzen Sie eine Anzahlungsrechnung aus dem Auftrag, wenn der Betrag bei der späteren Fakturierung über denselben Auftrag verrechnet werden soll."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Angebot bis Zahlung",
+                    "process": "sales-quote-to-cash"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          },
+          {
+            "title": "Set up prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-prepayments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anzahlung im Auftrag festlegen",
+      "description": "Erfassen Sie den Anzahlungsprozentsatz und kontrollieren Sie den Betrag der einzelnen Zeilen.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "bcPage": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Der Auftrag enthält die Anzahlungsbasis."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Prozentsatz im Auftrag wirkt auf die Anzahlungsbasis der Zeilen. Entscheidend sind die Beträge der einzelnen Zeilen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie den vorgeschlagenen Prozentsatz im Auftragskopf und die Anzahlungswerte der Zeilen."
+                  },
+                  {
+                    "text": "Berücksichtigen Sie gezielt Ausnahmen, beispielsweise eine Zeile ohne Anzahlungsverpflichtung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "1.000 € netto bei 30 % ergeben 300 € Anzahlungsbasis. Die Steuer hängt von der Buchungseinrichtung ab."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anzahlungsrechnung buchen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Anzahlungsrechnung buchen",
+      "description": "Wählen Sie Anzahlungsrechnung buchen.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "bcPage": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Ein eigener gebuchter Anzahlungsbeleg und ein Debitorenposten entstehen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Anzahlungsrechnung ist eine eigenständige Buchung vor der Lieferung.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie im Auftrag die Aktion zum Buchen der Anzahlungsrechnung."
+                  },
+                  {
+                    "text": "Kontrollieren Sie im gebuchten Beleg die Anzahlungsbasis und Steuer und prüfen Sie danach den offenen Debitorenposten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Es entsteht eine Forderung aus der Anzahlung. Die Ware wird erst bei der späteren Lieferbuchung ausgebucht."
+              }
+            ]
+          },
+          {
+            "id": "ledger-example",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Vereinfachte Anzahlungsrechnung über 300 €",
+                "condition": "Beispiel ohne Steuer. Die Konten folgen der Buchungseinrichtung.",
+                "lines": [
+                  {
+                    "account": "Forderungen",
+                    "debit": "300 €"
+                  },
+                  {
+                    "account": "Erhaltene Anzahlungen",
+                    "credit": "300 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zahlung anwenden",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Zahlung anwenden",
+      "description": "Buchen Sie den Bankeingang gegen die offene Anzahlungsrechnung.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "bcPage": "Zahlungseingangs-Buchblatt",
+      "effects": [
+        {
+          "text": "Der Anzahlungsbetrag ist bei vollständiger Zahlung ausgeglichen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Zahlungsausgleich ordnet den Bankeingang der offenen Anzahlungsrechnung zu.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie im Zahlungseingangs-Buchblatt Debitor und Anzahlungsrechnung als Ausgleichsziel."
+                  },
+                  {
+                    "text": "Buchen Sie die Zahlung und prüfen Sie den Restbetrag der Anzahlungsrechnung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Auftrag bleibt in Erwartung der Vorauszahlung",
+                    "cause": "Der Bankeingang ist nicht oder nur teilweise der Anzahlungsrechnung zugeordnet.",
+                    "solution": "Prüfen Sie den Debitorenposten und ergänzen oder korrigieren Sie den Zahlungsausgleich.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ledger-example",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Zahlung der Anzahlungsrechnung über 300 €",
+                "condition": "Vollständiger Ausgleich ohne Gebühren, Skonto oder Währungsdifferenz.",
+                "lines": [
+                  {
+                    "account": "Bank",
+                    "debit": "300 €"
+                  },
+                  {
+                    "account": "Forderungen",
+                    "credit": "300 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Schlussrechnung buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Schlussrechnung buchen",
+      "description": "Fakturieren Sie den Auftrag nach der Lieferung.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "bcPage": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Der Anzahlungsbetrag wird bei der Schlussabrechnung berücksichtigt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei der Schlussrechnung wird die gebuchte Anzahlung auf den fakturierten Auftrag angerechnet.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Übernehmen Sie die liefer- und fakturierbare Menge aus dem Auftrag."
+                  },
+                  {
+                    "text": "Prüfen Sie auf der Schlussrechnung den Anzahlungsabzug und stimmen Sie den Restbetrag mit dem Auftrag ab."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Bei fehlerhafter Anzahlungsrechnung verwenden Sie die Anzahlungs-Gutschrift aus demselben Auftrag. Prüfen Sie vorhandene Zahlungsausgleiche und erfassen Sie bei Bedarf eine neue Anzahlungsrechnung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          },
+          {
+            "title": "Correct prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-correct-prepayments"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Der Anzahlungsbetrag wird bei der Schlussabrechnung berücksichtigt.",
+      "actor": "Verkauf und Debitorenbuchhaltung",
+      "knowledge": {
+        "lead": "Die Belegkette zeigt getrennt, was vorausbezahlt und was am Ende noch geschuldet wurde.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Zahlung wurde der Anzahlungsrechnung zugeordnet",
+                  "Gebuchte Schlussrechnung enthält den erwarteten Anzahlungsabzug",
+                  "Offener Debitorenbetrag entspricht dem verbleibenden Anspruch"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei vollständiger Lieferung, 1.000 € netto und 300 € gebuchter Anzahlung bleiben vereinfacht 700 € netto vor Steuer und weiteren Zahlungen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Angebot bis Zahlung",
+                    "process": "sales-quote-to-cash"
+                  },
+                  {
+                    "label": "Zahlungseingang und OP-Ausgleich",
+                    "process": "finance-customer-payment"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Create prepayment invoices",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices"
+          },
+          {
+            "title": "Set up and invoicing sales prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

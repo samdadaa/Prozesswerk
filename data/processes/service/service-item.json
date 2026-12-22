@@ -1,0 +1,378 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "service-service-item",
+  "version": "1.0.0",
+  "title": "Serviceartikel aus verkaufter Ausrüstung anlegen",
+  "summary": "Der Serviceartikel steht für spätere Aufträge und Verträge zur Verfügung.",
+  "module": "service",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Premium-Serviceverwaltung. Ausrüstung und Serviceartikelgruppe sind eingerichtet.",
+      "actor": "Service und Verkauf",
+      "prerequisites": [
+        "Premium-Serviceverwaltung. Ausrüstung und Serviceartikelgruppe sind eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Ein Serviceartikel beschreibt ein betreutes Kundengerät mit eigener Historie.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Premium-Serviceverwaltung und Serviceartikelnummern eingerichtet",
+                  "Artikel und Serviceartikelgruppe vorhanden",
+                  "Seriennummernverfolgung eingerichtet, wenn benötigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die automatische Erzeugung eignet sich für neue Verkaufslieferungen. Für schon beim Kunden vorhandene Geräte kann der Serviceartikel manuell oder im Servicebeleg entstehen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceauftrag",
+                    "process": "service-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to Create Service Items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Erzeugung konfigurieren",
+      "description": "Aktivieren Sie in der Serviceartikelgruppe die automatische Erstellung und ordnen Sie die Gruppe auf der Artikelkarte zu.",
+      "actor": "Service und Verkauf",
+      "bcPage": "Serviceartikelgruppen",
+      "effects": [
+        {
+          "text": "Die verkaufte Ausrüstung ist für die automatische Erzeugung vorbereitet."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Serviceartikelgruppe entscheidet, ob BC aus der Verkaufslieferung einen Serviceartikel anlegt.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Aktivieren Sie in der Serviceartikelgruppe die Option Serviceartikel erstellen."
+                  },
+                  {
+                    "text": "Ordnen Sie die Gruppe auf der zu verkaufenden Artikelkarte zu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Nach der Lieferung wurde kein Serviceartikel erzeugt",
+                    "cause": "Die Serviceartikelgruppe oder die Option zur automatischen Erzeugung fehlt.",
+                    "solution": "Prüfen Sie Gruppenzuordnung und Einstellung vor einer Testlieferung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Seriennummer und Lieferung buchen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to Create Service Items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Seriennummer und Lieferung buchen",
+      "description": "Ordnen Sie bei verfolgter Ausrüstung die tatsächlich ausgelieferte Seriennummer zu und buchen Sie die Lieferung aus dem Auftrag.",
+      "actor": "Service und Verkauf",
+      "bcPage": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "BC kann aus der Lieferung den Serviceartikel mit Kundenbezug erzeugen."
+        }
+      ],
+      "knowledge": {
+        "lead": "Bei der Lieferbuchung wird das Kundengerät registriert und eine vorhandene Seriennummer übernommen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie bei verfolgter Ware die Artikelverfolgungszeilen und wählen Sie die tatsächlich ausgelieferte Seriennummer."
+                  },
+                  {
+                    "text": "Buchen Sie Liefern oder Liefern und Fakturieren und suchen Sie danach den erzeugten Serviceartikel."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Verkaufsbeleg erzeugt den Artikelabgang und bei entsprechender Gruppe einen neuen Serviceartikel. Eine Forderung entsteht erst mit der Fakturierung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceartikel prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to Create Service Items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Serviceartikel prüfen",
+      "description": "Prüfen Sie Debitor, Artikel, Seriennummer und Garantieangaben.",
+      "actor": "Service und Verkauf",
+      "bcPage": "Serviceartikel",
+      "effects": [
+        {
+          "text": "Der Serviceartikel steht für spätere Aufträge und Verträge zur Verfügung."
+        }
+      ],
+      "knowledge": {
+        "lead": "Eine Prüfung am erzeugten Serviceartikel schützt vor der Zuordnung späterer Arbeiten zum falschen Gerät.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Serviceartikelkarte und vergleichen Sie Kunde, Artikel und Seriennummer mit der Lieferung."
+                  },
+                  {
+                    "text": "Prüfen Sie die Garantieinformationen und deren Beginn anhand des vorgesehenen Servicefalls."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Wenn noch kein Serviceartikel existiert, prüfen Sie die gebuchte Lieferung und Gruppeneinstellung. Für ein bereits ausgeliefertes Gerät kann ein geprüfter manueller Datensatz sinnvoll sein."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to Create Service Items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Der Serviceartikel steht für spätere Aufträge und Verträge zur Verfügung.",
+      "actor": "Service und Verkauf",
+      "knowledge": {
+        "lead": "Das Kundengerät lässt sich künftig in Serviceaufträgen oder Verträgen wiederfinden.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Serviceartikelnummer ist vorhanden",
+                  "Kunde und Seriennummer stimmen mit der Lieferung überein",
+                  "Garantieangaben sind geprüft"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Verwenden Sie den Serviceartikel auf einer Serviceauftragszeile, damit Reparaturen und Wartungen dem passenden Gerät zugeordnet werden."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceauftrag",
+                    "process": "service-order"
+                  },
+                  {
+                    "label": "Servicevertrag",
+                    "process": "service-contract"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to Create Service Items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

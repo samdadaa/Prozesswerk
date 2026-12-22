@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "warehouse-inbound",
@@ -500,6 +500,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie vor der Buchung die tatsächlich empfangene Menge je Quellzeile. Bei Teillieferung bleibt die fehlende Menge im Quellbeleg offen. Die spätere Registrierung betrifft die Einlagerung."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

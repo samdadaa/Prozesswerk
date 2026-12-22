@@ -1,0 +1,372 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "purchase-blanket-order",
+  "version": "1.0.0",
+  "title": "Rahmenbestellung in Teilmengen abrufen",
+  "summary": "Die Bestellung bildet den einzelnen Abruf ab.",
+  "module": "purchase",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Der Lieferant hat eine Rahmenmenge für mehrere Abrufe zugesagt.",
+      "actor": "Einkauf",
+      "prerequisites": [
+        "Der Lieferant hat eine Rahmenmenge für mehrere Abrufe zugesagt."
+      ],
+      "knowledge": {
+        "lead": "Die Rahmenbestellung hält die Vereinbarung fest. Einzelne Einkaufsbestellungen lösen die konkreten Abrufe aus.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Kreditor, Artikel und Konditionen bekannt",
+                  "Vereinbarte Gesamtmenge und erwartete Abrufe liegen vor"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Für mehrere Abrufe aus einer Gesamtvereinbarung eignet sich der Rahmenbeleg. Bei einem einmaligen Bedarf reicht eine einzelne Bestellung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellung bis Zahlung",
+                    "process": "purchase-order-to-payment"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Work with blanket sales orders or purchase orders",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Vereinbarung erfassen",
+      "description": "Erfassen Sie Lieferant, Artikel, vereinbarten Preis und Gesamtmenge.",
+      "actor": "Einkauf",
+      "bcPage": "Rahmenbestellungen",
+      "effects": [
+        {
+          "text": "Die vereinbarten Eckdaten stehen im Rahmenbeleg."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Rahmenzeile bildet die vereinbarte Gesamtmenge ab.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Legen Sie den Rahmen für den Lieferanten an und erfassen Sie Artikel, Menge und Konditionen je Zeile."
+                  },
+                  {
+                    "text": "Trennen Sie Positionen, wenn Abruftermine unabhängig verfolgt werden sollen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein Rahmen über 1.000 Stück bleibt die Mengengrundlage, auch wenn der erste Abruf nur 200 Stück umfasst."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Abrufmenge festlegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Work with blanket sales orders or purchase orders",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Abrufmenge festlegen",
+      "description": "Tragen Sie nur die jetzt benötigte Menge im Mengenfeld für den Empfang ein, beispielsweise 200 Stück.",
+      "actor": "Einkauf",
+      "bcPage": "Rahmenbestellung",
+      "effects": [
+        {
+          "text": "Der nächste Abruf ist vorbereitet."
+        }
+      ],
+      "knowledge": {
+        "lead": "Das Mengenfeld für den Empfang steuert, welche Zeilen in den aktuellen Abruf gelangen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Setzen Sie die Menge für den Empfang je abzurufender Zeile."
+                  },
+                  {
+                    "text": "Leeren Sie nicht benötigte Abrufmengen und prüfen Sie den bereits empfangenen Umfang."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Eine weitere Position erscheint im Abruf",
+                    "cause": "Die Zeile enthält noch eine Menge für den Empfang.",
+                    "solution": "Setzen Sie für den aktuellen Abruf nur die vorgesehenen Zeilen und prüfen Sie die erzeugte Bestellung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellung erstellen und verfolgen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Work with blanket sales orders or purchase orders",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Bestellung erstellen und verfolgen",
+      "description": "Erstellen Sie die Bestellung aus dem Rahmen und prüfen Sie die verknüpften Rahmenzeilen.",
+      "actor": "Einkauf",
+      "bcPage": "Einkaufsbestellungen",
+      "effects": [
+        {
+          "text": "Die Bestellung bildet den einzelnen Abruf ab."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Bestellung bleibt über die Rahmenzeile mit der Vereinbarung verbunden.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erstellen Sie die Bestellung aus dem Rahmen und prüfen Sie deren Rahmenauftrags- und Zeilenbezug."
+                  },
+                  {
+                    "text": "Buchen Sie Empfang und Rechnung über die Bestellung und vergleichen Sie die Fortschrittsfelder im Rahmen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Der Rahmen selbst erzeugt keine Buchung. Mengen und Werte entstehen aus der gebuchten Einkaufsbestellung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Work with blanket sales orders or purchase orders",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Bestellung bildet den einzelnen Abruf ab.",
+      "actor": "Einkauf",
+      "knowledge": {
+        "lead": "Der Rahmen bleibt die Übersicht über Verbrauch und weiteren Abrufbedarf.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Bestellung enthält nur die Abrufmenge",
+                  "Lieferungen und Rechnungen sind auf den zugehörigen Rahmenzeilen nachvollziehbar",
+                  "Verbleibende Menge stimmt mit der Vereinbarung überein"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Erzeugen Sie den nächsten Abruf aus demselben Rahmen und prüfen Sie dabei auch die noch offenen Einzelbestellungen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellung bis Zahlung",
+                    "process": "purchase-order-to-payment"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Work with blanket sales orders or purchase orders",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "controlling-financial-report",
@@ -340,6 +340,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie in der Zeilendefinition, ob die Zeile Sachkonten summiert oder eine Formel über andere Zeilen bildet. Kontrollieren Sie gemeinsam mit der Spaltendefinition Zeitraum und Vorzeichen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Liquiditätsvorschau aktualisieren",
+                    "process": "controlling-cash-flow"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",

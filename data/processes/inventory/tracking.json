@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "inventory-tracking",
@@ -200,6 +200,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie bei der Erfassung im Beleg die nicht zugeordnete Menge der Artikelverfolgungszeilen. Bei Seriennummern muss jede zu buchende Einheit mit ihrer richtigen Seriennummer erfasst sein."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestand für einen Verkaufsauftrag reservieren",
+                    "process": "inventory-reservation"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

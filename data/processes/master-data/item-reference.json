@@ -1,0 +1,378 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "master-data-item-reference",
+  "version": "1.0.0",
+  "title": "Kunden- und Lieferantenartikelnummern hinterlegen",
+  "summary": "Die Belegzeile verwendet den internen Artikel und die Daten der Referenz.",
+  "module": "master-data",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Interne Artikelnummer und externe Referenznummer sind bekannt.",
+      "actor": "Stammdatenpflege",
+      "prerequisites": [
+        "Interne Artikelnummer und externe Referenznummer sind bekannt."
+      ],
+      "knowledge": {
+        "lead": "Eine Artikelreferenz verbindet eine fremde Nummer mit einem internen Artikel.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Interne Artikelnummer bekannt",
+                  "Partnernummer oder Barcode bekannt",
+                  "Benötigte Artikelvariante und Einheit vorhanden"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein Lieferant verwendet die Nummer L-470 für denselben Artikel, den der eigene Betrieb unter 1000 führt."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item references",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Referenztyp pflegen",
+      "description": "Öffnen Sie die Referenzen der Artikelkarte.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikelreferenzen",
+      "effects": [
+        {
+          "text": "Die externe Nummer hat einen eindeutigen fachlichen Bezug."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Referenztyp bestimmt, in welchem Zusammenhang BC die externe Nummer findet.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Artikelreferenzen von der Artikelkarte aus."
+                  },
+                  {
+                    "text": "Wählen Sie für eine Partnernummer den Referenztyp und die Nummer des Debitors oder Kreditors."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine Partnerreferenz gilt für den ausgewählten Geschäftspartner. Ein Barcode kennzeichnet den Artikel zum Erfassen über den Barcode."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Nummer und Einheit hinterlegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item references",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Nummer und Einheit hinterlegen",
+      "description": "Erfassen Sie die Referenznummer und bei Bedarf Variante und Einheit.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Artikelreferenzen",
+      "effects": [
+        {
+          "text": "Der Referenzdatensatz bindet die Partnernummer an den internen Artikel."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Referenz kann neben der Nummer auch Beschreibung, Variante und Einheit für den Beleg liefern.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Hinterlegen Sie die externe Nummer und die für diesen Partner passende Einheit."
+                  },
+                  {
+                    "text": "Wählen Sie bei einer farb- oder größenbezogenen Nummer die zugehörige Variante."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Kartons werden als Stück übernommen",
+                    "cause": "In der Referenz ist die Einheit falsch oder leer.",
+                    "solution": "Pflegen Sie die korrekte Artikeleinheit und prüfen Sie deren Menge pro Einheit.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Belegzeile testen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item references",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Belegzeile testen",
+      "description": "Wählen Sie in der Belegzeile die Artikelreferenznummer.",
+      "actor": "Stammdatenpflege",
+      "bcPage": "Verkaufsauftrag / Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Die Belegzeile verwendet den internen Artikel und die Daten der Referenz."
+        }
+      ],
+      "knowledge": {
+        "lead": "Erst der Testbeleg zeigt, welche Felder aus der Referenz übernommen werden.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erfassen Sie den passenden Geschäftspartner im Belegkopf und wählen Sie in der Zeile die Artikelreferenznummer."
+                  },
+                  {
+                    "text": "Vergleichen Sie Artikelnummer, Beschreibung, Variante und Einheit mit der Vereinbarung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Wird die Referenz nicht angeboten, prüfen Sie den Geschäftspartner im Belegkopf und die Nummer im Referenzdatensatz."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item references",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Belegzeile verwendet den internen Artikel und die Daten der Referenz.",
+      "actor": "Stammdatenpflege",
+      "knowledge": {
+        "lead": "Die externe Nummer ist einsatzbereit, wenn der Testbeleg den richtigen Artikel in der erwarteten Einheit enthält.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Partner oder Barcode wird gefunden",
+                  "Einheit und Variante stimmen",
+                  "Mengenumrechnung ist nachvollziehbar"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Das Speichern der Artikelreferenz und die Auswahl im ungebuchten Testbeleg verändern den Bestand nicht."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Artikel anlegen",
+                    "process": "master-data-item"
+                  },
+                  {
+                    "label": "Auftrag und Teillieferung",
+                    "process": "sales-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Use item references",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

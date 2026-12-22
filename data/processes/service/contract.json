@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "service-contract",
@@ -679,6 +679,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie das Datum der nächsten Rechnung und die Rechnungsperiode vor dem Erstellen der Vertragsrechnungen. Kontrollieren Sie die erzeugten Servicebelege je Vertragsnummer vor der Buchung."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

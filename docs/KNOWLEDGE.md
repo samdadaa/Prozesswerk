@@ -111,6 +111,6 @@ Alles andere (`javascript:`, `http:`, fremde Domains, `user@host`) wird abgelehn
 
 ## Status der Inhalte
 
-Referenzartikel (alle Schritte): `sales-quote-to-cash`, `sales-direct-invoice`, `setup-company`.
-Die übrigen Prozesse zeigen die automatische Kurzinfo. Sie werden nach Abnahme der Referenzen schrittweise ergänzt.
-Die Inhalte beruhen auf den in `data/sources.json` vorhandenen Learn-Verweisen und wurden **nicht live gegen Microsoft Learn abgeglichen**; sie sind vor produktiver Nutzung fachlich zu prüfen.
+Alle 447 Prozessschritte im Katalog haben Wissensartikel. Als ausführliche Referenzen dienen der Angebotsprozess, die direkte Verkaufsrechnung, die Mandanteneinrichtung sowie die 118 in PW-021 vertieften Artikel der 22 neuen Abläufe. Der Einstieg benennt die Voraussetzungen, die Arbeitsschritte beschreiben die BC-Aktionen und der Abschluss nennt prüfbare Ergebnisse. Entscheidungshilfen, Buchungsbeispiele und Korrekturen stehen an den Schritten, an denen sie für den Vorgang relevant sind.
+
+Die 22 neuen Abläufe und die Praxisprüfungen in den 52 älteren Abläufen wurden mit Microsoft Learn für Business Central abgeglichen. Die übrigen Abschnitte älterer Artikel wurden noch nicht vollständig einzeln redigiert. Die Prüfung in einer echten BC-Sandbox steht aus. Die [Abdeckung je Modul](PROCESS-COVERAGE.md) zeigt den Stand.

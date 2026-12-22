@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "purchase-return",
@@ -145,6 +145,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie bei einer Rücksendung den Bezug der Reklamationszeile zum ursprünglichen gebuchten Zugang. So kann der Einstandspreis des zurückgesendeten Bestands bei exakter Kostenumkehr wieder angesetzt werden."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

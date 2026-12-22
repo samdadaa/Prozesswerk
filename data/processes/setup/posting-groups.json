@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "setup-posting-groups",
@@ -237,6 +237,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Testen Sie für einen Handelsartikel die Kombination aus Geschäftsbuchungsgruppe des Partners und Produktbuchungsgruppe des Artikels in der Buchungsmatrix. Das Sammelkonto des Debitors oder Kreditors stammt aus dessen eigener Buchungsgruppe."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

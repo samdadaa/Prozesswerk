@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "controlling-budget",
@@ -299,6 +299,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie beim Übernehmen von Budgetwerten die Datumsperioden und Budgetdimensionen. Vergleichen Sie Soll und Ist mit demselben Konto-, Datums- und Dimensionsfilter."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

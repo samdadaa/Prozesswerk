@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "manufacturing-consumption-output",
@@ -147,7 +147,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -265,7 +265,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -390,7 +390,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -447,6 +447,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie im Istmeldungsbuchblatt, für welchen Arbeitsgang Sie Mengen und Zeiten erfassen. Erst die Istmeldung des letzten Arbeitsgangs erzeugt den Artikelzugang."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",
@@ -512,7 +523,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -664,7 +675,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -782,7 +793,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }
@@ -875,7 +886,7 @@
           },
           {
             "title": "Fertigungsbuchungen korrigieren",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           }
         ]
       }

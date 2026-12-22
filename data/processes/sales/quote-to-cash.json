@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "sales-quote-to-cash",
@@ -197,6 +197,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontrollieren Sie nach der Auftragserstellung die übernommenen Menge, Preise und Gültigkeit. Ein Angebot allein erzeugt keine gebuchte Lieferung und keinen offenen Debitorenposten."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsanzahlung abrechnen",
+                    "process": "sales-prepayment"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "options",

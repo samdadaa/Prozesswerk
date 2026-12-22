@@ -1,0 +1,550 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "sales-invoice-correction",
+  "version": "1.0.0",
+  "title": "Gebuchte Verkaufsrechnung korrigieren",
+  "summary": "Kontrollieren Sie den Korrekturbeleg und den verbleibenden Debitorensaldo.",
+  "module": "sales",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Gebuchte Rechnung, Zahlungsstatus und ursprünglicher Auftrag sind bekannt.",
+      "actor": "Debitorenbuchhaltung",
+      "prerequisites": [
+        "Gebuchte Rechnung, Zahlungsstatus und ursprünglicher Auftrag sind bekannt."
+      ],
+      "knowledge": {
+        "lead": "Der gebuchte Beleg und der Ausgleichsstatus bestimmen den zulässigen Korrekturweg.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Ursprüngliche gebuchte Rechnung identifiziert",
+                  "Teilzahlungen und Ausgleiche geprüft",
+                  "Bei Warenrückgabe Original-Lieferbeleg und zurückkommende Menge bekannt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Stornofunktion am gebuchten Beleg eignet sich im gezeigten Beispiel für eine unbezahlte Direktrechnung ohne separate gebuchte Lieferung. Bereits teilweise oder ganz bezahlte Rechnungen brauchen eine separate Gutschrift."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Direkte Verkaufsrechnung",
+                    "process": "sales-direct-invoice"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "decision",
+      "title": "Ist die Rechnung bereits bezahlt?",
+      "description": "Prüfen Sie, ob der Beleg bereits storniert oder teilweise beziehungsweise vollständig bezahlt wurde und ob ein ursprünglicher Auftrag existiert.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Gebuchte Verkaufsrechnungen",
+      "effects": [
+        {
+          "text": "Der zulässige Korrekturweg ist eingegrenzt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Maßgeblich ist der tatsächliche Ausgleich im Debitorenposten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie aus dem gebuchten Beleg die zugehörigen Posten und vergleichen Sie Betrag und Restbetrag."
+                  },
+                  {
+                    "text": "Prüfen Sie zusätzlich, ob eine separate Lieferung oder ein Ursprungsauftrag vorhanden ist."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unbezahlte und korrekturfähige Direktrechnung führt zum Belegstorno. Bei bereits gebuchtem Zahlungsausgleich wählen Sie die separate Verkaufsgutschrift."
+              }
+            ]
+          },
+          {
+            "id": "ways",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "diagram",
+                "title": "Korrektur nach Zahlungsstatus",
+                "variant": "tree",
+                "nodes": [
+                  {
+                    "id": "status",
+                    "label": "Zahlungsstatus prüfen",
+                    "kind": "decision"
+                  },
+                  {
+                    "id": "cancel",
+                    "label": "Rechnung stornieren",
+                    "kind": "posting"
+                  },
+                  {
+                    "id": "refund",
+                    "label": "Separate Gutschrift",
+                    "kind": "document"
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "status",
+                    "to": "cancel",
+                    "label": "Unbezahlte Direktrechnung"
+                  },
+                  {
+                    "from": "status",
+                    "to": "refund",
+                    "label": "Teilweise oder vollständig bezahlt"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Direktrechnung stornieren",
+                    "step": "n2"
+                  },
+                  {
+                    "label": "Manuelle Gutschrift buchen",
+                    "step": "credit"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "posting",
+      "title": "Direktrechnung stornieren",
+      "description": "Wählen Sie im Beispiel einer unbezahlten, direkt erfassten Rechnung Stornieren.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Gebuchte Verkaufsrechnung",
+      "effects": [
+        {
+          "text": "BC storniert die Rechnung über eine gebuchte und zugeordnete Gutschrift."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Stornofunktion hinterlegt eine gebuchte Korrekturgutschrift als Gegenbeleg.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie Stornieren auf der gebuchten Direktrechnung."
+                  },
+                  {
+                    "text": "Öffnen Sie die Korrekturgutschrift über die entsprechende Aktion und prüfen Sie den Bezug zum Ursprungsbeleg."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die automatisch gebuchte Gutschrift wird der Rechnung zugeordnet. Ihre Gegenposten kehren die aus der Rechnung entstandenen Buchungen um."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ersatzbeleg erstellen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "credit",
+      "type": "posting",
+      "title": "Manuelle Gutschrift buchen",
+      "description": "Erstellen und buchen Sie den separaten Gutschriftbeleg.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Verkaufsgutschriften",
+      "effects": [
+        {
+          "text": "Die Gutschrift korrigiert den Rechnungsbetrag."
+        }
+      ],
+      "knowledge": {
+        "lead": "Eine separat erfasste Gutschrift lässt sich vor der Buchung auf den tatsächlichen Korrekturumfang begrenzen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Übernehmen und prüfen Sie die betroffenen Rechnungszeilen in einer Verkaufsgutschrift."
+                  },
+                  {
+                    "text": "Entscheiden Sie bei Rückware über die Reklamationsabwicklung und buchen Sie den geprüften Korrekturbeleg."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ist die Rechnung durch Zahlung bereits vollständig ausgeglichen, klären Sie die Erstattung oder Verrechnung des Kundenguthabens. Bei einem offenen Rest prüfen Sie den möglichen Ausgleich."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Ersatzbeleg erstellen",
+      "description": "Erstellen Sie bei weiter bestehendem Anspruch eine neue Rechnung mit den korrigierten Daten.",
+      "actor": "Debitorenbuchhaltung",
+      "bcPage": "Verkaufsrechnungen",
+      "effects": [
+        {
+          "text": "Der korrigierte Beleg hat eine eigene Nummer."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Ersatzrechnung ist ein eigener Beleg und setzt einen weiter bestehenden Anspruch voraus.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Korrigieren Sie den Grundfehler, etwa Preis oder Menge, im neuen Beleg oder im noch vorhandenen Ursprungsauftrag."
+                  },
+                  {
+                    "text": "Prüfen Sie den neuen Beleg vor der Buchung und übermitteln Sie die neue Belegnummer."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Eine neue Rechnung würde die ursprüngliche Lieferung doppelt erfassen",
+                    "cause": "Die Ware wurde bereits über einen Verkaufsauftrag geliefert.",
+                    "solution": "Prüfen Sie die fakturierbare Menge des Ursprungsauftrags, bevor Sie einen unabhängigen Beleg buchen.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Kontrollieren Sie den Korrekturbeleg und den verbleibenden Debitorensaldo.",
+      "actor": "Debitorenbuchhaltung",
+      "knowledge": {
+        "lead": "Korrekturbeleg und Kundensaldo müssen sich unabhängig vom gewählten Pfad abstimmen lassen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchte Gutschrift ist eindeutig dem Geschäftsvorfall zuzuordnen",
+                  "Verbleibender Restbetrag oder Kundenguthaben ist geprüft",
+                  "Bei Bedarf wurde ein Ersatzbeleg erstellt oder die Erstattung veranlasst"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Falls der Auftrag eine gebuchte Anzahlung hatte, prüfen Sie auch deren Korrekturbedarf."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Verkaufsretoure",
+                    "process": "sales-return"
+                  },
+                  {
+                    "label": "Verkaufsanzahlung abrechnen",
+                    "process": "sales-prepayment"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Correct or cancel a posted sales invoice",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
+          },
+          {
+            "title": "Process sales returns or cancellations",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+          },
+          {
+            "title": "Correct prepayments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-correct-prepayments"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2",
+      "label": "Unbezahlt",
+      "condition": "Die direkte Rechnung ist unbezahlt und kann über den gebuchten Beleg storniert werden."
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "credit",
+      "label": "Zahlung gebucht",
+      "condition": "Für die Rechnung wurde bereits eine Zahlung ganz oder teilweise ausgeglichen."
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "end"
+    },
+    {
+      "id": "e6",
+      "from": "credit",
+      "to": "end"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "unpaid",
+      "title": "Unbezahlte Direktrechnung",
+      "description": "BC erzeugt die Korrekturgutschrift über die ursprüngliche Rechnung.",
+      "decisions": {
+        "n1": "e2"
+      }
+    },
+    {
+      "id": "paid",
+      "title": "Bereits gezahlte Rechnung",
+      "description": "Die Buchhaltung erstellt die Gutschrift separat.",
+      "decisions": {
+        "n1": "e3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "approval-delegation",
+  "version": "1.0.0",
+  "title": "Überfällige Genehmigung delegieren",
+  "summary": "Die Entscheidung oder erneute Einreichung ist im Ablauf nachvollziehbar.",
+  "module": "approval",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Es gibt eine offene Genehmigungsanforderung und die Vertretung ist eingerichtet.",
+      "actor": "Genehmigungsadministration",
+      "prerequisites": [
+        "Es gibt eine offene Genehmigungsanforderung und die Vertretung ist eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Delegieren gibt eine offene Entscheidung an eine Vertretung weiter, wenn der zuständige Genehmiger ausfällt.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Genehmigungsanforderung ist offen",
+                  "Genehmiger oder Genehmigungsadministration ist berechtigt",
+                  "Vertretung und Genehmigungskette sind geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Delegieren ändert die Zuständigkeit. Wenn die Belegdaten selbst geändert werden müssen, prüfen Sie den Abbruch und die erneute Anforderung nach Korrektur."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmigungsworkflow einrichten",
+                    "process": "approval-configure"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Approve or reject documents in workflows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          },
+          {
+            "title": "Set up approval users",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Anforderung und Frist prüfen",
+      "description": "Öffnen Sie die Liste der überfälligen Anforderungen und prüfen Sie Datensatz, Fälligkeit und zuständigen Genehmiger.",
+      "actor": "Genehmigungsadministration",
+      "bcPage": "Überfällige Genehmigungsanforderungen",
+      "effects": [
+        {
+          "text": "Die zu übergebende Anforderung ist identifiziert."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Fälligkeit hilft, offene Anforderungen mit Handlungsbedarf zu identifizieren.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die überfälligen Anforderungen und prüfen Sie Belegnummer, offenen Status und Frist."
+                  },
+                  {
+                    "text": "Klären Sie, ob der zuständige Genehmiger selbst entscheiden kann oder eine Vertretung übernehmen muss."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Seite für überfällige Anforderungen unterstützt auch das Senden von Erinnerungen. Der Beleg bleibt bis zur Entscheidung im Genehmigungsablauf."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anforderung delegieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Approve or reject documents in workflows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Anforderung delegieren",
+      "description": "Wählen Sie Delegieren.",
+      "actor": "Genehmigungsadministration",
+      "bcPage": "Zu genehmigende Anforderungen",
+      "effects": [
+        {
+          "text": "Die Zuständigkeit wechselt. Der Beleg bleibt bis zur Entscheidung im Genehmigungsablauf."
+        }
+      ],
+      "knowledge": {
+        "lead": "BC ermittelt die neue Zuständigkeit aus Vertretung, direktem Genehmiger und Genehmigungsadministration.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Wählen Sie in Zu genehmigende Anforderungen den offenen Eintrag und führen Sie Delegieren aus."
+                  },
+                  {
+                    "text": "Prüfen Sie, wem die Anforderung jetzt zugewiesen ist."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Eintrag liegt bei einer anderen Person als erwartet",
+                    "cause": "Die gewünschte Vertretung fehlt oder die Genehmigungskette verweist auf eine andere Person.",
+                    "solution": "Prüfen Sie die Einstellungen der Genehmigungsbenutzer und die tatsächlich ermittelte Zuweisung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Entscheidung nachvollziehen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Approve or reject documents in workflows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Entscheidung nachvollziehen",
+      "description": "Kontrollieren Sie, ob der neue Genehmiger die Anforderung bearbeitet hat.",
+      "actor": "Genehmigungsadministration",
+      "bcPage": "Genehmigungsposten",
+      "effects": [
+        {
+          "text": "Die Entscheidung oder erneute Einreichung ist im Ablauf nachvollziehbar."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Genehmigungsposten dokumentiert, ob der Datensatz noch auf eine Entscheidung wartet.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Genehmigungsposten des Belegs und prüfen Sie Status und Zuständigkeit."
+                  },
+                  {
+                    "text": "Vergleichen Sie nach der Vertretungsentscheidung den Belegstatus mit dem Ergebnis im Genehmigungsposten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn der Beleg geändert werden muss, kann der Anforderer die laufende Genehmigung abbrechen, korrigieren und erneut einreichen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Approve or reject documents in workflows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Entscheidung oder erneute Einreichung ist im Ablauf nachvollziehbar.",
+      "actor": "Genehmigungsadministration",
+      "knowledge": {
+        "lead": "Der Vorgang ist nachvollziehbar, wenn Zuständigkeit und Entscheidung im Workflow sichtbar sind.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Offene Anforderung liegt bei der richtigen Vertretung oder ist entschieden",
+                  "Belegstatus entspricht der Entscheidung",
+                  "Geänderte Belege wurden bei Bedarf erneut eingereicht"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Delegation erzeugt keine Sach- oder Nebenbuchposten. Der Geschäftsbeleg wird nach der erforderlichen Genehmigung separat verarbeitet."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Genehmigungsworkflow einrichten",
+                    "process": "approval-configure"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Approve or reject documents in workflows",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

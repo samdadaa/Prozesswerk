@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "assembly-to-order",
@@ -390,8 +390,8 @@
     {
       "id": "n3",
       "type": "task",
-      "title": "Montage durchführen",
-      "description": "Komponenten bereitstellen und konfigurierte Mengen montieren.",
+      "title": "Montage physisch durchführen",
+      "description": "Komponenten bereitstellen und physisch montieren. Die gekoppelte Buchung erfolgt bei der Verkaufslieferung.",
       "actor": "Vertrieb / Montage",
       "bcPage": "Montageauftrag",
       "document": "Montagezeilen",
@@ -559,6 +559,26 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei einer korrekturfähigen gebuchten Lieferung für Auftragsmontage wird die gekoppelte Montage über Lieferung rückgängig machen auf dem Lieferbeleg umgekehrt. Prüfen Sie vorher, ob die Lieferung bereits fakturiert wurde."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Gebuchte Lagermontage rückgängig machen",
+                    "process": "assembly-undo-posting"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "numbers",
             "kind": "example",
             "blocks": [
@@ -665,6 +685,10 @@
           {
             "title": "Kombinierte Auftrags- und Lagermontage",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together"
+          },
+          {
+            "title": "Undo Assembly Posting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
           }
         ]
       }

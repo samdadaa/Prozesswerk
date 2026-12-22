@@ -1,0 +1,448 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "setup-permissions",
+  "version": "1.0.0",
+  "title": "Mandantenbezogene Berechtigungen vergeben",
+  "summary": "Der Zugriff ist anhand konkreter Rollenaufgaben kontrolliert.",
+  "module": "setup",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Benutzer und Lizenz sind eingerichtet. Die benötigte Rolle und der Zielmandant stehen fest.",
+      "actor": "Administration",
+      "prerequisites": [
+        "Benutzer und Lizenz sind eingerichtet. Die benötigte Rolle und der Zielmandant stehen fest."
+      ],
+      "knowledge": {
+        "lead": "Die Lizenz bestimmt den verfügbaren Funktionsumfang. Berechtigungssätze regeln den Zugriff des Benutzers darin.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Benutzer und Lizenz sind zugeordnet",
+                  "Zielmandanten und benötigte Tätigkeiten sind dokumentiert",
+                  "Eine Person mit den erforderlichen Verwaltungsrechten führt die Zuweisung aus"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nutzen mehrere Benutzer dieselbe Rolle, prüfen Sie eine Zuweisung über eine Sicherheitsgruppe. Individuelle Zuweisungen eignen sich für gezielte Ausnahmen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mandant einrichten",
+                    "process": "setup-company"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Rollenbedarf erfassen",
+      "description": "Sammeln Sie die Aufgaben der Rolle und prüfen Sie, welche Standard-Berechtigungssätze diese abdecken.",
+      "actor": "Administration",
+      "bcPage": "Benutzer",
+      "effects": [
+        {
+          "text": "Die erforderlichen Funktionen sind benannt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Aus fachlichen Aufgaben werden Berechtigungen für Seiten, Berichte und Daten abgeleitet.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Listen Sie je Tätigkeit den benötigten Zugriff von Lesen bis Buchen auf."
+                  },
+                  {
+                    "text": "Prüfen Sie in Berechtigungssätzen, welche Standardrolle die Aufgaben bereits abdeckt."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine Rolle, die Einkaufsbelege nur prüft, braucht andere Rechte als eine Rolle, die Einkaufsrechnungen bucht."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Berechtigungssatz zuweisen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Berechtigungssatz zuweisen",
+      "description": "Weisen Sie den Satz in den Benutzerberechtigungssätzen zu.",
+      "actor": "Administration",
+      "bcPage": "Benutzerkarte",
+      "effects": [
+        {
+          "text": "Der Satz ist dem Benutzer mit seinem Geltungsbereich zugeordnet."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Mandant auf der Zuweisung grenzt die Gültigkeit eines Satzes ein.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Benutzerkarte und wählen Sie den erforderlichen Berechtigungssatz."
+                  },
+                  {
+                    "text": "Tragen Sie den Zielmandanten ein oder bestätigen Sie bewusst eine Gültigkeit für alle Mandanten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Benutzer hat Zugriff im falschen Mandanten",
+                    "cause": "Die Mandantenspalte einer direkten oder gruppenbezogenen Zuweisung ist leer.",
+                    "solution": "Prüfen Sie die Herkunft der Rechte und grenzen Sie die Zuweisung ein.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Effektiven Zugriff prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Effektiven Zugriff prüfen",
+      "description": "Prüfen Sie beim Benutzer die wirksamen Rechte und deren Herkunft.",
+      "actor": "Administration",
+      "bcPage": "Effektive Berechtigungen",
+      "effects": [
+        {
+          "text": "Zusätzliche oder fehlende Rechte sind erkennbar."
+        }
+      ],
+      "knowledge": {
+        "lead": "Effektive Berechtigungen zeigen die resultierenden Rechte und deren Herkunft.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die wirksamen Rechte für den betroffenen Benutzer und Mandanten."
+                  },
+                  {
+                    "text": "Untersuchen Sie bei einem unerwarteten Recht die Berechtigungssätze und Gruppenzugehörigkeiten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn derselbe Zugriff aus mehreren Sätzen stammt, prüfen Sie jede Quelle, bevor Sie eine einzelne Zuweisung entfernen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Rolle im Zielmandanten testen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Rolle im Zielmandanten testen",
+      "description": "Testen Sie mit der Zielrolle einen erlaubten Vorgang und einen bewusst ausgeschlossenen Vorgang.",
+      "actor": "Administration",
+      "bcPage": "Benutzerkarte",
+      "effects": [
+        {
+          "text": "Der Zugriff ist anhand konkreter Rollenaufgaben kontrolliert."
+        }
+      ],
+      "knowledge": {
+        "lead": "Ein Rollentest prüft die komplette Tätigkeit im richtigen Mandanten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Melden Sie sich mit dem Testbenutzer im Zielmandanten an und führen Sie einen vorgesehenen Vorgang aus."
+                  },
+                  {
+                    "text": "Testen Sie eine bewusst ausgeschlossene Aktion und bei einer mandantenbezogenen Rolle einen zweiten Mandanten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Fehlt nur ein Teilrecht, prüfen Sie das benötigte Objekt und die vorhandene Rolle. Wiederholen Sie den Test nach der Anpassung."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Der Zugriff ist anhand konkreter Rollenaufgaben kontrolliert.",
+      "actor": "Administration",
+      "knowledge": {
+        "lead": "Der Zugriff ist erst nach fachlichem Rollen- und Mandantentest bestätigt.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Erlaubte Tätigkeit im Zielmandanten erfolgreich",
+                  "Ausgeschlossene Tätigkeit bleibt gesperrt",
+                  "Direkte und gruppenbezogene Zuweisungen sind nachvollziehbar"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie die wirksamen Rechte erneut, wenn Aufgaben, Gruppenmitgliedschaft oder Lizenz wechseln."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mandant einrichten",
+                    "process": "setup-company"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Define granular permissions",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

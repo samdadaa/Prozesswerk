@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "purchase-order-to-payment",
@@ -445,6 +445,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wenn der Kreditor mehrere gebuchte Wareneingänge gemeinsam berechnet, können Sie die Wareneingangszeilen in einer separaten Einkaufsrechnung übernehmen. Kontrollieren Sie die noch nicht fakturierten Mengen je Eingang."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Frachtkosten einem Wareneingang zuordnen",
+                    "process": "purchase-item-charge"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

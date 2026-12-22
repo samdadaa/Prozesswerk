@@ -7,7 +7,7 @@
 ### Geschäftsprozesse sehen, durchspielen und verstehen – direkt in Business Central oder im Browser.
 
 ![Business Central](https://img.shields.io/badge/Dynamics%20365-Business%20Central-087E8B?style=flat-square)
-![Prozesse](https://img.shields.io/badge/Prozesse-52%20in%2016%20Modulen-0A4F57?style=flat-square)
+![Prozesse](https://img.shields.io/badge/Prozesse-74%20in%2016%20Modulen-0A4F57?style=flat-square)
 ![Read only](https://img.shields.io/badge/BC--Daten-nur%20lesend-1FB5BC?style=flat-square)
 ![Ohne Backend](https://img.shields.io/badge/Backend%20%26%20CDN-keine-087E8B?style=flat-square)
 ![Hell und Dunkel](https://img.shields.io/badge/Design-Hell%20%7C%20Dunkel-0A4F57?style=flat-square)
@@ -73,7 +73,7 @@ Prozesswerk ist eine reine Lern- und Visualisierungsanwendung. Sie liest keine G
 <details open>
 <summary><b>Prozessauswahl</b></summary>
 
-- 52 Prozesse in 16 Modulen mit Suche und Modulfilter.
+- 74 Prozesse in 16 Modulen mit Suche und Modulfilter.
 - Wechsel zwischen Prozessen ohne Umweg über die Übersicht; die Übersicht merkt sich Suche und Filter.
 - Deep-Links auf Prozess und Szenario (`#/process/<id>/<szenario>`).
 </details>
@@ -107,7 +107,8 @@ Prozesswerk ist eine reine Lern- und Visualisierungsanwendung. Sie liest keine G
 <details>
 <summary><b>Wissensbereich</b></summary>
 
-- Zu jedem der 329 Schritte ein Artikel mit Hintergrund, Entscheidungshilfe, Funktionen und Optionen, Fehlerbildern, Korrekturen, Quellen und Gültigkeitshinweis.
+- Zu jedem der 447 Schritte ein Wissensartikel mit Quellen und Geltungsbereich. Je nach Schritt kommen Anleitungen, Entscheidungshilfen und typische Fehlerbilder hinzu.
+- Für die 22 neuen Abläufe sind 118 Wissensartikel mit Voraussetzungen, konkreten BC-Aktionen und Prüflisten vertieft. Beim passenden Schritt stehen auch Fehlerbilder, Korrekturen, Entscheidungsdiagramme oder Buchungsbeispiele.
 - Mehrere Bausteine: Schrittfolgen, Tabellen, Buchungsbeispiele mit Soll und Haben, Entscheidungsdiagramme, Checklisten, Hinweiskästen und Verweise auf andere Schritte und Prozesse.
 - Links oder rechts, verstellbare Breite, animierter Aufbau ca. dreimal so schnell wie zuvor, „Alles anzeigen“ jederzeit, bereits Gelesenes erscheint sofort.
 - Fixierter Kopf mit Schrittnummer und Schrittname.
@@ -152,28 +153,28 @@ Beide Designs nutzen einen einfarbigen Hintergrund und denselben petrolfarbenen 
 
 ## 5. Die Prozesse
 
-52 Prozesse, 329 Schritte, 283 Verbindungen und 13 vorkonfigurierte Szenarien in 16 Modulen:
+74 Prozesse, 447 Schritte, 380 Verbindungen und 15 vorkonfigurierte Szenarien in 16 Modulen:
 
 | Modul | Prozesse |
 |---|---|
-| **Einrichtung** | Mandant einrichten · Buchungsgruppen · Dimensionen · Nummernserien |
-| **Stammdaten** | Debitor anlegen · Kreditor anlegen · Artikel anlegen |
-| **Verkauf** | Angebot bis Zahlung · Direkte Verkaufsrechnung · Verkaufsretoure · Auftrag und Teillieferung |
-| **Einkauf** | Anfrage zur Bestellung · Bestellung bis Zahlung · Direkte Einkaufsrechnung · Einkaufsretoure |
-| **Lagerbestand** | Umlagerung · Inventur · Bestandskorrektur · Chargen- und Serienverfolgung |
-| **Lagerlogistik** | Wareneingang und Einlagerung · Kommissionierung und Warenausgang · Einfache Lagerkommissionierung |
-| **Finanzbuchhaltung** | FiBu-Buchblatt · Zahlungseingang und OP-Ausgleich · Lieferantenzahlung · Bankabstimmung · Geschäftsjahresabschluss |
-| **CRM** | Geschäftskontakt entwickeln · Verkaufschance · Kontaktinteraktion |
-| **Fertigung** | Fertigungsgrundlagen · Fertigungsauftrag ausführen · Verbrauch und Istmeldung |
-| **Produktionsplanung** | Bedarfsplanung mit MPS/MRP · Bestellvorschläge · Auftragsbezogene Planung |
-| **Montage** | Montagestückliste · Montage für Lager · Auftragsmontage |
-| **Projektmanagement** | Projekt planen · Projektverbrauch und Zeit · Projektabrechnung |
-| **Service** | Serviceauftrag · Servicevertrag |
-| **Anlagenbuchhaltung** | Anlagenanschaffung · Anlagenabschreibung · Anlagenabgang |
-| **Genehmigungen** | Genehmigungsworkflow einrichten · Einkaufsfreigabe |
-| **Controlling** | Finanzbericht erstellen · FiBu-Budget und Soll-Ist · Dimensionsanalyse |
+| **Einrichtung** | Mandant einrichten · Buchungsgruppen einrichten · Dimensionen einrichten · Nummernserien einrichten · Stammdaten per Konfigurationspaket übernehmen · Mandantenbezogene Berechtigungen vergeben |
+| **Stammdaten** | Debitor anlegen · Kreditor anlegen · Artikel anlegen · Kunden- und Lieferantenartikelnummern hinterlegen · Artikel je Lagerort und Variante planen |
+| **Verkauf** | Angebot bis Zahlung · Direkte Verkaufsrechnung · Verkaufsretoure · Auftrag und Teillieferung · Verkaufsanzahlung abrechnen · Gebuchte Verkaufsrechnung korrigieren |
+| **Einkauf** | Anfrage zur Bestellung · Bestellung bis Zahlung · Direkte Einkaufsrechnung · Einkaufsretoure · Rahmenbestellung in Teilmengen abrufen · Frachtkosten einem Wareneingang zuordnen |
+| **Lagerbestand** | Umlagerung · Inventur · Bestandskorrektur · Chargen- und Serienverfolgung · Bestand für einen Verkaufsauftrag reservieren · Inventur mit Auftrag und Zählbelegen durchführen |
+| **Lagerlogistik** | Wareneingang und Einlagerung · Kommissionierung und Warenausgang · Einfache Lagerkommissionierung · Ware zwischen Lagerplätzen bewegen |
+| **Finanzbuchhaltung** | FiBu-Buchblatt · Zahlungseingang und OP-Ausgleich · Lieferantenzahlung · Bankabstimmung · Geschäftsjahresabschluss · Bankzahlungen importieren und offenen Posten zuordnen · Offene Fremdwährungsposten zum Stichtag regulieren |
+| **CRM** | Geschäftskontakt entwickeln · Verkaufschance · Kontaktinteraktion · Kontaktsegment bilden und Interaktion protokollieren |
+| **Fertigung** | Fertigungsgrundlagen · Fertigungsauftrag ausführen · Verbrauch und Istmeldung · Fremdarbeitsgang bestellen und abrechnen |
+| **Produktionsplanung** | Bedarfsplanung mit MPS/MRP · Bestellvorschläge · Auftragsbezogene Planung · Wiederbeschaffungsverfahren mit Testbedarf prüfen |
+| **Montage** | Montagestückliste · Montage für Lager · Auftragsmontage · Gebuchte Lagermontage rückgängig machen |
+| **Projektmanagement** | Projekt planen · Projektverbrauch und Zeit · Projektabrechnung · Unfertige Projektleistungen bewerten und buchen |
+| **Service** | Serviceauftrag · Servicevertrag · Serviceartikel aus verkaufter Ausrüstung anlegen |
+| **Anlagenbuchhaltung** | Anlagenanschaffung · Anlagenabschreibung · Anlagenabgang · Anlage auf eine andere Abteilung umbuchen |
+| **Genehmigungen** | Genehmigungsworkflow einrichten · Einkaufsfreigabe · Überfällige Genehmigung delegieren |
+| **Controlling** | Finanzbericht erstellen · FiBu-Budget und Soll-Ist · Dimensionsanalyse · Liquiditätsvorschau aktualisieren |
 
-Die Inhalte beschreiben Standardabläufe. Seitennamen, Assistenten und Optionen unterscheiden sich je nach BC-Version, Lokalisierung und Hosting. Maßgeblich bleibt die aktuelle Microsoft-Dokumentation; jeder Artikel nennt seinen Geltungsbereich und seine Quellen.
+Die Inhalte beschreiben Standardabläufe. Seitennamen, Assistenten und Optionen unterscheiden sich je nach BC-Version, Lokalisierung und Hosting. Jeder Artikel nennt seinen Geltungsbereich und seine Microsoft-Learn-Quellen. Die [fachliche Prozessabdeckung](docs/PROCESS-COVERAGE.md) zeigt je Modul, welche Standardfälle ergänzt wurden und welche Varianten offen bleiben.
 
 ---
 
@@ -252,19 +253,19 @@ Technologie: TypeScript (strict), Vite, HTML, CSS, JSON; keine Laufzeit-Abhängi
 
 ## 9. Qualitätssicherung
 
-| Prüfung | Stand (20.12.2026) |
+| Prüfung | Stand (22.12.2026) |
 |---|---|
 | TypeScript strict, ESLint | ohne Fehler |
-| Unit-Tests (Vitest) | 156 von 156 bestanden |
-| Datenvalidierung (Schema und Laufzeit) | alle 52 Prozesse bestanden |
+| Unit-Tests (Vitest) | 157 von 157 bestanden |
+| Datenvalidierung (Schema und Laufzeit) | alle 74 Prozesse bestanden |
 | Artefaktprüfung | relative Pfade, keine externen URLs, Unterpfad-Auslieferung, `file://`-Start, BC-Mock bestanden |
-| Browser-Durchlauf in Chrome | Layout aller 52 Prozesse bei 390 und 1366 px ohne Überlappung; Auswahl, Wiedergabe, Wissensbereich, Zoom und Layout-Stabilität für lineare, verzweigte und komplexe Prozesse |
+| Browser-Durchlauf in Chrome | Layout aller 74 Prozesse bei 390 und 1366 px ohne Überlappung; Auswahl, Wiedergabe, Wissensbereich, Zoom und Layout-Stabilität sowie beide Szenarien der Rechnungskorrektur |
 
 ```bash
 npm run check   # typecheck + lint + test + validate:data + build + verify:dist + verify:dev
 ```
 
-**Grenzen dieser Nachweise:** Es gibt noch keine Prüfung in einer echten Business-Central-Umgebung. Die AL-Seite wurde nicht kompiliert, das Control Add-in lief nur gegen eine simulierte Brücke. Browser-Tests laufen nur in Chrome; Firefox, Safari und Edge sind ungeprüft. Die Wissensartikel sind nicht live gegen Microsoft Learn abgeglichen; nur die beiden Verkaufs-Referenzartikel tragen ein fachliches Prüfdatum.
+**Grenzen dieser Nachweise:** Es gibt noch keine Prüfung in einer echten Business-Central-Umgebung. Die AL-Seite wurde nicht kompiliert, das Control Add-in lief nur gegen eine simulierte Brücke. Browser-Tests laufen nur in Chrome; Firefox, Safari und Edge sind ungeprüft. PW-020 gleicht die 22 neuen Abläufe und die ergänzten Praxisprüfungen in den 52 bestehenden Abläufen mit Microsoft Learn ab. Für die übrigen Abschnitte älterer Wissensartikel steht eine vollständige redaktionelle Einzelprüfung aus.
 
 ---
 
@@ -312,7 +313,7 @@ Die Browser-Prüfungen nutzen ein vorhandenes Chrome/Chromium; ohne Browser werd
 | [Gestaltungsauftrag](docs/UX-BRIEF.md) · [Phase 2](docs/PHASE-2.md) | Design, geprüfte Lernabläufe mit Screenshots |
 | [Test- und Abnahmeplan](docs/QUALITY-GATES.md) | Quality Gates |
 | [Architekturentscheidungen](docs/decisions/0001-phase-1-grundlagen.md) · [Phase 2](docs/decisions/0002-phase-2.md) · [Wissensbereich](docs/decisions/0003-wissensbereich.md) | Entscheidungen und Begründungen |
-| [Datenintegration](data/INTEGRATION.md) | Katalog, Verzeichnisstruktur, Validierung |
+| [Datenintegration](data/INTEGRATION.md) · [Fachliche Prozessabdeckung](docs/PROCESS-COVERAGE.md) | Katalog, Validierung, Ergänzungen je Modul und offene Vertiefungen |
 | [Übergabe](docs/HANDOFF.md) · [TODO.md](TODO.md) · [AGENTS.md](AGENTS.md) | Stand, Tickets, Regeln für Coding-Agenten |
 
 ---
@@ -323,9 +324,9 @@ Die Browser-Prüfungen nutzen ein vorhandenes Chrome/Chromium; ohne Browser werd
 |---|---|
 | **Abgenommen** | Phase 1 (PW-001 bis PW-007): Struktur, Datenmodell, Workflow-Kern, Hosts, Build, AL-Gerüst (mit Vorbehalt, siehe oben) |
 | **Abgenommen** | Phase 2 (PW-008 bis PW-016): Designsystem, Prozessauswahl, Renderer, Animation, Schrittinformationen, drei geprüfte Lernabläufe |
-| **Umgesetzt** | Wissensbereich, Auswahl und Wiedergabe getrennt, stabiles Layout, alle 52 Prozesse mit Wissensartikeln angebunden |
+| **Umgesetzt** | Wissensbereich, Auswahl und Wiedergabe getrennt, stabiles Layout, alle 74 Prozesse mit Wissensartikeln angebunden |
 | **Offen** | PW-017 Integration und Ziel-Builds, PW-018 finale UX-Abnahme, PW-019 Release-Vorbereitung |
-| **Offen** | Test in einer BC-Sandbox, AL-Kompilierung, fachliche Redaktionsprüfung der Wissensartikel |
+| **Offen** | Test in einer BC-Sandbox, AL-Kompilierung, vollständige Einzelprüfung der älteren Wissensartikel |
 
 Es gibt derzeit weder einen Release noch einen AppSource-Eintrag. Dieses Repository erteilt keine Lizenz.
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "master-data-item",
@@ -178,6 +178,30 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wählen Sie den Typ Lagerbestand, wenn Mengen geführt und bewertet werden sollen. Prüfen Sie für Verbrauchs- und Serviceartikel die unterstützten Transaktionen, da diese Typen von Lagerartikeln abweichen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kunden- und Lieferantenartikelnummern hinterlegen",
+                    "process": "master-data-item-reference"
+                  },
+                  {
+                    "label": "Artikel je Lagerort und Variante planen",
+                    "process": "master-data-stockkeeping-unit"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

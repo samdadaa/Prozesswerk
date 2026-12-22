@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "setup-dimensions",
@@ -167,6 +167,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Wählen Sie globale Dimensionen mit Blick auf die am häufigsten benötigten Postenfilter. Eine spätere Änderung über die Funktion für globale Dimensionen verarbeitet bestehende Posten und sollte eingeplant werden."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

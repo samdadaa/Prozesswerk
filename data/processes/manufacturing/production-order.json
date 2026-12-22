@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "manufacturing-production-order",
@@ -182,7 +182,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -314,7 +314,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -444,7 +444,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -605,7 +605,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -735,7 +735,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -796,6 +796,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vergleichen Sie vor dem Beenden die tatsächlich gebuchten Materialmengen und Zeiten mit den Auftragsdaten. Kontrollieren Sie insbesondere nachlaufende automatische Verbrauchsbuchungen und ausstehende Fremdarbeitsrechnungen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fremdarbeitsgang bestellen und abrechnen",
+                    "process": "manufacturing-subcontracting"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",
@@ -865,7 +885,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -1036,7 +1056,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",
@@ -1140,7 +1160,7 @@
           },
           {
             "title": "Korrektur von Fertigungsbuchungen",
-            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-reverse-output-posting"
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
           },
           {
             "title": "Kosten beendeter Aufträge",

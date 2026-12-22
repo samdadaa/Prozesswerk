@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "fixed-assets-disposal",
@@ -334,6 +334,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie vor dem Abgang, ob die Abschreibung bis zum Abgangsstichtag berücksichtigt ist. Kontrollieren Sie Erlös und Restbuchwert getrennt, um den Abgangserfolg nachvollziehen zu können."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

@@ -1,0 +1,458 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "fixed-assets-reclassification",
+  "version": "1.0.0",
+  "title": "Anlage auf eine andere Abteilung umbuchen",
+  "summary": "Der Abteilungswechsel ist über Anlagen- und Sachposten dokumentiert.",
+  "module": "fixed-assets",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "AfA-Buch mit FiBu-Integration und Buchblattzuordnung sind eingerichtet.",
+      "actor": "Anlagenbuchhaltung",
+      "prerequisites": [
+        "AfA-Buch mit FiBu-Integration und Buchblattzuordnung sind eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Die Anlagenumbuchung überträgt Werte auf eine Zielanlage und erhält die Buchungshistorie.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Quellanlage und zu übertragende Werte bekannt",
+                  "AfA-Buch und Buchblattzuordnung eingerichtet",
+                  "Zieldimension für die neue Abteilung bestätigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine vollständige Umbuchung eignet sich für einen Abteilungswechsel. Eine prozentuale Umbuchung verteilt Werte auf mehrere Anlagen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlagenanschaffung",
+                    "process": "fixed-assets-acquire"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Zielanlage anlegen",
+      "description": "Erstellen Sie die Zielanlage mit der neuen Abteilungsdimension und weisen Sie das passende AfA-Buch zu.",
+      "actor": "Anlagenbuchhaltung",
+      "bcPage": "Anlagenkarte",
+      "effects": [
+        {
+          "text": "Die Zielanlage ist für die Wertübernahme vorbereitet."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Zielkarte hält die neue Abteilungszuordnung und das anzusprechende AfA-Buch.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Legen Sie die Zielanlage an und pflegen Sie die Abteilungsdimension."
+                  },
+                  {
+                    "text": "Weisen Sie das vorgesehene AfA-Buch zu und vergleichen Sie die Einrichtung mit der Quellanlage."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Buchblattzeilen lassen sich nicht erzeugen",
+                    "cause": "AfA-Buch oder Zuordnung zum Buchblatt fehlt.",
+                    "solution": "Prüfen Sie beide Anlagen und die Anlagenbuchblatt-Einrichtung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Werte zur Übertragung markieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          },
+          {
+            "title": "Set up fixed asset depreciation",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-setup-depreciation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Werte zur Übertragung markieren",
+      "description": "Erfassen Sie alte und neue Anlagennummer.",
+      "actor": "Anlagenbuchhaltung",
+      "bcPage": "Anlagen-Umbuchungsbuchblatt",
+      "effects": [
+        {
+          "text": "Der vorgeschlagene Werttransfer ist nachvollziehbar."
+        }
+      ],
+      "knowledge": {
+        "lead": "Im Umbuchungsbuchblatt bestimmen Quell- und Zielanlage sowie die Wertfelder den Transfer.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erfassen Sie Quellanlage, Zielanlage und AfA-Daten in der Umbuchungszeile."
+                  },
+                  {
+                    "text": "Markieren Sie für den vorgesehenen Transfer Anschaffungskosten und Abschreibung. Kontrollieren Sie bei einem Teiltransfer den Prozentsatz."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei 10.000 € Anschaffung und 4.000 € kumulierter Abschreibung entspricht eine vollständige Übertragung einem Restbuchwert von 6.000 € auf der Zielanlage."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "FiBu-Zeilen erzeugen und buchen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "FiBu-Zeilen erzeugen und buchen",
+      "description": "Führen Sie Umbuchen aus.",
+      "actor": "Anlagenbuchhaltung",
+      "bcPage": "Anlagen-FiBu-Buchblatt",
+      "effects": [
+        {
+          "text": "Anschaffungswert und kumulierte Abschreibung werden zwischen Anlagen umgebucht."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Aktion Umbuchen bereitet Buchblattzeilen vor. Erst deren Buchung überträgt die Werte.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Führen Sie Umbuchen aus und öffnen Sie das erzeugte Anlagen-FiBu-Buchblatt."
+                  },
+                  {
+                    "text": "Kontrollieren Sie beide Anlagen, Buchungsdatum, Buchungsarten und Dimensionen und buchen Sie den geprüften Satz."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Im integrierten AfA-Buch entstehen Anlagen- und Sachposten. Anschaffungskosten und kumulierte Abschreibung werden mit Gegenzeilen für Quelle und Ziel übertragen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Buchwerte abstimmen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "title": "Buchwerte abstimmen",
+      "description": "Vergleichen Sie beide Anlagen im gleichen AfA-Buch.",
+      "actor": "Anlagenbuchhaltung",
+      "bcPage": "Anlagenposten",
+      "effects": [
+        {
+          "text": "Der Abteilungswechsel ist über Anlagen- und Sachposten dokumentiert."
+        }
+      ],
+      "knowledge": {
+        "lead": "Nach der Buchung sind die Werte nach Anlage und AfA-Buch getrennt abstimmbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie die Anlagenposten beider Anlagen und vergleichen Sie Anschaffungswert und kumulierte Abschreibung."
+                  },
+                  {
+                    "text": "Prüfen Sie den Nettobuchwert und nutzen Sie bei Bedarf den Anlagenbuchwertbericht."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die Summe der Buchwerte entspricht nicht dem erwarteten Übertrag",
+                    "cause": "AfA-Buch, Stichtag oder übertragene Wertarten wurden unterschiedlich verglichen.",
+                    "solution": "Vergleichen Sie beide Anlagen mit identischen Filtern und prüfen Sie die Buchblattposten.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Der Abteilungswechsel ist über Anlagen- und Sachposten dokumentiert.",
+      "actor": "Anlagenbuchhaltung",
+      "knowledge": {
+        "lead": "Der Anlagentransfer lässt sich über Quellabgang und Zielzugang nachvollziehen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Werte der Zielanlage stimmen mit dem übertragenen Umfang überein",
+                  "Neue Abteilungsdimension ist nachvollziehbar",
+                  "Buchungshistorie beider Karten bleibt prüfbar"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie nach einer Teilübertragung, dass der gewünschte Restwert auf der Quellanlage verbleibt."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Anlagenanschaffung",
+                    "process": "fixed-assets-acquire"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Reclassify fixed assets",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

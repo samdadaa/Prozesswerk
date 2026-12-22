@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "projects-setup",
@@ -551,6 +551,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Trennen Sie in den Projektplanungszeilen Budget und abrechenbare Leistungen. Nur Zeilen mit abrechenbarem Anteil liefern eine Grundlage für die Fakturierung."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Unfertige Projektleistungen bewerten und buchen",
+                    "process": "projects-wip"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "choice",

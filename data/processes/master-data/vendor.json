@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "master-data-vendor",
@@ -172,6 +172,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Kontrollieren Sie die Vorbelegung aus der Kreditorenvorlage. Prüfen Sie insbesondere Währung und Zahlungsbedingungen, ehe Sie den ersten Beleg mit einem externen Rechnungsbetrag vergleichen."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

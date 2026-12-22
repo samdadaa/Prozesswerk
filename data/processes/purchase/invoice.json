@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "purchase-invoice",
@@ -146,6 +146,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Entscheiden Sie vor der Zeilenerfassung, ob eine direkte Rechnung oder die Fakturierung eines bereits gebuchten Wareneingangs vorliegt. Übernehmen Sie vorhandene Wareneingangszeilen, um den Artikelzugang nicht doppelt zu erfassen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Frachtkosten einem Wareneingang zuordnen",
+                    "process": "purchase-item-charge"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

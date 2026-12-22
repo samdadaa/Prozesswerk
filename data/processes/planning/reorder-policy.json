@@ -1,0 +1,411 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "planning-reorder-policy",
+  "version": "1.0.0",
+  "title": "Wiederbeschaffungsverfahren mit Testbedarf prüfen",
+  "summary": "Abweichende Vorschläge können auf die tatsächlich wirksamen Parameter zurückgeführt werden.",
+  "module": "planning",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Artikel oder Lagerhaltungsdaten sind eingerichtet. Bedarf, Bestand und Laufzeit lassen sich in einem Testmandanten kontrollieren.",
+      "actor": "Disposition",
+      "prerequisites": [
+        "Artikel oder Lagerhaltungsdaten sind eingerichtet. Bedarf, Bestand und Laufzeit lassen sich in einem Testmandanten kontrollieren."
+      ],
+      "knowledge": {
+        "lead": "Das Wiederbeschaffungsverfahren bestimmt, wie BC Bedarfe zeitlich und mengenmäßig bündelt.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Artikel oder Lagerhaltungsdaten mit bekannten Parametern",
+                  "Reproduzierbarer Bedarf in einem Testmandanten",
+                  "Vorhandene Deckung und Laufzeiten sind nachvollziehbar"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Ein Kundenauftrag über 12 Stück kann bei Auftragsbeschaffung einen eigenen Vorschlag erzeugen. Bei Los-für-Los kann er mit einem benachbarten Bedarf zusammengefasst werden."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bedarfsplanung mit MPS/MRP",
+                    "process": "planning-mrp"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Planungsverfahren wählen",
+      "description": "Wählen Sie für einen eindeutig zu deckenden Einzelbedarf Auftrag oder für periodisch gebündelte Bedarfe Los-für-Los.",
+      "actor": "Disposition",
+      "bcPage": "Artikelkarte / Lagerhaltungsdatenkarte",
+      "effects": [
+        {
+          "text": "Die Logik der Bedarfsdeckung ist festgelegt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Wahl des Verfahrens folgt der Beschaffungslogik des Artikels.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie, ob der Bedarf einzeln, in Losen oder zur Auffüllung eines Lagerbestands gedeckt werden soll."
+                  },
+                  {
+                    "text": "Wählen Sie das passende Verfahren auf der Karte, deren Werte für den Bedarfsort gelten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Auftrag bindet eine Beschaffung an einen Bedarf. Los-für-Los bündelt Nettobedarfe. Feste Bestellmenge und Auffüllen auf Maximalbestand orientieren sich am Meldebestand."
+              }
+            ]
+          },
+          {
+            "id": "comparison",
+            "kind": "options",
+            "blocks": [
+              {
+                "type": "table",
+                "title": "Verfahren für unterschiedliche Bedarfsmuster",
+                "columns": [
+                  "Verfahren",
+                  "Geeignet für",
+                  "Maßgeblicher Parameter"
+                ],
+                "rows": [
+                  [
+                    "Auftrag",
+                    "Getrennte Deckung eines Bedarfs",
+                    "Menge und Datum des einzelnen Bedarfs"
+                  ],
+                  [
+                    "Los-für-Los",
+                    "Bündelung nah beieinanderliegender Bedarfe",
+                    "Losakkumulierungsperiode"
+                  ],
+                  [
+                    "Feste Bestellmenge",
+                    "Bestandsauffüllung mit typischer Losgröße",
+                    "Meldebestand und Bestellmenge"
+                  ],
+                  [
+                    "Auffüllen auf Maximalbestand",
+                    "Bestand auf eine definierte Obergrenze auffüllen",
+                    "Meldebestand und Maximalbestand"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Mengen- und Zeitparameter pflegen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Mengen- und Zeitparameter pflegen",
+      "description": "Setzen Sie die zum Verfahren passenden Werte.",
+      "actor": "Disposition",
+      "bcPage": "Lagerhaltungsdatenkarte",
+      "effects": [
+        {
+          "text": "Die Disposition verwendet Regeln je Artikel und Lagerort."
+        }
+      ],
+      "knowledge": {
+        "lead": "Parameter wie Losgröße, Zeitrahmen oder Bestellmenge wirken abhängig vom gewählten Verfahren.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Prüfen Sie bei bestandsorientierter Planung Meldebestand und die zum Verfahren passende Bestell- oder Maximalmenge."
+                  },
+                  {
+                    "text": "Pflegen Sie bei Los-für-Los den relevanten Akkumulationszeitraum und kontrollieren Sie vorhandene Mengenbegrenzungen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Vorschlag ist größer oder früher als erwartet",
+                    "cause": "Planungszeitraum, Mindestbestellmenge oder Rundung verändern den Vorschlag.",
+                    "solution": "Prüfen Sie die für das Verfahren berücksichtigten Felder und testen Sie eine Änderung einzeln.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Vorschlag mit kontrolliertem Bedarf prüfen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Vorschlag mit kontrolliertem Bedarf prüfen",
+      "description": "Rechnen Sie für einen klar begrenzten Zeitraum.",
+      "actor": "Disposition",
+      "bcPage": "Planungsarbeitsblatt",
+      "effects": [
+        {
+          "text": "Abweichende Vorschläge können auf die tatsächlich wirksamen Parameter zurückgeführt werden."
+        }
+      ],
+      "knowledge": {
+        "lead": "Ein isolierter Test macht nachvollziehbar, welche Eingabe den Vorschlag verändert.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Berechnen Sie den Plan für den ausgewählten Artikel und einen überschaubaren Horizont."
+                  },
+                  {
+                    "text": "Vergleichen Sie Vorschlagsmenge und Termin mit Bedarf, Bestand und vorhandenen Zugängen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Ändern Sie bei einer Abweichung jeweils einen Parameter und berechnen Sie erneut. Führen Sie die Ereignismeldung erst nach der Prüfung aus."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Abweichende Vorschläge können auf die tatsächlich wirksamen Parameter zurückgeführt werden.",
+      "actor": "Disposition",
+      "knowledge": {
+        "lead": "Ein tragfähiger Vorschlag ist mengen- und termingerecht erklärbar.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gültige Artikel- oder Lagerortparameter ermittelt",
+                  "Vorschlag deckt den definierten Bedarf",
+                  "Auswirkung des Verfahrens ist am Testfall überprüft"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Testen Sie zusätzlich einen zweiten Bedarfstermin, wenn der Artikel typischerweise mehrere Bedarfe bündeln soll."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bedarfsplanung mit MPS/MRP",
+                    "process": "planning-mrp"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Setup best practices - Planning parameters",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

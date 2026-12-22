@@ -32,6 +32,42 @@ try {
   assert.equal(await page.locator('[data-node-id]').count(), 7);
   for (let i=0; i<3; i++) await btn('Weiter').click();
   await check('y');
+  for (const [scenario, expectedNode] of [['unpaid', 'n2'], ['paid', 'credit']]) {
+    await page.goto('./#/process/sales-invoice-correction/' + scenario);
+    await page.locator('[data-node-id=start][aria-current]').waitFor();
+    await btn('Weiter').click();
+    await check('n1');
+    await btn('Weiter').click();
+    await check(expectedNode);
+  }
+  await page.locator('.kw-toggle').click();
+  await page.getByRole('button', { name: 'Aufbau überspringen' }).click();
+  await page.getByRole('complementary', { name: 'Wissensbereich' })
+    .getByRole('button', { name: 'Verkaufsretoure', exact: true }).click();
+  await page.waitForURL('**/#/process/sales-return');
+  console.log('OK Rechnungskorrektur: beide Szenarien und Verweis zur Verkaufsretoure');
+  const initialViewport = page.viewportSize();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [processId, nodeId, block, viewport] of [
+    ['sales-invoice-correction', 'n1', '.kw-diagram', { width: 1366, height: 840 }],
+    ['sales-prepayment', 'n2', '.kw-ledger', { width: 390, height: 780 }],
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('./#/process/' + processId);
+    await page.locator('[data-node-id=' + nodeId + ']').click();
+    await check(nodeId);
+    if (await page.locator('.work').getAttribute('data-kw') !== 'open') {
+      await page.locator('.kw-toggle').click();
+    }
+    const article = page.getByRole('complementary', { name: 'Wissensbereich' });
+    await article.locator(block).waitFor();
+    assert.ok(await article.locator('.kw-steps li').count() >= 2, processId + ': konkrete Arbeitsschritte');
+    await article.locator('.kw-sources a[href^="https://learn.microsoft.com/"]').first().waitFor();
+    await article.getByRole('button', { name: 'Wissensbereich schließen', exact: true }).click();
+  }
+  await page.setViewportSize(initialViewport);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  console.log('OK neue Wissensartikel: Entscheidungsdiagramm, Buchungsbeispiel und Quellen');
   await page.goto('./?fixture#/process/gibt-es-nicht');
   await page.getByText(/Fehler \(process-data-invalid\)/).waitFor();
   await page.goto('./');

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "service-order",
@@ -252,6 +252,26 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Erfassen Sie pro zu reparierendem Gerät eine Serviceartikelzeile. Erfassen Sie Ersatzteile und Arbeitszeit anschließend auf den zugehörigen Servicezeilen."
+              },
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Serviceartikel aus verkaufter Ausrüstung anlegen",
+                    "process": "service-service-item"
+                  }
+                ]
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "finance-vendor-payment",
@@ -167,6 +167,17 @@
             ]
           },
           {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie im Zahlungsvorschlag das letzte Zahlungsdatum und die Option zur Berücksichtigung von Skonto. Kontrollieren Sie die Ausgleichszuordnung und Bankverbindung vor der Bankübermittlung."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
+          },
+          {
             "id": "guide",
             "kind": "howto",
             "blocks": [
@@ -241,6 +252,10 @@
           {
             "title": "Microsoft Learn – year-close-income-statement",
             "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+          },
+          {
+            "title": "Suggest vendor payments",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-suggest-vendor-payments"
           }
         ]
       }

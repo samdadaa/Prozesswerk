@@ -6,21 +6,29 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/about-new-company",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/quick-start-company-information",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts"
     ],
     "setup-posting-groups": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/setup",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-vat",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-chart-accounts",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
     ],
     "setup-dimensions": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/setup",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-troubleshooting-correcting-dimensions"
     ],
     "setup-number-series": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/setup",
@@ -30,24 +38,32 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-create-number-series"
     ],
     "master-data-customer": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality/",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-register-new-customers",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
     ],
     "master-data-vendor": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality/",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-register-new-vendors",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
     ],
     "master-data-item": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality/",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-business-functionality",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-register-new-items",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-about-item-types",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-costing-methods",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-setup-general"
     ],
     "sales-quote-to-cash": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
@@ -60,29 +76,35 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-post-sales",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice"
     ],
     "sales-return": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-orders"
     ],
     "sales-order": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-manage-sales",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-make-offers",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-invoice-sales",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-send-partial-shipments"
     ],
     "purchase-quote": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases",
-      "https://learn.microsoft.com/dynamics365/business-central/purchasing-how-request-quotes"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-request-quotes"
     ],
     "purchase-order-to-payment": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-apply-purchase-transactions-manually",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-posting-groups",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing"
     ],
     "purchase-invoice": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
@@ -91,7 +113,8 @@
     "purchase-return": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-manage-purchasing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases",
-      "https://learn.microsoft.com/en-gb/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
+      "https://learn.microsoft.com/en-gb/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-process-purchase-returns-cancellations"
     ],
     "inventory-transfer": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify",
@@ -115,32 +138,37 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-manage-inventory",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-item-tracking",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-trace-item-tracked-items"
     ],
     "warehouse-inbound": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-overview",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inbound-warehouse-flow",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-outbound-warehouse-flow",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing"
-    ],
-    "warehouse-outbound": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-overview",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inbound-warehouse-flow",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-outbound-warehouse-flow",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing"
-    ],
-    "warehouse-basic-pick": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-overview",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inbound-warehouse-flow",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-outbound-warehouse-flow",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-receive-items",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-put-items-away-with-warehouse-put-aways"
+    ],
+    "warehouse-outbound": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inbound-warehouse-flow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-outbound-warehouse-flow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-for-warehouse-shipment"
+    ],
+    "warehouse-basic-pick": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-warehouse-management",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-inbound-warehouse-flow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-outbound-warehouse-flow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-picking-and-shipping-in-basic-warehousing",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-pick-items-with-inventory-picks"
     ],
     "finance-general-journal": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-work-general-journals"
     ],
     "finance-customer-payment": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually"
@@ -149,13 +177,15 @@
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-suggest-vendor-payments"
     ],
     "finance-bank-reconciliation": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-apply-sales-transactions-manually",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/year-close-income-statement",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately"
     ],
     "finance-year-close": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance",
@@ -166,93 +196,143 @@
     "crm-contact": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-contacts",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-create-contact-companies",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
     ],
     "crm-opportunity": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-contacts",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-processing-sales-opportunities",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-setup-opportunity-sales-cycles-stages"
     ],
     "crm-interaction": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-contacts",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-opportunities",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions-overview",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interactions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-interactions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-setup-marketing"
     ],
     "manufacturing-master-data": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-about-production-orders",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-production-order-posting",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-boms",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-routings",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-set-up-work-and-machine-centers"
     ],
     "manufacturing-production-order": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-about-production-orders",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-production-order-posting",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-about-finished-production-order-costs"
     ],
     "manufacturing-consumption-output": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/production-about-production-orders",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-production-order-posting",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-create-production-orders",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-post-output-quantity",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-cancel-production-orders-that-have-consumption"
     ],
     "planning-mrp": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-run-mps-and-mrp",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
     ],
     "planning-requisition": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-automatically",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.inventory.requisition.req.-worksheet"
     ],
     "planning-order-planning": [
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-planning",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-planning-supplies-manually"
     ],
     "assembly-bom": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-items",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-work-assembly-boms",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-BOMs"
     ],
     "assembly-to-stock": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-items",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-assemble-items",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
     ],
     "assembly-to-order": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-items",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-work-boms",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-assemble-to-order-or-assemble-to-stock",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-selling-assembling-and-shipping-kits",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-sell-assemble-to-order-items-and-inventory-items-together",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
     ],
     "projects-setup": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-managing-projects-with-jobs",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-setup-jobs",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
     ],
     "projects-usage": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-managing-projects-with-jobs",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-record-job-usage",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-use-time-sheets",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance"
     ],
     "projects-invoice": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-managing-projects-with-jobs",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-invoice-jobs",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-manage-projects",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-create-jobs"
     ],
     "service-order": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/service-service",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-setup-service",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-resource-allocation",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-work-on-service-tasks",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-post-service-orders",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-allocation-status-and-repair-status"
     ],
     "service-contract": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/service-service",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-orders",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-contracts-and-service-contract-quotes",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-fulfill-service-contracts"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-fulfill-service-contracts",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-setup-service-contracts",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-create-invoices",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/contoso-coffee/service/service-contract-flow"
     ],
     "fixed-assets-acquire": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/page/microsoft.fixedassets.fixedasset.fa-posting-groups"
     ],
     "fixed-assets-depreciation": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-acquire",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-depreciate-amortize",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-dispose-retire",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.fixedassets.depreciation.depreciation-book",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-manage-budgets"
     ],
     "fixed-assets-disposal": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-manage",
@@ -263,25 +343,117 @@
     "approval-configure": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-create-workflows"
     ],
     "approval-purchase": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/across-set-up-workflows",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-using-a-purchase-approval-workflow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
     ],
     "controlling-financial-report": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/bi",
       "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-capabilities"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-financial-reporting-capabilities",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-row-definitions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-column-definitions"
     ],
     "controlling-budget": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/bi",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-create-budgets",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-design-financial-reports",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension"
     ],
     "controlling-analysis-view": [
       "https://learn.microsoft.com/en-us/dynamics365/business-central/bi",
-      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions"
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/bi-how-analyze-data-dimension",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/application/base-application/table/microsoft.finance.analysis.analysis-view"
+    ],
+    "setup-configuration-package": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-import-data-configuration-packages"
+    ],
+    "setup-permissions": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/ui-define-granular-permissions"
+    ],
+    "master-data-item-reference": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-use-item-cross-refs"
+    ],
+    "master-data-stockkeeping-unit": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-set-up-stockkeeping-units"
+    ],
+    "sales-prepayment": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-create-prepayment-invoices",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/walkthrough-setting-up-and-invoicing-sales-prepayments",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-set-up-prepayments",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-correct-prepayments"
+    ],
+    "sales-invoice-correction": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-sales-invoice",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-process-sales-returns-cancellations",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-to-correct-prepayments"
+    ],
+    "purchase-blanket-order": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-blanket-sales-orders"
+    ],
+    "purchase-item-charge": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-assign-item-charges"
+    ],
+    "inventory-reservation": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+    ],
+    "inventory-physical-inventory-documents": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-inventory-with-documents"
+    ],
+    "warehouse-bin-movement": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/warehouse-how-to-move-items-in-advanced-warehousing"
+    ],
+    "finance-payment-reconciliation": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-apply-payments-auto-reconcile-bank-accounts",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-auto-application",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-review-apply-payments-auto-application"
+    ],
+    "finance-currency-adjustment": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+    ],
+    "crm-segment": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-how-create-segment",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-add-contact-segment",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/marketing-interaction-segments"
+    ],
+    "manufacturing-subcontracting": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+    ],
+    "planning-reorder-policy": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/setup-best-practices-planning-parameters"
+    ],
+    "assembly-undo-posting": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/assembly-how-to-undo-assembly-posting"
+    ],
+    "projects-wip": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-how-monitor-progress-performance",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/projects-understanding-wip"
+    ],
+    "service-service-item": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/service-how-to-create-service-items"
+    ],
+    "fixed-assets-reclassification": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-trans-split-combine",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/fa-how-setup-depreciation"
+    ],
+    "approval-delegation": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-use-approval-workflows",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/across-how-to-set-up-approval-users"
+    ],
+    "controlling-cash-flow": [
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-analyze-cash-flow",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-setup-cash-flow-analyses",
+      "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-cash-flow-overview"
     ]
   }
 }

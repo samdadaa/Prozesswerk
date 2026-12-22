@@ -1,0 +1,373 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "inventory-reservation",
+  "version": "1.0.0",
+  "title": "Bestand für einen Verkaufsauftrag reservieren",
+  "summary": "Reservierte und freie Menge entsprechen dem aktuellen Bedarf.",
+  "module": "inventory",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Die Verkaufszeile enthält Artikel, Bedarfstermin und Lagerort. Die Reservierungsrichtlinie erlaubt eine Reservierung.",
+      "actor": "Disposition",
+      "prerequisites": [
+        "Die Verkaufszeile enthält Artikel, Bedarfstermin und Lagerort. Die Reservierungsrichtlinie erlaubt eine Reservierung."
+      ],
+      "knowledge": {
+        "lead": "Eine Reservierung verbindet einen konkreten Absatzbedarf mit Bestand oder einem erwarteten Zugang.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Verkaufszeile mit Lagerort und Bedarfstermin vorhanden",
+                  "Artikel erlaubt Reservierungen",
+                  "Verfügbarkeitsdaten wurden geprüft"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Reservieren Sie bei einem verbindlich zu deckenden Auftrag. Prüfen Sie die Auswirkungen auf andere Bedarfe, wenn Ware knapp ist."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftrag und Teillieferung",
+                    "process": "sales-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to reserve items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Verfügbarkeit eingrenzen",
+      "description": "Prüfen Sie den Bedarf und die verfügbare Menge für Lagerort, Variante und Termin der Zeile.",
+      "actor": "Disposition",
+      "bcPage": "Verkaufsauftrag",
+      "effects": [
+        {
+          "text": "Der reservierbare Zugang ist eingegrenzt."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die reservierbare Menge hängt von Termin, Lagerort, Variante und bestehenden Bindungen ab.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie von der Verkaufszeile die Artikelverfügbarkeit und prüfen Sie vorhandene und erwartete Mengen."
+                  },
+                  {
+                    "text": "Vergleichen Sie den Termin des Zugangs mit dem Bedarfstermin."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Gesamtbestand reicht aus, aber die Zeile kann nicht reserviert werden",
+                    "cause": "Bestand befindet sich am falschen Lagerort oder ist bereits gebunden.",
+                    "solution": "Prüfen Sie die verfügbare Menge für Lagerort und Variante der Zeile.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Zugang reservieren",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to reserve items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Zugang reservieren",
+      "description": "Öffnen Sie die Reservierung aus der Verkaufszeile und wählen Sie einen vorhandenen Bestand oder geeigneten geplanten Zugang.",
+      "actor": "Disposition",
+      "bcPage": "Reservierung",
+      "effects": [
+        {
+          "text": "Ein Reservierungsposten verbindet Zugang und Bedarf."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Auswahl der Zugangsseite entscheidet, aus welchem Vorrat der Auftrag gedeckt wird.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie Reservieren auf der Verkaufszeile und wählen Sie in der Reservierungsübersicht eine geeignete Quelle."
+                  },
+                  {
+                    "text": "Prüfen Sie nach dem Reservieren die gebundene Menge in der Verkaufszeile."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Bei einem Bedarf von 10 Stück und einer Reservierung von 6 Stück bleiben 4 Stück ohne Bindung. Ein passender späterer Zugang kann diese Restmenge decken."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bindung prüfen oder lösen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to reserve items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "title": "Bindung prüfen oder lösen",
+      "description": "Prüfen Sie bei Mengen- oder Terminänderung die Reservierung erneut.",
+      "actor": "Disposition",
+      "bcPage": "Reservierung",
+      "effects": [
+        {
+          "text": "Reservierte und freie Menge entsprechen dem aktuellen Bedarf."
+        }
+      ],
+      "knowledge": {
+        "lead": "Änderungen an Menge oder Datum können eine bisher passende Bindung unzweckmäßig machen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vergleichen Sie nach einer Auftragsänderung die reservierte Menge und die Zugangsquelle erneut."
+                  },
+                  {
+                    "text": "Lösen Sie eine überholte Reservierung über die Reservierungsposten und ordnen Sie bei Bedarf neu zu."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Das Aufheben gibt die Menge für andere Bedarfe frei. Der physische Bestand und die Artikelposten ändern sich dadurch nicht."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to reserve items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Reservierte und freie Menge entsprechen dem aktuellen Bedarf.",
+      "actor": "Disposition",
+      "knowledge": {
+        "lead": "Der Auftrag ist entsprechend der Lieferzusage reserviert, wenn Quelle, Menge und Termin passen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Reservierte Menge entspricht dem verbindlichen Umfang",
+                  "Ungedeckte Mengen sind bekannt",
+                  "Die Zugangsquelle erfüllt den Bedarfstermin"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die spätere Lieferung erzeugt den Artikelabgang. Kontrollieren Sie bei Artikeln mit Verfolgung zusätzlich die notwendigen Chargen- oder Seriennummern."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Auftrag und Teillieferung",
+                    "process": "sales-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "How to reserve items",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-to-reserve-items"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "finance-currency-adjustment",
+  "version": "1.0.0",
+  "title": "Offene Fremdwährungsposten zum Stichtag regulieren",
+  "summary": "Die Mandantenwährungswerte berücksichtigen die Neubewertung.",
+  "module": "finance",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Aktuelle Kurse und Konten für unrealisierte und realisierte Kursdifferenzen sind eingerichtet.",
+      "actor": "Finanzbuchhaltung",
+      "prerequisites": [
+        "Aktuelle Kurse und Konten für unrealisierte und realisierte Kursdifferenzen sind eingerichtet."
+      ],
+      "knowledge": {
+        "lead": "Die Stichtagsbewertung passt den Wert bestehender Fremdwährungsposten in Mandantenwährung an.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Regulierungskurse zum Stichtag gepflegt",
+                  "Konten für Kursgewinne und -verluste zugeordnet",
+                  "Bewertungsumfang und Buchungsperiode bestätigt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Eingabe neuer Wechselkurse steuert neue Buchungen. Der Regulierungslauf bewertet vorhandene Posten zum Stichtag."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Geschäftsjahresabschluss",
+                    "process": "finance-year-close"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Update currency exchange rates",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Stichtagskurs prüfen",
+      "description": "Prüfen Sie das Startdatum und die Kurse für die Regulierung der betroffenen Währungen.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Währungswechselkurse",
+      "effects": [
+        {
+          "text": "Der anzuwendende Stichtagskurs ist nachvollziehbar."
+        }
+      ],
+      "knowledge": {
+        "lead": "Für die Neubewertung sind die Regulierungskurse und ihr Gültigkeitsdatum maßgeblich.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Öffnen Sie Währungswechselkurse für die gewünschte Währung."
+                  },
+                  {
+                    "text": "Vergleichen Sie die Beträge für Regulierung und Bezugswährung sowie das Startdatum mit dem freigegebenen Kurs."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Eine Regulierung liefert einen unerwarteten Betrag",
+                    "cause": "Kursrichtung oder Gültigkeitsdatum ist falsch.",
+                    "solution": "Prüfen Sie die Quotierung anhand eines offenen Fremdwährungsbetrags und vergleichen Sie den Wert in Mandantenwährung.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Regulierung eingrenzen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Update currency exchange rates",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Regulierung eingrenzen",
+      "description": "Setzen Sie Buchungsdatum, Währungsfilter und die gewünschten Postenarten.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Wechselkurse regulieren",
+      "effects": [
+        {
+          "text": "Fremdwährungsposten für die Stichtagsbewertung stehen fest."
+        }
+      ],
+      "knowledge": {
+        "lead": "Buchungsdatum, Währungsfilter und Postenarten legen den Umfang des Laufs fest.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Starten Sie Wechselkurse regulieren und setzen Sie Stichtag und Filter."
+                  },
+                  {
+                    "text": "Prüfen Sie die Buchungsvorschau, sofern verfügbar, und vergleichen Sie Stichproben der betroffenen Posten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Debitoren und Kreditoren mit offenen Beträgen führen zu unrealisierten Kursdifferenzen. Für Bankkonten verwendet BC die Konten für realisierte Kursdifferenzen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Regulierung buchen und abstimmen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Update currency exchange rates",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Regulierung buchen und abstimmen",
+      "description": "Führen Sie die Regulierung aus und gleichen Sie den Bericht mit den Debitoren-, Kreditoren- oder Bankposten ab.",
+      "actor": "Finanzbuchhaltung",
+      "bcPage": "Wechselkurse regulieren",
+      "effects": [
+        {
+          "text": "Die Mandantenwährungswerte berücksichtigen die Neubewertung."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Regulierung bucht Wertdifferenzen. Der offene Betrag in Fremdwährung bleibt bestehen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Führen Sie den geprüften Lauf aus und sichern Sie das Ergebnis für die Stichtagsabstimmung."
+                  },
+                  {
+                    "text": "Vergleichen Sie die neuen detaillierten Debitoren- oder Kreditorenposten und die betreffenden Sachposten mit der Berechnung."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "example",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine offene Forderung ist statt 900 € zum Stichtag 920 € wert. Die vereinfachte Regulierung erhöht den Mandantenwährungswert um 20 € und erfasst einen unrealisierten Kursgewinn in gleicher Höhe."
+              }
+            ]
+          },
+          {
+            "id": "ledger-example",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "posting",
+                "title": "Stichtagsbewertung einer offenen Forderung",
+                "condition": "Mandantenwährungswert steigt bei der Regulierung von 900 € auf 920 €.",
+                "lines": [
+                  {
+                    "account": "Forderungen",
+                    "debit": "20 €"
+                  },
+                  {
+                    "account": "Unrealisierter Kursgewinn",
+                    "credit": "20 €"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Update currency exchange rates",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die Mandantenwährungswerte berücksichtigen die Neubewertung.",
+      "actor": "Finanzbuchhaltung",
+      "knowledge": {
+        "lead": "Der neue Mandantenwährungswert lässt sich bis zum Stichtagskurs zurückverfolgen.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Posten fallen in den vorgesehenen Filter",
+                  "Werte in Mandantenwährung stimmen mit dem Regulierungskurs überein",
+                  "Sachkonten für Kursdifferenzen sind belegt"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beim späteren Ausgleich ersetzt die realisierte Kursdifferenz die für den offenen Posten erfasste unrealisierte Differenz."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Geschäftsjahresabschluss",
+                    "process": "finance-year-close"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Update currency exchange rates",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-how-update-currencies"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "end"
+    }
+  ]
+}

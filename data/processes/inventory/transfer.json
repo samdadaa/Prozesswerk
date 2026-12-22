@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "inventory-transfer",
@@ -234,6 +234,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Eine Umlagerung mit Transitlagerort macht die Ware auf dem Transportweg sichtbar. Bei direkter Umlagerung werden Versand und Empfang in einem Buchungsschritt abgewickelt. Prüfen Sie die gewählte Variante vor der Freigabe."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "planning-requisition",
@@ -484,6 +484,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Vergleichen Sie die vorgeschlagene Menge und den Termin mit vorhandenen Zugängen. Prüfen Sie die Ereignismeldung, bevor Sie eine neue Bestellung erstellen oder einen bestehenden Zugang ändern."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "impact",

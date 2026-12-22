@@ -1,0 +1,483 @@
+{
+  "$schema": "../../schema/process.schema.json",
+  "schemaVersion": 1,
+  "language": "de",
+  "id": "manufacturing-subcontracting",
+  "version": "1.0.0",
+  "title": "Fremdarbeitsgang bestellen und abrechnen",
+  "summary": "Die berechnete Fremdleistung fließt in die Fertigungskosten ein.",
+  "module": "manufacturing",
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "title": "Voraussetzungen prüfen",
+      "description": "Premium-Fertigung. Ein Arbeitsplatz mit Kreditor ist dem fremdvergebenen Arbeitsgang eines freigegebenen Fertigungsauftrags zugeordnet.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "prerequisites": [
+        "Premium-Fertigung. Ein Arbeitsplatz mit Kreditor ist dem fremdvergebenen Arbeitsgang eines freigegebenen Fertigungsauftrags zugeordnet."
+      ],
+      "knowledge": {
+        "lead": "Ein externer Arbeitsgang wird über einen mit dem Fertigungsauftrag verbundenen Einkaufsbeleg beschafft.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "prepare",
+            "kind": "prerequisites",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Premium-Fertigung eingerichtet",
+                  "Arbeitsgang und Fremdarbeitsplatz mit Kreditor gepflegt",
+                  "Fertigungsauftrag ist freigegeben"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "decision-help",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Nutzen Sie die verknüpfte Fremdarbeitsbestellung, wenn Empfang und Kosten dem Fertigungsarbeitsgang zugeordnet werden sollen."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsauftrag ausführen",
+                    "process": "manufacturing-production-order"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "title": "Fremdarbeitsbedarf berechnen",
+      "description": "Berechnen Sie die Vorschläge und kontrollieren Sie Fertigungsauftrag, Arbeitsgang, Kreditor und Menge.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "bcPage": "Fremdarbeitsvorschläge (Subcontracting Worksheets)",
+      "effects": [
+        {
+          "text": "Der externe Arbeitsgang liegt als Beschaffungsvorschlag vor."
+        }
+      ],
+      "knowledge": {
+        "lead": "Das Fremdarbeitsblatt schlägt beschaffbare Arbeitsgänge aus freigegebenen Aufträgen vor.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Berechnen Sie den Fremdarbeitsvorschlag mit den vorgesehenen Aufträgen."
+                  },
+                  {
+                    "text": "Vergleichen Sie Arbeitsplatz, Kreditor, Arbeitsgang und Bedarfsmenge mit dem Auftragsarbeitsplan."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Der Arbeitsgang fehlt im Vorschlag",
+                    "cause": "Der Fertigungsauftrag ist nicht freigegeben oder der Arbeitsplatz ist nicht als Fremdarbeitsplatz eingerichtet.",
+                    "solution": "Prüfen Sie Auftragsstatus und Kreditorenzuordnung des Arbeitsplatzes.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Bestellung ausführen",
+                    "step": "n2"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "title": "Bestellung ausführen",
+      "description": "Führen Sie die Ereignismeldung aus und prüfen Sie auf der Einkaufsbestellung die Verknüpfung zum Fertigungsauftrag und Arbeitsgang.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "bcPage": "Fremdarbeitsvorschläge",
+      "effects": [
+        {
+          "text": "Die Leistung kann beim zugeordneten Kreditor bestellt werden."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Einkaufszeile übernimmt den Bezug auf Fertigungsauftrag und Arbeitsgang.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Führen Sie die Ereignismeldung für die geprüfte Zeile aus."
+                  },
+                  {
+                    "text": "Öffnen Sie die erzeugte Bestellung und prüfen Sie den Arbeitsgangbezug vor der Freigabe."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "correction",
+            "kind": "corrections",
+            "blocks": [
+              {
+                "type": "callout",
+                "kind": "tip",
+                "text": "Erstellen Sie bei einer fehlenden Verknüpfung die Bestellung erneut aus dem vorgesehenen Fremdarbeitsablauf, solange noch keine Buchungen erfolgt sind."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fremdleistung empfangen",
+                    "step": "n3"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3",
+      "type": "posting",
+      "title": "Fremdleistung empfangen",
+      "description": "Buchen Sie den tatsächlichen Empfang auf der verknüpften Bestellung.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "bcPage": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Der Fortschritt des Arbeitsgangs wird aus dem Empfang aktualisiert."
+        }
+      ],
+      "knowledge": {
+        "lead": "Der Empfang aktualisiert die Istmenge des verknüpften Arbeitsgangs.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Erfassen Sie auf der Bestellung die tatsächlich empfangene Menge und buchen Sie den Empfang."
+                  },
+                  {
+                    "text": "Kontrollieren Sie die Istmeldung im Fertigungsauftrag. Prüfen Sie bei einem letzten Arbeitsgang auch den Artikelzugang."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "detail",
+            "kind": "postings",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Die Wirkung hängt von der Position im Arbeitsplan ab. Empfang zu einem Zwischenarbeitsgang ist von der Fertigmeldung am letzten Arbeitsgang zu unterscheiden."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Kreditorenrechnung buchen",
+                    "step": "n4"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n4",
+      "type": "posting",
+      "title": "Kreditorenrechnung buchen",
+      "description": "Prüfen Sie die berechneten Mengen und Preise gegen den Empfang.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "bcPage": "Einkaufsbestellung",
+      "effects": [
+        {
+          "text": "Die berechnete Fremdleistung fließt in die Fertigungskosten ein."
+        }
+      ],
+      "knowledge": {
+        "lead": "Die Kreditorenrechnung erfasst den tatsächlichen Fremdarbeitswert zum Fertigungsauftrag.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "guide",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "steps",
+                "items": [
+                  {
+                    "text": "Vergleichen Sie Rechnungsbetrag und bereits gebuchte Empfangsmenge."
+                  },
+                  {
+                    "text": "Buchen Sie die geprüfte Rechnung und kontrollieren Sie anschließend die zum Arbeitsgang gehörigen Kosten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diagnose",
+            "kind": "errors",
+            "blocks": [
+              {
+                "type": "troubleshoot",
+                "items": [
+                  {
+                    "message": "Die berechnete Menge weicht vom Empfang ab",
+                    "cause": "Die Leistung wurde in Teilen empfangen oder der Rechnungsbezug ist falsch.",
+                    "solution": "Stimmen Sie die fakturierbare Empfangsmenge und den Bezug zur Bestellung vor der Buchung ab.",
+                    "exact": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Ergebnis kontrollieren",
+                    "step": "end"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "title": "Ergebnis kontrollieren",
+      "description": "Die berechnete Fremdleistung fließt in die Fertigungskosten ein.",
+      "actor": "Fertigungssteuerung und Einkauf",
+      "knowledge": {
+        "lead": "Die Verknüpfung ermöglicht die Abstimmung von Einkauf, Arbeitsgang und Fertigungskosten.",
+        "scope": "Business Central Standard. Deutsche Seiten- und Aktionsnamen können je nach Version und Lokalisierung variieren. Dieser Ablauf setzt Premium voraus.",
+        "reviewed": "2026-12-22",
+        "sections": [
+          {
+            "id": "result",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "checklist",
+                "items": [
+                  "Gebuchter Empfang ist dem vorgesehenen Arbeitsgang zugeordnet",
+                  "Ist- und Rechnungsmenge sind plausibel",
+                  "Berechnete Fremdarbeitskosten sind nachvollziehbar"
+                ]
+              }
+            ],
+            "title": "Ergebnis prüfen"
+          },
+          {
+            "id": "detail",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Prüfen Sie vor dem Beenden des Fertigungsauftrags, ob die übrigen Verbrauchs- und Istmeldungen vollständig sind."
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "kind": "followup",
+            "blocks": [
+              {
+                "type": "links",
+                "items": [
+                  {
+                    "label": "Fertigungsauftrag ausführen",
+                    "process": "manufacturing-production-order"
+                  },
+                  {
+                    "label": "Verbrauch und Istmeldung",
+                    "process": "manufacturing-consumption-output"
+                  }
+                ]
+              }
+            ],
+            "title": "Passende Schritte und Prozesse"
+          }
+        ],
+        "sources": [
+          {
+            "title": "Subcontracting overview",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/production-how-to-subcontract-manufacturing"
+          },
+          {
+            "title": "Order subcontracting",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/subcontract-order"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "n1"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "end"
+    }
+  ]
+}

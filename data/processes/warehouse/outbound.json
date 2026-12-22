@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../schema/process.schema.json",
+  "$schema": "../../schema/process.schema.json",
   "schemaVersion": 1,
   "language": "de",
   "id": "warehouse-outbound",
@@ -598,6 +598,17 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "bc-practice",
+            "kind": "howto",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Beim Registrieren werden Entnahme und Ablage auf Lagerplatzebene festgehalten. Der Artikelabgang und die gebuchte Verkaufslieferung entstehen beim anschließenden Buchen des Warenausgangs."
+              }
+            ],
+            "title": "Praxisprüfung in Business Central"
           },
           {
             "id": "numbers",
